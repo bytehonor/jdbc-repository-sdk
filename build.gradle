@@ -4,7 +4,7 @@ plugins {
 }
 
 group = 'com.bytehonor.sdk'
-version = '0.7.0'
+version = '0.7.1'
 
 java {
     sourceCompatibility = 17
@@ -24,6 +24,7 @@ repositories {
 
 dependencies {
     api('com.bytehonor.sdk:lang-framework-sdk:0.6.2')
+    api('org.springframework:spring-jdbc:7.1.0')
     implementation('org.springframework.boot:spring-boot-starter-jdbc:4.2.0')
     implementation('org.springframework.boot:spring-boot-autoconfigure:4.2.0')
     annotationProcessor('org.springframework.boot:spring-boot-configuration-processor:4.2.0')
