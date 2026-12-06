@@ -1,11 +1,11 @@
 package com.bytehonor.sdk.repository.jdbc.sql;
 
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.HashSet;
 import java.util.Set;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -34,7 +34,7 @@ public class SqlConvertorTest {
         String target = "WHERE age IN (1,2,3) AND create_at > ? AND nickname LIKE ?";
         LOG.info("where:{}, values:{}", where, model.values());
         LOG.info("order:{}", model.getOrder());
-        assertTrue("test", target.equals(where));
+        assertTrue(target.equals(where), "test");
     }
 
 }

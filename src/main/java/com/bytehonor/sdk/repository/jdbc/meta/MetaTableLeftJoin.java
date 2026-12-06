@@ -6,7 +6,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-import com.bytehonor.sdk.framework.lang.string.StringKit;
+import com.bytehonor.sdk.framework.lang.core.StringKit;
 
 /**
  * 左关联元数据定义，包含主表、从表、关联键与查询列集合。

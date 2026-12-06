@@ -1,8 +1,8 @@
 package com.bytehonor.sdk.repository.jdbc.statement;
 
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -29,6 +29,6 @@ public class DeletePrepareStatementTestValueBlank {
             LOG.error("error {}", e.getMessage());
         }
         String target = "DELETE FROM tbl_student WHERE uuid = ?";
-        assertTrue("testStringEmpty", target.equals(sql) && hasError == false && statement.args().length == 1);
+        assertTrue(target.equals(sql) && hasError == false && statement.args().length == 1, "testStringEmpty");
     }
 }

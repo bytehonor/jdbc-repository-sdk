@@ -1,11 +1,11 @@
 package com.bytehonor.sdk.repository.jdbc.statement;
 
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.HashSet;
 import java.util.Set;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -37,7 +37,7 @@ public class GroupCountPrepareStatementTest {
         statement.check();
 
         String target = "SELECT `age` AS `value`, COUNT(id) AS `size` FROM tbl_student WHERE age IN (1,2,3) AND create_at > ? AND nickname LIKE ? GROUP BY `age` ORDER BY NULL";
-        assertTrue("test", target.equals(sql) && args.length == 2);
+        assertTrue(target.equals(sql) && args.length == 2, "test");
     }
 
     @Test
@@ -60,6 +60,6 @@ public class GroupCountPrepareStatementTest {
         statement.check();
 
         String target = "SELECT `age` AS `value`, COUNT(id) AS `size` FROM tbl_student WHERE age IN (1,2,3) AND create_at > ? AND nickname LIKE ? GROUP BY `age` ORDER BY size DESC";
-        assertTrue("testWithOrder", target.equals(sql) && args.length == 2);
+        assertTrue(target.equals(sql) && args.length == 2, "testWithOrder");
     }
 }

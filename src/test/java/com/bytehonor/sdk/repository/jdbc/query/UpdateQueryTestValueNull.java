@@ -1,8 +1,8 @@
 package com.bytehonor.sdk.repository.jdbc.query;
 
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -58,6 +58,6 @@ public class UpdateQueryTestValueNull {
         statement.check();
 
         String target = "UPDATE tbl_student SET age = ?,update_at = ? WHERE create_at > ?";
-        assertTrue("testSetValueNull", target.equals(sql) && length == 3);
+        assertTrue(target.equals(sql) && length == 3, "testSetValueNull");
     }
 }

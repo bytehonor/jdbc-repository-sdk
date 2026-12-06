@@ -1,10 +1,10 @@
 package com.bytehonor.sdk.repository.jdbc.meta;
 
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -24,7 +24,7 @@ public class MetaTableParserTest {
             LOG.info("camel:{}, underline:{}, type:{}", field.getCamel(), field.getUnderline(), field.getType());
         }
 
-        assertTrue("testColumn", Objects.equal("tbl_student", table.getName()));
+        assertTrue(Objects.equal("tbl_student", table.getName()), "testColumn");
     }
 
 }

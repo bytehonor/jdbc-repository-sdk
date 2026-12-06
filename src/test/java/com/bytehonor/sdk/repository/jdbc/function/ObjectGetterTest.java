@@ -1,8 +1,8 @@
 package com.bytehonor.sdk.repository.jdbc.function;
 
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -27,7 +27,7 @@ public class ObjectGetterTest {
         String res = getter.get();
         LOG.info("getter:{} = {}", getter.toString(), res);
 
-        assertTrue("test", student.getNickname().equals(res));
+        assertTrue(student.getNickname().equals(res), "test");
     }
 
 }

@@ -1,8 +1,8 @@
 package com.bytehonor.sdk.repository.jdbc.sql;
 
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -18,7 +18,7 @@ public class SqlFilterTest {
         boolean accept = SqlFilterColumn.accept(sc) == false;
         LOG.info("test {}, {}, {}, {}, {}", sc.getKey(), sc.getValue(), sc.getOperator(), sc.getSqlType(),
                 sc.getJavaType());
-        assertTrue("test", accept);
+        assertTrue(accept, "test");
     }
 
     @Test
@@ -28,6 +28,6 @@ public class SqlFilterTest {
 
         LOG.info("test2 {}, {}, {}, {}, {}", sc.getKey(), sc.getValue(), sc.getOperator(), sc.getSqlType(),
                 sc.getJavaType());
-        assertTrue("test", accept);
+        assertTrue(accept, "test");
     }
 }

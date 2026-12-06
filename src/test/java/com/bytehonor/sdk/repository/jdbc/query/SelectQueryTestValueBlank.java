@@ -1,8 +1,8 @@
 package com.bytehonor.sdk.repository.jdbc.query;
 
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -28,6 +28,6 @@ public class SelectQueryTestValueBlank {
         statement.check();
 
         String target = "SELECT id, nickname, age, update_at, create_at FROM tbl_student WHERE nickname = ? LIMIT 0,20";
-        assertTrue("test", target.equals(sql) && args.length == 1);
+        assertTrue(target.equals(sql) && args.length == 1, "test");
     }
 }

@@ -1,11 +1,11 @@
 package com.bytehonor.sdk.repository.jdbc.query;
 
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.HashSet;
 import java.util.Set;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import com.bytehonor.sdk.framework.lang.query.QueryCondition;
 import com.bytehonor.sdk.repository.jdbc.Student;
@@ -35,6 +35,6 @@ public class DeleteQueryTest {
         statement.check();
 
         String target = "DELETE FROM tbl_student WHERE age IN (1,2,3) AND create_at > ? AND nickname LIKE ?";
-        assertTrue("test", target.equals(sql) && args.length == 2);
+        assertTrue(target.equals(sql) && args.length == 2, "test");
     }
 }

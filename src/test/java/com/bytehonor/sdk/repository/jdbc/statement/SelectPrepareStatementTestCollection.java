@@ -1,11 +1,11 @@
 package com.bytehonor.sdk.repository.jdbc.statement;
 
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.HashSet;
 import java.util.Set;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import com.bytehonor.sdk.repository.jdbc.Student;
 import com.bytehonor.sdk.repository.jdbc.sql.SqlCondition;
@@ -36,7 +36,7 @@ public class SelectPrepareStatementTestCollection {
         statement.check();
 
         String target = "SELECT id, nickname, age, update_at, create_at FROM tbl_student WHERE nickname IN ('aa','bb','cc') AND age IN (1,2,3) AND create_at > ? ORDER BY age DESC LIMIT 0,20";
-        assertTrue("testSetString", target.equals(sql) && args.length == 1);
+        assertTrue(target.equals(sql) && args.length == 1, "testSetString");
     }
 
 }

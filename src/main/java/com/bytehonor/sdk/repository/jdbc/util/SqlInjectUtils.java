@@ -4,8 +4,7 @@ import java.util.List;
 
 import org.springframework.util.CollectionUtils;
 
-import com.bytehonor.sdk.framework.lang.string.StringCreator;
-import com.bytehonor.sdk.framework.lang.string.StringKit;
+import com.bytehonor.sdk.framework.lang.core.StringKit;
 
 /**
  * SQL 参数与字符串处理工具。
@@ -19,7 +18,7 @@ public class SqlInjectUtils {
     private static final char LK = '%';
 
     public static String wrapValue(String raw) {
-        return StringCreator.create().append("(").append(raw).append(")").toString();
+        return "(" + raw + ")";
     }
 
     /**
@@ -66,7 +65,7 @@ public class SqlInjectUtils {
         if (find) {
             return new String(target, 0, at);
         }
-        return StringCreator.create().append(TA).append(src).append(TA).toString();
+        return TA + src + TA;
     }
 
     public static String column(String src) {

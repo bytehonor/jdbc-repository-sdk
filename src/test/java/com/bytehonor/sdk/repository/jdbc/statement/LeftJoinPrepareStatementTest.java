@@ -1,11 +1,11 @@
 package com.bytehonor.sdk.repository.jdbc.statement;
 
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.HashSet;
 import java.util.Set;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import com.bytehonor.sdk.repository.jdbc.StudentContact;
 import com.bytehonor.sdk.repository.jdbc.sql.SqlCondition;
@@ -33,7 +33,7 @@ public class LeftJoinPrepareStatementTest {
         statement.check();
 
         String target = "SELECT m.id, m.nickname, s.phone, m.update_at, m.create_at FROM tbl_student as m LEFT JOIN tbl_user_profile as s ON m.nickname = s.nickname WHERE m.age IN (1,2,3) AND m.create_at > ? AND m.nickname LIKE ? ORDER BY m.id DESC LIMIT 0,20";
-        assertTrue("test", target.equals(sql) && args.length == 2);
+        assertTrue(target.equals(sql) && args.length == 2, "test");
     }
 
 }

@@ -1,8 +1,8 @@
 package com.bytehonor.sdk.repository.jdbc.query;
 
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -27,6 +27,6 @@ public class SelectQueryTestNonFilter {
         statement.check();
 
         String target = "SELECT id, nickname, age, update_at, create_at FROM tbl_student LIMIT 0,20";
-        assertTrue("testNonFilter", target.equals(sql) && args.length == 0);
+        assertTrue(target.equals(sql) && args.length == 0, "testNonFilter");
     }
 }

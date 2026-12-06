@@ -10,7 +10,7 @@ import java.util.Set;
 import org.springframework.util.CollectionUtils;
 
 import com.bytehonor.sdk.framework.lang.constant.SqlOperator;
-import com.bytehonor.sdk.framework.lang.string.StringKit;
+import com.bytehonor.sdk.framework.lang.core.StringKit;
 import com.bytehonor.sdk.repository.jdbc.constant.SqlConstants;
 import com.bytehonor.sdk.repository.jdbc.constant.SqlValueTypes;
 import com.bytehonor.sdk.repository.jdbc.util.SqlAdaptUtils;
@@ -267,7 +267,7 @@ public class SqlFilter {
 //        public static <T> SqlFilterColumn in(String key, Collection<T> value, String type) {
 //            String src = null;
 //            if (value != null && value.isEmpty() == false) {
-//                if (JavaValueTypes.STRING.equals(type)) {
+//                if (BaseType.STRING.equals(type)) {
 //                    src = JoinUtils.joinSafe(value);
 //                } else {
 //                    src = JoinUtils.join(value);

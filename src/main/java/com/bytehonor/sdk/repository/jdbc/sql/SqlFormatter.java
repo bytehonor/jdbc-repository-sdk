@@ -1,6 +1,6 @@
 package com.bytehonor.sdk.repository.jdbc.sql;
 
-import com.bytehonor.sdk.framework.lang.string.StringKit;
+import com.bytehonor.sdk.framework.lang.core.StringKit;
 import com.bytehonor.sdk.repository.jdbc.constant.SqlConstants;
 
 /**

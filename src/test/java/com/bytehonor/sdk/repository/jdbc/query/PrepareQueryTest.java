@@ -3,7 +3,7 @@ package com.bytehonor.sdk.repository.jdbc.query;
 import java.util.HashSet;
 import java.util.Set;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 

@@ -1,6 +1,6 @@
 package com.bytehonor.sdk.repository.jdbc.model;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import com.bytehonor.sdk.repository.jdbc.UserProfile;
 

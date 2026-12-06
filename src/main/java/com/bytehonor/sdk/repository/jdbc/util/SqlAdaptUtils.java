@@ -13,12 +13,12 @@ import java.util.Objects;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import com.bytehonor.sdk.framework.lang.constant.JavaValueTypes;
-import com.bytehonor.sdk.framework.lang.getter.BooleanGetter;
-import com.bytehonor.sdk.framework.lang.getter.DoubleGetter;
-import com.bytehonor.sdk.framework.lang.getter.IntegerGetter;
-import com.bytehonor.sdk.framework.lang.getter.LongGetter;
-import com.bytehonor.sdk.framework.lang.util.JoinUtils;
+import com.bytehonor.sdk.framework.lang.constant.BaseType;
+import com.bytehonor.sdk.framework.lang.core.BooleanKit;
+import com.bytehonor.sdk.framework.lang.core.CollectionKit;
+import com.bytehonor.sdk.framework.lang.core.DoubleKit;
+import com.bytehonor.sdk.framework.lang.core.IntegerKit;
+import com.bytehonor.sdk.framework.lang.core.LongKit;
 import com.bytehonor.sdk.repository.jdbc.constant.SqlValueTypes;
 import com.bytehonor.sdk.repository.jdbc.exception.JdbcSdkException;
 import com.bytehonor.sdk.repository.jdbc.model.ModelField;
@@ -37,17 +37,17 @@ public class SqlAdaptUtils {
     private static final Map<String, Integer> JAVA_SQL = new HashMap<String, Integer>();
 
     static {
-        SQL_JAVA.put(SqlValueTypes.STRING, JavaValueTypes.STRING);
-        SQL_JAVA.put(SqlValueTypes.LONG, JavaValueTypes.LONG);
-        SQL_JAVA.put(SqlValueTypes.INTEGER, JavaValueTypes.INTEGER);
-        SQL_JAVA.put(SqlValueTypes.BOOLEAN, JavaValueTypes.BOOLEAN);
-        SQL_JAVA.put(SqlValueTypes.DOUBLE, JavaValueTypes.DOUBLE);
+        SQL_JAVA.put(SqlValueTypes.STRING, BaseType.STRING);
+        SQL_JAVA.put(SqlValueTypes.LONG, BaseType.LONG);
+        SQL_JAVA.put(SqlValueTypes.INTEGER, BaseType.INTEGER);
+        SQL_JAVA.put(SqlValueTypes.BOOLEAN, BaseType.BOOLEAN);
+        SQL_JAVA.put(SqlValueTypes.DOUBLE, BaseType.DOUBLE);
 
-        JAVA_SQL.put(JavaValueTypes.STRING, SqlValueTypes.STRING);
-        JAVA_SQL.put(JavaValueTypes.LONG, SqlValueTypes.LONG);
-        JAVA_SQL.put(JavaValueTypes.INTEGER, SqlValueTypes.INTEGER);
-        JAVA_SQL.put(JavaValueTypes.BOOLEAN, SqlValueTypes.BOOLEAN);
-        JAVA_SQL.put(JavaValueTypes.DOUBLE, SqlValueTypes.DOUBLE);
+        JAVA_SQL.put(BaseType.STRING, SqlValueTypes.STRING);
+        JAVA_SQL.put(BaseType.LONG, SqlValueTypes.LONG);
+        JAVA_SQL.put(BaseType.INTEGER, SqlValueTypes.INTEGER);
+        JAVA_SQL.put(BaseType.BOOLEAN, SqlValueTypes.BOOLEAN);
+        JAVA_SQL.put(BaseType.DOUBLE, SqlValueTypes.DOUBLE);
     }
 
     /**
@@ -66,24 +66,24 @@ public class SqlAdaptUtils {
 
     private static void set(PreparedStatement ps, int idx, ModelField field) throws SQLException {
         String javaType = field.getJavaType();
-        if (JavaValueTypes.STRING.equals(javaType)) {
+        if (BaseType.STRING.equals(javaType)) {
             ps.setString(idx, field.getValue().toString());
             return;
         }
-        if (JavaValueTypes.LONG.equals(javaType)) {
-            ps.setLong(idx, LongGetter.optional(field.getValue().toString(), 0L));
+        if (BaseType.LONG.equals(javaType)) {
+            ps.setLong(idx, LongKit.optional(field.getValue().toString(), 0L));
             return;
         }
-        if (JavaValueTypes.INTEGER.equals(javaType)) {
-            ps.setInt(idx, IntegerGetter.optional(field.getValue().toString(), 0));
+        if (BaseType.INTEGER.equals(javaType)) {
+            ps.setInt(idx, IntegerKit.optional(field.getValue().toString(), 0));
             return;
         }
-        if (JavaValueTypes.BOOLEAN.equals(javaType)) {
-            ps.setBoolean(idx, BooleanGetter.optional(field.getValue().toString(), false));
+        if (BaseType.BOOLEAN.equals(javaType)) {
+            ps.setBoolean(idx, BooleanKit.optional(field.getValue().toString(), false));
             return;
         }
-        if (JavaValueTypes.DOUBLE.equals(javaType)) {
-            ps.setDouble(idx, DoubleGetter.optional(field.getValue().toString(), 0.0));
+        if (BaseType.DOUBLE.equals(javaType)) {
+            ps.setDouble(idx, DoubleKit.optional(field.getValue().toString(), 0.0));
             return;
         }
         LOG.error("not support, key:{}, value:{}, type:{}", field.getKey(), field.getValue(), javaType);
@@ -117,20 +117,20 @@ public class SqlAdaptUtils {
             throw new JdbcSdkException("no collection, class:" + value.getClass().getName());
         }
 
-        if (JavaValueTypes.STRING.equals(type)) {
-            return JoinUtils.joinSafe((Collection<?>) value);
+        if (BaseType.STRING.equals(type)) {
+            return CollectionKit.joinSafe((Collection<?>) value);
         }
-        if (JavaValueTypes.LONG.equals(type)) {
-            return JoinUtils.join((Collection<?>) value);
+        if (BaseType.LONG.equals(type)) {
+            return CollectionKit.join((Collection<?>) value);
         }
-        if (JavaValueTypes.INTEGER.equals(type)) {
-            return JoinUtils.join((Collection<?>) value);
+        if (BaseType.INTEGER.equals(type)) {
+            return CollectionKit.join((Collection<?>) value);
         }
-        if (JavaValueTypes.BOOLEAN.equals(type)) {
-            return JoinUtils.join((Collection<?>) value);
+        if (BaseType.BOOLEAN.equals(type)) {
+            return CollectionKit.join((Collection<?>) value);
         }
-        if (JavaValueTypes.DOUBLE.equals(type)) {
-            return JoinUtils.join((Collection<?>) value);
+        if (BaseType.DOUBLE.equals(type)) {
+            return CollectionKit.join((Collection<?>) value);
         }
 
         LOG.error("not support type, type:{}", type);

@@ -1,11 +1,11 @@
 package com.bytehonor.sdk.repository.jdbc.query;
 
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.HashSet;
 import java.util.Set;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -44,7 +44,7 @@ public class SelectCountQueryTestString {
         statement.check();
 
         String target = "SELECT COUNT(id) FROM tbl_student WHERE age IN (1,2,3) AND nickname IN ('aa','bb','cc') AND create_at > ?";
-        assertTrue("test", target.equals(sql) && length == 1);
+        assertTrue(target.equals(sql) && length == 1, "test");
     }
 
     @Test
@@ -57,6 +57,6 @@ public class SelectCountQueryTestString {
         LOG.info("testNonFilter:{}", sql);
         statement.check();
 
-        assertTrue("testNonFilter", "SELECT COUNT(id) FROM tbl_student".equals(sql) && args.length == 0);
+        assertTrue("SELECT COUNT(id) FROM tbl_student".equals(sql) && args.length == 0, "testNonFilter");
     }
 }

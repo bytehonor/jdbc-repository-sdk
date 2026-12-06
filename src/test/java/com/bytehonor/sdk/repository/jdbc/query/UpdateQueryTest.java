@@ -1,8 +1,8 @@
 package com.bytehonor.sdk.repository.jdbc.query;
 
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -59,7 +59,7 @@ public class UpdateQueryTest {
         statement.check();
 
         String target = "UPDATE tbl_student SET age = ?,nickname = ?,update_at = ? WHERE create_at > ?";
-        assertTrue("test", target.equals(sql) && args.length == 4);
+        assertTrue(target.equals(sql) && args.length == 4, "test");
     }
 
     @Test
@@ -85,7 +85,7 @@ public class UpdateQueryTest {
         statement.check();
 
         String target = "UPDATE tbl_student SET age = ?,update_at = ? WHERE nickname = ?";
-        assertTrue("testSetValueConflict", target.equals(sql) && args.length == 3);
+        assertTrue(target.equals(sql) && args.length == 3, "testSetValueConflict");
     }
 
     @Test
@@ -110,7 +110,7 @@ public class UpdateQueryTest {
         statement.check();
 
         String target = "UPDATE tbl_student SET age = ?,nickname = ?,update_at = ? WHERE id = ?";
-        assertTrue("testUpdateById", target.equals(sql) && args.length == 4);
+        assertTrue(target.equals(sql) && args.length == 4, "testUpdateById");
     }
 
     @Test
@@ -139,6 +139,6 @@ public class UpdateQueryTest {
 
         // TODO 问题
         String target = "UPDATE tbl_student SET age = ?,nickname = ?,update_at = ? WHERE update_at > ?";
-        assertTrue("test", target.equals(sql) && args.length == 4);
+        assertTrue(target.equals(sql) && args.length == 4, "test");
     }
 }

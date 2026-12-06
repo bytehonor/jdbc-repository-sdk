@@ -1,11 +1,11 @@
 package com.bytehonor.sdk.repository.jdbc.statement;
 
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.HashSet;
 import java.util.Set;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -36,7 +36,7 @@ public class SelectPrepareStatementTest {
         statement.check();
 
         String target = "SELECT id, nickname, age, update_at, create_at FROM tbl_student WHERE age IN (1,2,3) AND create_at > ? AND nickname LIKE ? ORDER BY age DESC LIMIT 0,20";
-        assertTrue("test", target.equals(sql) && args.length == 2);
+        assertTrue(target.equals(sql) && args.length == 2, "test");
     }
 
     @Test
@@ -50,7 +50,7 @@ public class SelectPrepareStatementTest {
         statement.check();
 
         String target = "SELECT id, nickname, age, update_at, create_at FROM tbl_student LIMIT 0,20";
-        assertTrue("testNonFilter", target.equals(sql) && args.length == 0);
+        assertTrue(target.equals(sql) && args.length == 0, "testNonFilter");
     }
 
     @Test
@@ -70,7 +70,7 @@ public class SelectPrepareStatementTest {
         LOG.info("testNonFilterNoPage sql:[{}]", sql);
 
         String target = "SELECT id, nickname, age, update_at, create_at FROM tbl_student";
-        assertTrue("testNonFilterNoPage", target.equals(sql) && hasError == false);
+        assertTrue(target.equals(sql) && hasError == false, "testNonFilterNoPage");
     }
 
     @Test
@@ -85,7 +85,7 @@ public class SelectPrepareStatementTest {
         statement.check();
 
         String target = "SELECT id, nickname, age, update_at, create_at FROM tbl_student WHERE nickname = ? LIMIT 0,20";
-        assertTrue("testEqEmpty", target.equals(sql) && args.length == 1);
+        assertTrue(target.equals(sql) && args.length == 1, "testEqEmpty");
     }
 
     @Test
@@ -130,6 +130,6 @@ public class SelectPrepareStatementTest {
         statement.check();
 
         String target = "SELECT id, nickname, age, update_at, create_at FROM tbl_student WHERE nickname IN ('aa','bb','cc') AND create_at > ? ORDER BY age DESC LIMIT 0,1";
-        assertTrue("testLimitOne", target.equals(sql) && args.length == 1);
+        assertTrue(target.equals(sql) && args.length == 1, "testLimitOne");
     }
 }

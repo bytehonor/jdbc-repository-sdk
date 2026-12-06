@@ -1,11 +1,11 @@
 package com.bytehonor.sdk.repository.jdbc.statement;
 
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.HashSet;
 import java.util.Set;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -42,7 +42,7 @@ public class UpdatePrepareStatementTest {
         statement.check();
 
         String target = "UPDATE tbl_student SET age = ?,nickname = ?,update_at = ? WHERE create_at > ?";
-        assertTrue("test", target.equals(sql) && args.length == 4);
+        assertTrue(target.equals(sql) && args.length == 4, "test");
     }
 
     @Test
@@ -74,7 +74,7 @@ public class UpdatePrepareStatementTest {
         statement.check();
 
         String target = "UPDATE tbl_student SET nickname = ?,update_at = ? WHERE age IN (1,2,3) AND create_at > ?";
-        assertTrue("testSetValueBlank", target.equals(sql) && args.length == 3);
+        assertTrue(target.equals(sql) && args.length == 3, "testSetValueBlank");
     }
 
     @Test
@@ -100,7 +100,7 @@ public class UpdatePrepareStatementTest {
         statement.check();
 
         String target = "UPDATE tbl_student SET age = ?,update_at = ? WHERE create_at > ?";
-        assertTrue("testSetValueNull", target.equals(sql) && args.length == 3);
+        assertTrue(target.equals(sql) && args.length == 3, "testSetValueNull");
     }
 
     @Test
@@ -126,7 +126,7 @@ public class UpdatePrepareStatementTest {
         statement.check();
 
         String target = "UPDATE tbl_student SET age = ?,update_at = ? WHERE nickname = ?";
-        assertTrue("testSetValueConflict", target.equals(sql) && args.length == 3);
+        assertTrue(target.equals(sql) && args.length == 3, "testSetValueConflict");
     }
 
     @Test
@@ -151,7 +151,7 @@ public class UpdatePrepareStatementTest {
         statement.check();
 
         String target = "UPDATE tbl_student SET age = ?,nickname = ?,update_at = ? WHERE id = ?";
-        assertTrue("testUpdateById", target.equals(sql) && args.length == 4);
+        assertTrue(target.equals(sql) && args.length == 4, "testUpdateById");
     }
 
     @Test
@@ -180,6 +180,6 @@ public class UpdatePrepareStatementTest {
 
         // TODO 问题
         String target = "UPDATE tbl_student SET age = ?,nickname = ?,update_at = ? WHERE update_at > ?";
-        assertTrue("test", target.equals(sql) && args.length == 4);
+        assertTrue(target.equals(sql) && args.length == 4, "test");
     }
 }

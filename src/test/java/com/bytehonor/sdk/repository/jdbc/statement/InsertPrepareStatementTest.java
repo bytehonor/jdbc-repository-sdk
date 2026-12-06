@@ -1,8 +1,8 @@
 package com.bytehonor.sdk.repository.jdbc.statement;
 
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -36,7 +36,7 @@ public class InsertPrepareStatementTest {
         statement.check();
 
         String target = "INSERT INTO tbl_student (age,nickname,update_at,create_at) VALUES (?,?,?,?)";
-        assertTrue("test", target.equals(sql) && args.length == 4);
+        assertTrue(target.equals(sql) && args.length == 4, "test");
     }
 
     @Test
@@ -60,7 +60,7 @@ public class InsertPrepareStatementTest {
         statement.check();
 
         String target = "INSERT INTO tbl_student (age,update_at,create_at) VALUES (?,?,?)";
-        assertTrue("testValueNull", target.equals(sql) && args.length == 3);
+        assertTrue(target.equals(sql) && args.length == 3, "testValueNull");
     }
 
     @Test
@@ -84,7 +84,7 @@ public class InsertPrepareStatementTest {
         statement.check();
 
         String target = "INSERT INTO tbl_student (age,nickname,update_at,create_at) VALUES (?,?,?,?)";
-        assertTrue("testValueEmpty", target.equals(sql) && args.length == 4);
+        assertTrue(target.equals(sql) && args.length == 4, "testValueEmpty");
     }
 
     @Test
@@ -107,7 +107,7 @@ public class InsertPrepareStatementTest {
         statement.check();
 
         String target = "INSERT INTO tbl_student (age,nickname,update_at,create_at) VALUES (?,?,?,?)";
-        assertTrue("testTimeNull", target.equals(sql) && args.length == 4);
+        assertTrue(target.equals(sql) && args.length == 4, "testTimeNull");
     }
 
     @Test
@@ -142,7 +142,7 @@ public class InsertPrepareStatementTest {
         statement.check();
 
         String target = "INSERT INTO tbl_student (nickname,update_at,create_at) VALUES (?,?,?)";
-        assertTrue("testGetterLess", target.equals(sql) && args.length == 3);
+        assertTrue(target.equals(sql) && args.length == 3, "testGetterLess");
     }
 
     @Test
@@ -188,6 +188,6 @@ public class InsertPrepareStatementTest {
             LOG.info("testAllValueNull {}", e.getMessage());
         }
 
-        assertTrue("testAllValueNull", isOk);
+        assertTrue(isOk, "testAllValueNull");
     }
 }

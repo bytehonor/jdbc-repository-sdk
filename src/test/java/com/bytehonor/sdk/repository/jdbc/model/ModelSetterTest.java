@@ -3,7 +3,7 @@ package com.bytehonor.sdk.repository.jdbc.model;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.springframework.jdbc.core.RowMapper;
 
 import com.bytehonor.sdk.repository.jdbc.UserProfile;
