@@ -2,9 +2,9 @@ package com.bytehonor.sdk.repository.jdbc.model;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.util.Objects;
 import java.util.function.Supplier;
 
+import com.bytehonor.sdk.framework.lang.core.Tools;
 import com.bytehonor.sdk.framework.lang.function.Setters;
 import com.bytehonor.sdk.framework.lang.function.setter.SetBoolean;
 import com.bytehonor.sdk.framework.lang.function.setter.SetDouble;
@@ -25,7 +25,7 @@ public class ModelSetter<T> {
     private final ResultSet rs;
 
     public ModelSetter(T model, ResultSet rs) {
-        Objects.requireNonNull(model, "model");
+        Tools.requireNonNull(model, "model");
 
         this.model = model;
         this.rs = rs;

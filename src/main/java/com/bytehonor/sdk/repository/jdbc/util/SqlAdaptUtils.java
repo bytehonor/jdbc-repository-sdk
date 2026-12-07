@@ -8,7 +8,6 @@ import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -19,6 +18,7 @@ import com.bytehonor.sdk.framework.lang.core.CollectionKit;
 import com.bytehonor.sdk.framework.lang.core.DoubleKit;
 import com.bytehonor.sdk.framework.lang.core.IntegerKit;
 import com.bytehonor.sdk.framework.lang.core.LongKit;
+import com.bytehonor.sdk.framework.lang.core.Tools;
 import com.bytehonor.sdk.repository.jdbc.constant.SqlValueTypes;
 import com.bytehonor.sdk.repository.jdbc.exception.JdbcSdkException;
 import com.bytehonor.sdk.repository.jdbc.model.ModelField;
@@ -109,8 +109,8 @@ public class SqlAdaptUtils {
     }
 
     public static String joinCollection(String type, Object value) {
-        Objects.requireNonNull(type, "type");
-        Objects.requireNonNull(value, "value");
+        Tools.requireNonNull(type, "type");
+        Tools.requireNonNull(value, "value");
 
         boolean enabled = value instanceof Collection;
         if (enabled == false) {

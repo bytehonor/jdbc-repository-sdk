@@ -5,7 +5,6 @@ import java.sql.PreparedStatement;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -14,9 +13,10 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.PreparedStatementCreator;
 import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.jdbc.support.KeyHolder;
-import org.springframework.util.CollectionUtils;
 
 import com.bytehonor.sdk.framework.lang.constant.HttpConstants;
+import com.bytehonor.sdk.framework.lang.core.CollectionKit;
+import com.bytehonor.sdk.framework.lang.core.Tools;
 import com.bytehonor.sdk.framework.lang.function.ClassGetter;
 import com.bytehonor.sdk.framework.lang.function.getter.GetBoolean;
 import com.bytehonor.sdk.framework.lang.function.getter.GetInteger;
@@ -64,17 +64,17 @@ public class JdbcProxyDao {
      * @return 命中数据列表
      */
     public <T> List<T> query(Class<T> clazz, QueryCondition condition, ModelSetterMapper<T> mapper) {
-        Objects.requireNonNull(clazz, "clazz");
-        Objects.requireNonNull(condition, "condition");
-        Objects.requireNonNull(mapper, "mapper");
+        Tools.requireNonNull(clazz, "clazz");
+        Tools.requireNonNull(condition, "condition");
+        Tools.requireNonNull(mapper, "mapper");
 
         return doQuery(clazz, SqlConvertor.convert(condition), mapper);
     }
 
     private <T> List<T> doQuery(Class<T> clazz, SqlCondition condition, ModelSetterMapper<T> mapper) {
-        Objects.requireNonNull(clazz, "clazz");
-        Objects.requireNonNull(condition, "condition");
-        Objects.requireNonNull(mapper, "mapper");
+        Tools.requireNonNull(clazz, "clazz");
+        Tools.requireNonNull(condition, "condition");
+        Tools.requireNonNull(mapper, "mapper");
 
         if (condition.unlimited()) {
             return doQuerySelectAll(clazz, condition, mapper);
@@ -99,7 +99,7 @@ public class JdbcProxyDao {
             condition.limit(limit);
             condition.offset(offset);
             part = doQuerySelect(clazz, condition, mapper);
-            if (CollectionUtils.isEmpty(part)) {
+            if (CollectionKit.isEmpty(part)) {
                 break;
             }
             result.addAll(part);
@@ -127,9 +127,9 @@ public class JdbcProxyDao {
      * @return 命中数据列表
      */
     public <T> List<T> queryLeftJoin(Class<T> clazz, QueryCondition condition, ModelSetterMapper<T> mapper) {
-        Objects.requireNonNull(clazz, "clazz");
-        Objects.requireNonNull(condition, "condition");
-        Objects.requireNonNull(mapper, "mapper");
+        Tools.requireNonNull(clazz, "clazz");
+        Tools.requireNonNull(condition, "condition");
+        Tools.requireNonNull(mapper, "mapper");
 
         return doQueryLeftJoin(clazz, SqlConvertor.convert(condition, PrefixRewriter.leftJoin()), mapper);
     }
@@ -153,8 +153,8 @@ public class JdbcProxyDao {
      * @return 唯一结果，不存在时返回 null
      */
     public <T> T queryById(Class<T> clazz, Long id, ModelSetterMapper<T> mapper) {
-        Objects.requireNonNull(clazz, "clazz");
-        Objects.requireNonNull(id, "id");
+        Tools.requireNonNull(clazz, "clazz");
+        Tools.requireNonNull(id, "id");
 
         List<T> result = doQuerySelect(clazz, SqlCondition.id(id), mapper);
         return DataAccessUtils.uniqueResult(result);
@@ -168,8 +168,8 @@ public class JdbcProxyDao {
      * @return 受影响行数
      */
     public int delete(Class<?> clazz, QueryCondition condition) {
-        Objects.requireNonNull(clazz, "clazz");
-        Objects.requireNonNull(condition, "condition");
+        Tools.requireNonNull(clazz, "clazz");
+        Tools.requireNonNull(condition, "condition");
 
         PrepareStatement statement = PrepareStatementBuilder.delete(clazz, SqlConvertor.convert(condition));
         String sql = statement.sql();
@@ -188,8 +188,8 @@ public class JdbcProxyDao {
      * @return 受影响行数
      */
     public int deleteById(Class<?> clazz, Long id) {
-        Objects.requireNonNull(clazz, "clazz");
-        Objects.requireNonNull(id, "id");
+        Tools.requireNonNull(clazz, "clazz");
+        Tools.requireNonNull(id, "id");
 
         PrepareStatement statement = PrepareStatementBuilder.deleteById(clazz, id);
         String sql = statement.sql();
@@ -208,15 +208,15 @@ public class JdbcProxyDao {
      * @return 条数
      */
     public int count(Class<?> clazz, QueryCondition condition) {
-        Objects.requireNonNull(clazz, "clazz");
-        Objects.requireNonNull(condition, "condition");
+        Tools.requireNonNull(clazz, "clazz");
+        Tools.requireNonNull(condition, "condition");
 
         return doCount(clazz, SqlConvertor.convert(condition));
     }
 
     private int doCount(Class<?> clazz, SqlCondition condition) {
-        Objects.requireNonNull(clazz, "clazz");
-        Objects.requireNonNull(condition, "condition");
+        Tools.requireNonNull(clazz, "clazz");
+        Tools.requireNonNull(condition, "condition");
 
         PrepareStatement statement = PrepareStatementBuilder.selectCount(clazz, condition);
         String sql = statement.sql();
@@ -255,9 +255,9 @@ public class JdbcProxyDao {
      * @return 去重后的列值列表
      */
     public <T, R> List<R> distinct(Class<T> clazz, ClassGetter<T, R> getter, Class<R> type, QueryCondition condition) {
-        Objects.requireNonNull(clazz, "clazz");
-        Objects.requireNonNull(getter, "getter");
-        Objects.requireNonNull(condition, "condition");
+        Tools.requireNonNull(clazz, "clazz");
+        Tools.requireNonNull(getter, "getter");
+        Tools.requireNonNull(condition, "condition");
 
         PrepareStatement statement = PrepareStatementBuilder.distinct(clazz, getter, SqlConvertor.convert(condition));
         String sql = statement.sql();
@@ -283,9 +283,9 @@ public class JdbcProxyDao {
      * @return 受影响行数
      */
     public <T> int update(T model, QueryCondition condition, ModelGetterMapper<T> mapper) {
-        Objects.requireNonNull(model, "model");
-        Objects.requireNonNull(condition, "condition");
-        Objects.requireNonNull(mapper, "mapper");
+        Tools.requireNonNull(model, "model");
+        Tools.requireNonNull(condition, "condition");
+        Tools.requireNonNull(mapper, "mapper");
 
         Class<? extends Object> clazz = model.getClass();
         PrepareStatement statement = PrepareStatementBuilder.update(clazz, SqlConvertor.convert(condition));
@@ -307,9 +307,9 @@ public class JdbcProxyDao {
      * @return 受影响行数
      */
     public <T> int updateById(T model, Long id, ModelGetterMapper<T> mapper) {
-        Objects.requireNonNull(model, "model");
-        Objects.requireNonNull(id, "id");
-        Objects.requireNonNull(mapper, "mapper");
+        Tools.requireNonNull(model, "model");
+        Tools.requireNonNull(id, "id");
+        Tools.requireNonNull(mapper, "mapper");
 
         Class<? extends Object> clazz = model.getClass();
         PrepareStatement statement = PrepareStatementBuilder.updateById(clazz, id);
@@ -330,8 +330,8 @@ public class JdbcProxyDao {
      * @return 生成主键
      */
     public <T> long insert(T model, ModelGetterMapper<T> mapper) {
-        Objects.requireNonNull(model, "model");
-        Objects.requireNonNull(mapper, "mapper");
+        Tools.requireNonNull(model, "model");
+        Tools.requireNonNull(mapper, "mapper");
 
         final Class<? extends Object> clazz = model.getClass();
         final PrepareStatement statement = PrepareStatementBuilder.insert(clazz);
@@ -363,8 +363,8 @@ public class JdbcProxyDao {
      * @return 受影响行数
      */
     public <T> int insertQuick(T model, ModelGetterMapper<T> mapper) {
-        Objects.requireNonNull(model, "model");
-        Objects.requireNonNull(mapper, "mapper");
+        Tools.requireNonNull(model, "model");
+        Tools.requireNonNull(mapper, "mapper");
 
         Class<? extends Object> clazz = model.getClass();
         PrepareStatement statement = PrepareStatementBuilder.insert(clazz);
@@ -386,8 +386,8 @@ public class JdbcProxyDao {
      * @return 分组统计结果
      */
     public <T> List<GroupStats> groupCount(Class<T> clazz, ClassGetter<T, ?> getter, QueryCondition condition) {
-        Objects.requireNonNull(clazz, "clazz");
-        Objects.requireNonNull(condition, "condition");
+        Tools.requireNonNull(clazz, "clazz");
+        Tools.requireNonNull(condition, "condition");
 
         PrepareStatement statement = PrepareStatementBuilder.groupCount(clazz, getter, SqlConvertor.convert(condition));
         String sql = statement.sql();

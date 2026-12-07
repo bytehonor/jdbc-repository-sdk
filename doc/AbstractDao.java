@@ -23,37 +23,37 @@ public abstract class AbstractDao<T> {
     private JdbcProxyDao JdbcProxyDao;
 
     public final List<T> query(QueryCondition condition) {
-        Objects.requireNonNull(condition, "condition");
+        Tools.requireNonNull(condition, "condition");
 
         return JdbcProxyDao.query(clazz(), condition, setterMapper());
     }
 
     public final List<T> queryLeftJoin(QueryCondition condition) {
-        Objects.requireNonNull(condition, "condition");
+        Tools.requireNonNull(condition, "condition");
 
         return JdbcProxyDao.queryLeftJoin(clazz(), condition, setterMapper());
     }
 
     public final T queryById(Long id) {
-        Objects.requireNonNull(id, "id");
+        Tools.requireNonNull(id, "id");
 
         return JdbcProxyDao.queryById(clazz(), id, setterMapper());
     }
 
     public final int delete(QueryCondition condition) {
-        Objects.requireNonNull(condition, "condition");
+        Tools.requireNonNull(condition, "condition");
 
         return JdbcProxyDao.delete(clazz(), condition);
     }
 
     public final int deleteById(Long id) {
-        Objects.requireNonNull(id, "id");
+        Tools.requireNonNull(id, "id");
 
         return JdbcProxyDao.deleteById(clazz(), id);
     }
 
     public final int count(QueryCondition condition) {
-        Objects.requireNonNull(condition, "condition");
+        Tools.requireNonNull(condition, "condition");
 
         return JdbcProxyDao.count(clazz(), condition);
     }
@@ -75,40 +75,40 @@ public abstract class AbstractDao<T> {
     }
 
     public final <R> List<R> distinct(ClassGetter<T, R> getter, Class<R> type, QueryCondition condition) {
-        Objects.requireNonNull(getter, "getter");
-        Objects.requireNonNull(condition, "condition");
+        Tools.requireNonNull(getter, "getter");
+        Tools.requireNonNull(condition, "condition");
 
         return JdbcProxyDao.distinct(clazz(), getter, type, condition);
     }
 
     public final int update(T model, QueryCondition condition) {
-        Objects.requireNonNull(model, "model");
-        Objects.requireNonNull(condition, "condition");
+        Tools.requireNonNull(model, "model");
+        Tools.requireNonNull(condition, "condition");
 
         return JdbcProxyDao.update(model, condition, getterMapper());
     }
 
     public final int updateById(T model, Long id) {
-        Objects.requireNonNull(model, "model");
-        Objects.requireNonNull(id, "id");
+        Tools.requireNonNull(model, "model");
+        Tools.requireNonNull(id, "id");
 
         return JdbcProxyDao.updateById(model, id, getterMapper());
     }
 
     public final long insert(T model) {
-        Objects.requireNonNull(model, "model");
+        Tools.requireNonNull(model, "model");
 
         return JdbcProxyDao.insert(model, getterMapper());
     }
 
     public int insertQuick(T model) {
-        Objects.requireNonNull(model, "model");
+        Tools.requireNonNull(model, "model");
 
         return JdbcProxyDao.insertQuick(model, getterMapper());
     }
 
     public List<GroupStats> groupCount(ClassGetter<T, ?> getter, QueryCondition condition) {
-        Objects.requireNonNull(condition, "condition");
+        Tools.requireNonNull(condition, "condition");
 
         return JdbcProxyDao.groupCount(clazz(), getter, condition);
     }

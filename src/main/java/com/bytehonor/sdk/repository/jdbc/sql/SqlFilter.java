@@ -7,9 +7,8 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Set;
 
-import org.springframework.util.CollectionUtils;
-
 import com.bytehonor.sdk.framework.lang.constant.SqlOperator;
+import com.bytehonor.sdk.framework.lang.core.CollectionKit;
 import com.bytehonor.sdk.framework.lang.core.StringKit;
 import com.bytehonor.sdk.repository.jdbc.constant.SqlConstants;
 import com.bytehonor.sdk.repository.jdbc.constant.SqlValueTypes;
@@ -54,7 +53,7 @@ public class SqlFilter {
     }
 
     public boolean canFilter() {
-        return CollectionUtils.isEmpty(columns) == false;
+        return CollectionKit.isEmpty(columns) == false;
     }
 
     public String getString(String key, String operator) {

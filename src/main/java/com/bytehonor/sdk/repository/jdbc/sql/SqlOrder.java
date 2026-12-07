@@ -2,11 +2,10 @@ package com.bytehonor.sdk.repository.jdbc.sql;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
 
-import org.springframework.util.CollectionUtils;
-
+import com.bytehonor.sdk.framework.lang.core.CollectionKit;
 import com.bytehonor.sdk.framework.lang.core.StringKit;
+import com.bytehonor.sdk.framework.lang.core.Tools;
 import com.bytehonor.sdk.repository.jdbc.constant.SqlConstants;
 import com.bytehonor.sdk.repository.jdbc.sql.rewrite.KeyRewriter;
 import com.bytehonor.sdk.repository.jdbc.sql.rewrite.UnderlineRewriter;
@@ -32,12 +31,12 @@ public class SqlOrder implements SqlPart {
     }
 
     public SqlOrder desc(String key) {
-        Objects.requireNonNull(key, "key");
+        Tools.requireNonNull(key, "key");
         return with(SqlOrderColumn.desc(key));
     }
 
     public SqlOrder asc(String key) {
-        Objects.requireNonNull(key, "key");
+        Tools.requireNonNull(key, "key");
         return with(SqlOrderColumn.asc(key));
     }
 
@@ -83,7 +82,7 @@ public class SqlOrder implements SqlPart {
     }
 
     public boolean canOrder() {
-        return CollectionUtils.isEmpty(columns) == false;
+        return CollectionKit.isEmpty(columns) == false;
     }
 
     public List<SqlOrderColumn> getColumns() {
@@ -118,17 +117,17 @@ public class SqlOrder implements SqlPart {
         }
 
         public static SqlOrderColumn desc(String key) {
-            Objects.requireNonNull(key, "key");
+            Tools.requireNonNull(key, "key");
             return of(key, SqlConstants.DESC);
         }
 
         public static SqlOrderColumn asc(String key) {
-            Objects.requireNonNull(key, "key");
+            Tools.requireNonNull(key, "key");
             return of(key, SqlConstants.ASC);
         }
 
         public static SqlOrderColumn of(String key, String sorter) {
-            Objects.requireNonNull(key, "key");
+            Tools.requireNonNull(key, "key");
             return new SqlOrderColumn(key, sorter);
         }
 

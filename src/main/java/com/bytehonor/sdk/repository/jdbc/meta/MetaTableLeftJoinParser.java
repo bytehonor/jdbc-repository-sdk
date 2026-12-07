@@ -5,7 +5,6 @@ import java.lang.reflect.Modifier;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 import java.util.concurrent.ConcurrentHashMap;
 
 import org.slf4j.Logger;
@@ -13,6 +12,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.core.annotation.AnnotationUtils;
 
 import com.bytehonor.sdk.framework.lang.core.StringKit;
+import com.bytehonor.sdk.framework.lang.core.Tools;
 import com.bytehonor.sdk.repository.jdbc.annotation.SqlColumn;
 import com.bytehonor.sdk.repository.jdbc.annotation.SqlTableLeftJoin;
 import com.bytehonor.sdk.repository.jdbc.exception.JdbcSdkException;
@@ -30,7 +30,7 @@ public class MetaTableLeftJoinParser {
     private static final Map<String, MetaTableLeftJoin> CACHE = new ConcurrentHashMap<String, MetaTableLeftJoin>();
 
     public static MetaTableLeftJoin parse(Class<?> clazz) {
-        Objects.requireNonNull(clazz, "clazz");
+        Tools.requireNonNull(clazz, "clazz");
 
         String clazzName = clazz.getName();
         if (clazz.isAnnotationPresent(SqlTableLeftJoin.class) == false) {

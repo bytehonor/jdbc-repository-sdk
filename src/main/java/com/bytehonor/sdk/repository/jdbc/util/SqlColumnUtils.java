@@ -4,15 +4,15 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.util.CollectionUtils;
 
+import com.bytehonor.sdk.framework.lang.core.CollectionKit;
 import com.bytehonor.sdk.framework.lang.core.StringKit;
+import com.bytehonor.sdk.framework.lang.core.Tools;
 import com.bytehonor.sdk.framework.lang.util.PatternKit;
 import com.bytehonor.sdk.repository.jdbc.constant.SqlConstants;
 import com.bytehonor.sdk.repository.jdbc.exception.JdbcSdkException;
@@ -42,7 +42,7 @@ public class SqlColumnUtils {
      * INSERT 字段预处理：过滤不可保存字段并按需自动补时间字段。
      */
     public static List<ModelField> prepareInsert(MetaTable table, List<ModelField> fields) {
-        Objects.requireNonNull(table, "table");
+        Tools.requireNonNull(table, "table");
 
         List<ModelField> result = new ArrayList<ModelField>();
 
@@ -55,7 +55,7 @@ public class SqlColumnUtils {
             result.add(field);
         }
 
-        if (CollectionUtils.isEmpty(result)) {
+        if (CollectionKit.isEmpty(result)) {
             throw new JdbcSdkException("prepareInsert ModelField empty");
         }
 
@@ -74,18 +74,18 @@ public class SqlColumnUtils {
      * UPDATE 字段预处理：过滤不可更新字段并避免与 where 条件字段冲突。
      */
     public static List<ModelField> prepareUpdate(MetaTable table, List<ModelField> fields, List<String> filterKeys) {
-        Objects.requireNonNull(table, "table");
+        Tools.requireNonNull(table, "table");
 
         List<ModelField> result = new ArrayList<ModelField>();
 
         String primary = table.getPrimary();
 
         Set<String> ignores = new HashSet<String>();
-        if (CollectionUtils.isEmpty(filterKeys) == false) {
+        if (CollectionKit.isEmpty(filterKeys) == false) {
             ignores = new HashSet<String>(filterKeys);
         }
 
-        boolean canFilter = CollectionUtils.isEmpty(ignores) == false;
+        boolean canFilter = CollectionKit.isEmpty(ignores) == false;
         for (ModelField field : fields) {
             if (isSaveIgnore(primary, field.getKey())) {
                 continue;
@@ -149,7 +149,7 @@ public class SqlColumnUtils {
     }
 
     public static String camelToUnderline(String column) {
-        Objects.requireNonNull(column, "column");
+        Tools.requireNonNull(column, "column");
 
         String val = UNDERLINE_CACHE.get(column);
         if (StringKit.isEmpty(val) == false) {
@@ -164,7 +164,7 @@ public class SqlColumnUtils {
     }
 
     public static void acceptChar(String column) {
-        Objects.requireNonNull(column, "column");
+        Tools.requireNonNull(column, "column");
 
         int len = column.length();
         if (len < 1) {

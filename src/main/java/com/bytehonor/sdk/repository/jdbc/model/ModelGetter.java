@@ -2,8 +2,8 @@ package com.bytehonor.sdk.repository.jdbc.model;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
 
+import com.bytehonor.sdk.framework.lang.core.Tools;
 import com.bytehonor.sdk.framework.lang.function.Getters;
 import com.bytehonor.sdk.framework.lang.function.getter.GetBoolean;
 import com.bytehonor.sdk.framework.lang.function.getter.GetDouble;
@@ -23,14 +23,14 @@ public class ModelGetter<T> {
     private final List<ModelField> fields;
 
     public ModelGetter(T model) {
-        Objects.requireNonNull(model, "model");
+        Tools.requireNonNull(model, "model");
 
         this.model = model;
         this.fields = new ArrayList<ModelField>();
     }
 
     public static <T> ModelGetter<T> of(T model) {
-        Objects.requireNonNull(model, "model");
+        Tools.requireNonNull(model, "model");
 
         return new ModelGetter<T>(model);
     }

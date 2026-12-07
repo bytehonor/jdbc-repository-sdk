@@ -2,8 +2,7 @@ package com.bytehonor.sdk.repository.jdbc.util;
 
 import java.util.List;
 
-import org.springframework.util.CollectionUtils;
-
+import com.bytehonor.sdk.framework.lang.core.CollectionKit;
 import com.bytehonor.sdk.framework.lang.core.StringKit;
 
 /**
@@ -93,7 +92,7 @@ public class SqlInjectUtils {
      * Integer 列表转 int[]，用于 JdbcTemplate 类型参数。
      */
     public static int[] listArray(List<Integer> list) {
-        if (CollectionUtils.isEmpty(list)) {
+        if (CollectionKit.isEmpty(list)) {
             return new int[0];
         }
         int size = list.size();

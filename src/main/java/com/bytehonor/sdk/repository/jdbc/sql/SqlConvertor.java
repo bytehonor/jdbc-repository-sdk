@@ -2,10 +2,9 @@ package com.bytehonor.sdk.repository.jdbc.sql;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
 
-import org.springframework.util.CollectionUtils;
-
+import com.bytehonor.sdk.framework.lang.core.CollectionKit;
+import com.bytehonor.sdk.framework.lang.core.Tools;
 import com.bytehonor.sdk.framework.lang.query.QueryCondition;
 import com.bytehonor.sdk.framework.lang.query.QueryFilter;
 import com.bytehonor.sdk.framework.lang.query.QueryFilterColumn;
@@ -30,7 +29,7 @@ public class SqlConvertor {
      * @return 内部 SQL 条件
      */
     public static SqlCondition convert(QueryCondition condition) {
-        Objects.requireNonNull(condition, "condition");
+        Tools.requireNonNull(condition, "condition");
 
         SqlCondition model = SqlCondition.create(condition.getLogic(), toPager(condition.getPager()));
 
@@ -47,7 +46,7 @@ public class SqlConvertor {
      * @return 内部 SQL 条件
      */
     public static SqlCondition convert(QueryCondition condition, KeyRewriter rewriter) {
-        Objects.requireNonNull(condition, "condition");
+        Tools.requireNonNull(condition, "condition");
 
         SqlCondition model = SqlCondition.create(condition.getLogic(), toPager(condition.getPager()), rewriter);
 
@@ -59,7 +58,7 @@ public class SqlConvertor {
     public static List<SqlOrderColumn> toOrders(QueryOrder order) {
         List<SqlOrderColumn> list = new ArrayList<SqlOrderColumn>();
         List<QueryOrderColumn> items = order.getColumns();
-        if (CollectionUtils.isEmpty(items)) {
+        if (CollectionKit.isEmpty(items)) {
             return list;
         }
         for (QueryOrderColumn item : items) {
@@ -75,7 +74,7 @@ public class SqlConvertor {
     public static List<SqlFilterColumn> toFilters(QueryFilter filter) {
         List<SqlFilterColumn> list = new ArrayList<SqlFilterColumn>();
         List<QueryFilterColumn> items = filter.getColumns();
-        if (CollectionUtils.isEmpty(items)) {
+        if (CollectionKit.isEmpty(items)) {
             return list;
         }
 

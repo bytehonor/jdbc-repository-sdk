@@ -2,12 +2,12 @@ package com.bytehonor.sdk.repository.jdbc.statement;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.util.CollectionUtils;
 
+import com.bytehonor.sdk.framework.lang.core.CollectionKit;
+import com.bytehonor.sdk.framework.lang.core.Tools;
 import com.bytehonor.sdk.repository.jdbc.constant.SqlConstants;
 import com.bytehonor.sdk.repository.jdbc.exception.JdbcSdkException;
 import com.bytehonor.sdk.repository.jdbc.model.ModelField;
@@ -46,11 +46,11 @@ public class UpdatePrepareStatement extends AbstractPrepareStatement {
 
     @Override
     public <T> List<ModelField> prepare(T model, ModelGetterMapper<T> mapper) {
-        Objects.requireNonNull(model, "model");
-        Objects.requireNonNull(mapper, "mapper");
+        Tools.requireNonNull(model, "model");
+        Tools.requireNonNull(mapper, "mapper");
 
         ModelGetter<T> getter = mapper.create(model);
-        Objects.requireNonNull(getter, "getter");
+        Tools.requireNonNull(getter, "getter");
 
         // 防止更新列与过滤列冲突（例如 where id=? 同时 set id=?）。
         List<String> filterKeys = condition.getWhere().getKeys();
@@ -72,7 +72,7 @@ public class UpdatePrepareStatement extends AbstractPrepareStatement {
 
     @Override
     public String sql() {
-        if (CollectionUtils.isEmpty(saveColumns)) {
+        if (CollectionKit.isEmpty(saveColumns)) {
             throw new JdbcSdkException("update sql updateColumns empty");
         }
         StringBuilder sql = new StringBuilder();
@@ -92,7 +92,7 @@ public class UpdatePrepareStatement extends AbstractPrepareStatement {
 
     @Override
     public Object[] args() {
-        if (CollectionUtils.isEmpty(saveValues)) {
+        if (CollectionKit.isEmpty(saveValues)) {
             throw new JdbcSdkException("update sql saveValues empty");
         }
         if (condition.ignoreFilter()) {
@@ -109,7 +109,7 @@ public class UpdatePrepareStatement extends AbstractPrepareStatement {
 
     @Override
     public int[] types() {
-        if (CollectionUtils.isEmpty(saveTypes)) {
+        if (CollectionKit.isEmpty(saveTypes)) {
             throw new JdbcSdkException("update sql saveTypes empty");
         }
         if (condition.ignoreFilter()) {

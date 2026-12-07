@@ -3,11 +3,10 @@ package com.bytehonor.sdk.repository.jdbc.sql;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
-import java.util.Objects;
-
-import org.springframework.util.CollectionUtils;
 
 import com.bytehonor.sdk.framework.lang.constant.QueryLogic;
+import com.bytehonor.sdk.framework.lang.core.CollectionKit;
+import com.bytehonor.sdk.framework.lang.core.Tools;
 import com.bytehonor.sdk.repository.jdbc.sql.SqlFilter.SqlFilterColumn;
 import com.bytehonor.sdk.repository.jdbc.sql.SqlOrder.SqlOrderColumn;
 import com.bytehonor.sdk.repository.jdbc.sql.rewrite.KeyRewriter;
@@ -27,9 +26,9 @@ public class SqlCondition {
     private final SqlOrder order;
 
     private SqlCondition(QueryLogic logic, SqlPager pager, KeyRewriter rewriter) {
-        Objects.requireNonNull(logic, "logic");
-        Objects.requireNonNull(pager, "pager");
-        Objects.requireNonNull(rewriter, "rewriter");
+        Tools.requireNonNull(logic, "logic");
+        Tools.requireNonNull(pager, "pager");
+        Tools.requireNonNull(rewriter, "rewriter");
 
         this.where = SqlWhere.create(logic, rewriter);
         this.order = SqlOrder.create(rewriter);
@@ -59,7 +58,7 @@ public class SqlCondition {
      * @return 条件对象
      */
     public static SqlCondition id(Long id) {
-        Objects.requireNonNull(id, "id");
+        Tools.requireNonNull(id, "id");
         SqlCondition condition = SqlCondition.create(QueryLogic.AND, SqlPager.of(0, 1));
         return condition.eq("id", id);
     }
@@ -150,7 +149,7 @@ public class SqlCondition {
     }
 
     public SqlCondition filters(List<SqlFilterColumn> list) {
-        if (CollectionUtils.isEmpty(list)) {
+        if (CollectionKit.isEmpty(list)) {
             return this;
         }
         for (SqlFilterColumn item : list) {
@@ -223,7 +222,7 @@ public class SqlCondition {
     }
 
     public <T> SqlCondition orders(List<SqlOrderColumn> list) {
-        if (CollectionUtils.isEmpty(list)) {
+        if (CollectionKit.isEmpty(list)) {
             return this;
         }
         for (SqlOrderColumn item : list) {

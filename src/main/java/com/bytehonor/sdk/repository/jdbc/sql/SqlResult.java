@@ -2,8 +2,8 @@ package com.bytehonor.sdk.repository.jdbc.sql;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.util.Objects;
 
+import com.bytehonor.sdk.framework.lang.core.Tools;
 import com.bytehonor.sdk.repository.jdbc.util.SqlColumnUtils;
 
 /**
@@ -34,7 +34,7 @@ public class SqlResult {
     }
 
     private static String underline(String column) {
-        Objects.requireNonNull(column, "column");
+        Tools.requireNonNull(column, "column");
 
         return SqlColumnUtils.camelToUnderline(column);
     }
