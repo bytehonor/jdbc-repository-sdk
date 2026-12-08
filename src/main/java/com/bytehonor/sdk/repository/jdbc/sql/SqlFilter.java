@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashSet;
 import java.util.List;
-import java.util.Objects;
 import java.util.Set;
 
 import com.bytehonor.sdk.framework.lang.constant.SqlOperator;
@@ -42,9 +41,24 @@ public class SqlFilter {
 
     public SqlFilter with(SqlFilterColumn column) {
         if (SqlFilterColumn.accept(column)) {
-            this.keys.add(column.getKey());
-            this.columns.add(column);
+            add(column);
         }
+        return this;
+    }
+
+    /**
+     * 直接登记过滤列，不做有效性校验。
+     * <p>
+     * 仅供已完成判定的调用方使用（见 {@link SqlWhere#filter(SqlFilterColumn)}）：判定与登记必须同处发生，
+     * 否则会出现「过滤集合有值但 SQL 没写」或反向的不一致。
+     * </p>
+     *
+     * @param column 已通过校验的过滤列
+     * @return 当前对象
+     */
+    public SqlFilter add(SqlFilterColumn column) {
+        this.keys.add(column.getKey());
+        this.columns.add(column);
         return this;
     }
 
@@ -54,21 +68,6 @@ public class SqlFilter {
 
     public boolean canFilter() {
         return CollectionKit.isEmpty(columns) == false;
-    }
-
-    public String getString(String key, String operator) {
-        if (contains(key) == false) {
-            return "";
-        }
-
-        String value = "";
-        for (SqlFilterColumn column : columns) {
-            if (Objects.equals(key, column.getValue()) || Objects.equals(operator, column.getOperator().key())) {
-                value = column.getValue().toString();
-                break;
-            }
-        }
-        return value;
     }
 
     /**
@@ -97,20 +96,6 @@ public class SqlFilter {
         StringBuilder sb = new StringBuilder();
         sb.append(key).append(SqlConstants.BLANK).append(operator.opt()).append(SqlConstants.BLANK);
         sb.append(SqlConstants.PARAM);
-        return sb.toString();
-    }
-
-    /**
-     * IN 条件字符串拼接。
-     *
-     * @param key      列名
-     * @param value    集合值
-     * @param javaType Java 类型
-     * @return SQL 片段
-     */
-    public static Object patternIn(String key, Object value, String javaType) {
-        StringBuilder sb = new StringBuilder();
-        sb.append(key).append(" IN (").append(SqlAdaptUtils.joinCollection(javaType, value)).append(")");
         return sb.toString();
     }
 

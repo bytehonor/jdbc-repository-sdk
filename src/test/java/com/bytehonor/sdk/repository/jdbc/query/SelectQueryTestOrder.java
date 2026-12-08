@@ -34,7 +34,7 @@ public class SelectQueryTestOrder {
         SqlPrinter.print(sql, args);
         statement.check();
 
-        String target = "SELECT id, nickname, age, update_at, create_at FROM tbl_student WHERE age IN (1,2,3) AND create_at > ? AND nickname LIKE ? ORDER BY create_at DESC LIMIT 0,20";
-        assertTrue(target.equals(sql) && args.length == 2, "test");
+        String target = "SELECT id, nickname, age, update_at, create_at FROM tbl_student WHERE age IN (?,?,?) AND create_at > ? AND nickname LIKE ? ORDER BY create_at DESC LIMIT 0,20";
+        assertTrue(target.equals(sql) && args.length == 5, "test");
     }
 }

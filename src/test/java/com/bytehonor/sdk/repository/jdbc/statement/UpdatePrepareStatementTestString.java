@@ -41,8 +41,8 @@ public class UpdatePrepareStatementTestString {
         SqlPrinter.print(sql, args);
         statement.check();
 
-        String target = "UPDATE tbl_student SET age = ?,update_at = ? WHERE nickname IN ('aa','bb','cc') AND create_at > ?";
-        assertTrue(target.equals(sql) && args.length == 3, "test");
+        String target = "UPDATE tbl_student SET age = ?,update_at = ? WHERE nickname IN (?,?,?) AND create_at > ?";
+        assertTrue(target.equals(sql) && args.length == 6, "test");
     }
 
 }

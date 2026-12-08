@@ -32,8 +32,8 @@ public class LeftJoinPrepareStatementTest {
         SqlPrinter.print(sql, args);
         statement.check();
 
-        String target = "SELECT m.id, m.nickname, s.phone, m.update_at, m.create_at FROM tbl_student as m LEFT JOIN tbl_user_profile as s ON m.nickname = s.nickname WHERE m.age IN (1,2,3) AND m.create_at > ? AND m.nickname LIKE ? ORDER BY m.id DESC LIMIT 0,20";
-        assertTrue(target.equals(sql) && args.length == 2, "test");
+        String target = "SELECT m.id, m.nickname, s.phone, m.update_at, m.create_at FROM tbl_student as m LEFT JOIN tbl_user_profile as s ON m.nickname = s.nickname WHERE m.age IN (?,?,?) AND m.create_at > ? AND m.nickname LIKE ? ORDER BY m.id DESC LIMIT 0,20";
+        assertTrue(target.equals(sql) && args.length == 5, "test");
     }
 
 }

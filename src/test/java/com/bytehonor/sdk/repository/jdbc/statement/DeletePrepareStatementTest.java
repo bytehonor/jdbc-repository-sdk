@@ -31,8 +31,8 @@ public class DeletePrepareStatementTest {
         SqlPrinter.print(sql, args);
         statement.check();
 
-        String target = "DELETE FROM tbl_student WHERE age IN (1,2,3) AND create_at > ? AND nickname LIKE ?";
-        assertTrue(target.equals(sql) && args.length == 2, "test");
+        String target = "DELETE FROM tbl_student WHERE age IN (?,?,?) AND create_at > ? AND nickname LIKE ?";
+        assertTrue(target.equals(sql) && args.length == 5, "test");
     }
 
 }

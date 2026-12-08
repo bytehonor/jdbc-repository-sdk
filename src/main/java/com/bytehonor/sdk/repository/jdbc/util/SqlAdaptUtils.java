@@ -4,7 +4,6 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
 import java.sql.Statement;
-import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -14,11 +13,9 @@ import org.slf4j.LoggerFactory;
 
 import com.bytehonor.sdk.framework.lang.constant.BaseType;
 import com.bytehonor.sdk.framework.lang.core.BooleanKit;
-import com.bytehonor.sdk.framework.lang.core.CollectionKit;
 import com.bytehonor.sdk.framework.lang.core.DoubleKit;
 import com.bytehonor.sdk.framework.lang.core.IntegerKit;
 import com.bytehonor.sdk.framework.lang.core.LongKit;
-import com.bytehonor.sdk.framework.lang.core.Tools;
 import com.bytehonor.sdk.repository.jdbc.constant.SqlValueTypes;
 import com.bytehonor.sdk.repository.jdbc.exception.JdbcSdkException;
 import com.bytehonor.sdk.repository.jdbc.model.ModelField;
@@ -71,23 +68,63 @@ public class SqlAdaptUtils {
             return;
         }
         if (BaseType.LONG.equals(javaType)) {
-            ps.setLong(idx, LongKit.optional(field.getValue().toString(), 0L));
+            ps.setLong(idx, longOf(field));
             return;
         }
         if (BaseType.INTEGER.equals(javaType)) {
-            ps.setInt(idx, IntegerKit.optional(field.getValue().toString(), 0));
+            ps.setInt(idx, integerOf(field));
             return;
         }
         if (BaseType.BOOLEAN.equals(javaType)) {
-            ps.setBoolean(idx, BooleanKit.optional(field.getValue().toString(), false));
+            ps.setBoolean(idx, boolOf(field));
             return;
         }
         if (BaseType.DOUBLE.equals(javaType)) {
-            ps.setDouble(idx, DoubleKit.optional(field.getValue().toString(), 0.0));
+            ps.setDouble(idx, doubleOf(field));
             return;
         }
         LOG.error("not support, key:{}, value:{}, type:{}", field.getKey(), field.getValue(), javaType);
         throw new JdbcSdkException("not support type");
+    }
+
+    /**
+     * 解析失败即抛错：写库路径不接受「按默认值兜底」，否则类型不符会把 0 / false 静默写入。
+     */
+    private static long longOf(ModelField field) {
+        try {
+            return LongKit.parse(field.getValue().toString());
+        } catch (IllegalArgumentException e) {
+            throw notValue(field, "LONG", e);
+        }
+    }
+
+    private static int integerOf(ModelField field) {
+        try {
+            return IntegerKit.parse(field.getValue().toString());
+        } catch (IllegalArgumentException e) {
+            throw notValue(field, "INTEGER", e);
+        }
+    }
+
+    private static double doubleOf(ModelField field) {
+        try {
+            return DoubleKit.parse(field.getValue().toString());
+        } catch (IllegalArgumentException e) {
+            throw notValue(field, "DOUBLE", e);
+        }
+    }
+
+    private static boolean boolOf(ModelField field) {
+        try {
+            return BooleanKit.require(field.getValue().toString());
+        } catch (IllegalArgumentException e) {
+            throw notValue(field, "BOOLEAN", e);
+        }
+    }
+
+    private static JdbcSdkException notValue(ModelField field, String javaType, IllegalArgumentException e) {
+        LOG.error("not {}, key:{}, value:{}", javaType, field.getKey(), field.getValue());
+        return new JdbcSdkException("not " + javaType + ", key:" + field.getKey() + ", value:" + field.getValue(), e);
     }
 
     public static int toSqlType(String type) {
@@ -108,32 +145,4 @@ public class SqlAdaptUtils {
         throw new JdbcSdkException("not support type");
     }
 
-    public static String joinCollection(String type, Object value) {
-        Tools.requireNonNull(type, "type");
-        Tools.requireNonNull(value, "value");
-
-        boolean enabled = value instanceof Collection;
-        if (enabled == false) {
-            throw new JdbcSdkException("no collection, class:" + value.getClass().getName());
-        }
-
-        if (BaseType.STRING.equals(type)) {
-            return CollectionKit.joinSafe((Collection<?>) value);
-        }
-        if (BaseType.LONG.equals(type)) {
-            return CollectionKit.join((Collection<?>) value);
-        }
-        if (BaseType.INTEGER.equals(type)) {
-            return CollectionKit.join((Collection<?>) value);
-        }
-        if (BaseType.BOOLEAN.equals(type)) {
-            return CollectionKit.join((Collection<?>) value);
-        }
-        if (BaseType.DOUBLE.equals(type)) {
-            return CollectionKit.join((Collection<?>) value);
-        }
-
-        LOG.error("not support type, type:{}", type);
-        throw new JdbcSdkException("not support type:" + type);
-    }
 }

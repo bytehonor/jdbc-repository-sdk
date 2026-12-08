@@ -31,8 +31,8 @@ public class SelectPrepareStatementTestString {
         SqlPrinter.print(sql, args);
         statement.check();
 
-        String target = "SELECT id, nickname, age, update_at, create_at FROM tbl_student WHERE nickname IN ('aa','bb','cc') AND age > ? AND create_at > ? ORDER BY age DESC LIMIT 0,20";
-        assertTrue(target.equals(sql) && args.length == 2, "test");
+        String target = "SELECT id, nickname, age, update_at, create_at FROM tbl_student WHERE nickname IN (?,?,?) AND age > ? AND create_at > ? ORDER BY age DESC LIMIT 0,20";
+        assertTrue(target.equals(sql) && args.length == 5, "test");
     }
 
 }

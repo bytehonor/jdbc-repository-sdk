@@ -36,8 +36,8 @@ public class DeletePrepareStatementTestString {
         SqlPrinter.print(sql, args);
         statement.check();
 
-        String target = "DELETE FROM tbl_student WHERE age IN (1,2,3) AND nickname IN ('aa','bb','cc') AND create_at > ?";
-        assertTrue(target.equals(sql) && args.length == 1, "test");
+        String target = "DELETE FROM tbl_student WHERE age IN (?,?,?) AND nickname IN (?,?,?) AND create_at > ?";
+        assertTrue(target.equals(sql) && args.length == 7, "test");
     }
 
 }

@@ -36,8 +36,8 @@ public class GroupCountPrepareStatementTest {
         SqlPrinter.print(sql, args);
         statement.check();
 
-        String target = "SELECT `age` AS `value`, COUNT(id) AS `size` FROM tbl_student WHERE age IN (1,2,3) AND create_at > ? AND nickname LIKE ? GROUP BY `age` ORDER BY NULL";
-        assertTrue(target.equals(sql) && args.length == 2, "test");
+        String target = "SELECT `age` AS `value`, COUNT(id) AS `size` FROM tbl_student WHERE age IN (?,?,?) AND create_at > ? AND nickname LIKE ? GROUP BY `age` ORDER BY NULL";
+        assertTrue(target.equals(sql) && args.length == 5, "test");
     }
 
     @Test
@@ -59,7 +59,7 @@ public class GroupCountPrepareStatementTest {
         LOG.info("testWithOrder sql:[{}]", sql);
         statement.check();
 
-        String target = "SELECT `age` AS `value`, COUNT(id) AS `size` FROM tbl_student WHERE age IN (1,2,3) AND create_at > ? AND nickname LIKE ? GROUP BY `age` ORDER BY size DESC";
-        assertTrue(target.equals(sql) && args.length == 2, "testWithOrder");
+        String target = "SELECT `age` AS `value`, COUNT(id) AS `size` FROM tbl_student WHERE age IN (?,?,?) AND create_at > ? AND nickname LIKE ? GROUP BY `age` ORDER BY size DESC";
+        assertTrue(target.equals(sql) && args.length == 5, "testWithOrder");
     }
 }

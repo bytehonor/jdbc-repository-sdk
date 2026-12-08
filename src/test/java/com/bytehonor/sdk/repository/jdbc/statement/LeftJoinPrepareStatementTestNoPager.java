@@ -40,7 +40,7 @@ public class LeftJoinPrepareStatementTestNoPager {
 
         LOG.info("sql:[{}]", sql);
 
-        String target = "SELECT m.id, m.nickname, s.phone, m.update_at, m.create_at FROM tbl_student as m LEFT JOIN tbl_user_profile as s ON m.nickname = s.nickname WHERE m.age IN (1,2,3) AND m.create_at > ? AND m.nickname LIKE ? ORDER BY m.id DESC";
+        String target = "SELECT m.id, m.nickname, s.phone, m.update_at, m.create_at FROM tbl_student as m LEFT JOIN tbl_user_profile as s ON m.nickname = s.nickname WHERE m.age IN (?,?,?) AND m.create_at > ? AND m.nickname LIKE ? ORDER BY m.id DESC";
         assertTrue(target.equals(sql) && hasError, "testNoPager");
     }
 }

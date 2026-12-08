@@ -84,22 +84,4 @@ public class SqlConvertor {
         return list;
     }
 
-//    public static SqlFilter toFilter(QueryFilter filter) {
-//        Object value = filter.getValue();
-//        Object copy = "";
-//        String javaType = filter.getType();
-//        if (SqlOperator.IN.equals(filter.getOperator())) {
-//            copy = SqlFilter.appendIn(SqlAdaptUtils.joinCollection(javaType, value));
-//        } else if (SqlOperator.LIKE.equals(filter.getOperator())) {
-//            copy = SqlInjectUtils.like(value.toString(), true, true);
-//        } else if (SqlOperator.LIKE_LEFT.equals(filter.getOperator())) {
-//            copy = SqlInjectUtils.like(value.toString(), true, false);
-//        } else if (SqlOperator.LIKE_RIGHT.equals(filter.getOperator())) {
-//            copy = SqlInjectUtils.like(value.toString(), false, true);
-//        } else {
-//            copy = value;
-//        }
-//        return SqlFilter.create(filter.getKey(), copy, javaType, filter.getOperator());
-//    }
-
 }

@@ -61,8 +61,8 @@ public class UpdateQueryTestValueBlank {
         SqlPrinter.print(sql, args);
         statement.check();
 
-        String target = "UPDATE tbl_student SET nickname = ?,update_at = ? WHERE age IN (1,2,3) AND create_at > ?";
-        assertTrue(target.equals(sql) && args.length == 3, "test");
+        String target = "UPDATE tbl_student SET nickname = ?,update_at = ? WHERE age IN (?,?,?) AND create_at > ?";
+        assertTrue(target.equals(sql) && args.length == 6, "test");
     }
 
 }

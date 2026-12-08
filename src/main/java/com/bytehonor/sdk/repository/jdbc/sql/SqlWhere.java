@@ -1,21 +1,33 @@
 package com.bytehonor.sdk.repository.jdbc.sql;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import com.bytehonor.sdk.framework.lang.constant.QueryLogic;
 import com.bytehonor.sdk.framework.lang.constant.SqlOperator;
+import com.bytehonor.sdk.framework.lang.core.CollectionKit;
 import com.bytehonor.sdk.framework.lang.core.StringKit;
 import com.bytehonor.sdk.repository.jdbc.constant.SqlConstants;
+import com.bytehonor.sdk.repository.jdbc.exception.JdbcSdkException;
 import com.bytehonor.sdk.repository.jdbc.sql.SqlFilter.SqlFilterColumn;
 import com.bytehonor.sdk.repository.jdbc.sql.rewrite.KeyRewriter;
 
 /**
  * WHERE 子句构建器，负责维护过滤表达式、参数值和参数类型。
+ * <p>
+ * 不变量：{@code ?} 占位符个数必须与 values / sqlTypes / javaTypes 的长度一致。
+ * 因此「不接受的条件」必须在写入 SQL 之前丢弃，{@link #filter(SqlFilterColumn)} 是唯一入口。
+ * </p>
  *
  * @author lijianqiang
  */
 public class SqlWhere implements SqlPart {
+
+    private static final Logger LOG = LoggerFactory.getLogger(SqlWhere.class);
 
     private final QueryLogic logic;
 
@@ -39,10 +51,10 @@ public class SqlWhere implements SqlPart {
         this.filter = SqlFilter.plain();
         this.rewriter = rewriter;
         this.sql = new StringBuilder();
-        this.keys = new ArrayList<String>(128);
-        this.values = new ArrayList<Object>(128);
-        this.sqlTypes = new ArrayList<Integer>(128);
-        this.javaTypes = new ArrayList<String>(128);
+        this.keys = new ArrayList<String>();
+        this.values = new ArrayList<Object>();
+        this.sqlTypes = new ArrayList<Integer>();
+        this.javaTypes = new ArrayList<String>();
     }
 
     public static SqlWhere create(QueryLogic logic, KeyRewriter rewriter) {
@@ -50,13 +62,27 @@ public class SqlWhere implements SqlPart {
     }
 
     /**
-     * 追加一个过滤列，并同步写入 SQL 片段与参数列表。
+     * 追加一个过滤列。
+     * <p>
+     * 判定与写入必须在同一处完成：条件被拒绝时既不能进 SQL，也不能进参数列表，否则会出现
+     * 「SQL 有占位符但无参数」或「有参数但 SQL 无占位符」的错位。
+     * </p>
      *
      * @param column 过滤列
      * @return 当前对象
      */
     public SqlWhere filter(SqlFilterColumn column) {
-        filter.with(column);
+        if (SqlFilterColumn.accept(column) == false) {
+            LOG.debug("filter rejected, key:{}", column == null ? null : column.getKey());
+            return this;
+        }
+        if (SqlOperator.IN.equals(column.getOperator()) && CollectionKit.isEmpty(asCollection(column.getValue()))) {
+            // IN () 不是合法 SQL，空集合视作无条件
+            LOG.debug("in filter empty, key:{}", column.getKey());
+            return this;
+        }
+
+        filter.add(column);
         doRead(column);
         return this;
     }
@@ -73,16 +99,43 @@ public class SqlWhere implements SqlPart {
         }
         this.keys.add(key); // keys 只做记录，不与占位符一一对应。
 
-        // IN 分支直接拼接列表，其它操作符使用占位符并进入 values/sqlTypes。
         if (SqlOperator.IN.equals(column.getOperator())) {
-            this.sql.append(SqlFilter.patternIn(key, column.getValue(), column.getJavaType()));
-        } else {
-            this.sql.append(SqlFilter.patternOf(key, column.getOperator()));
-            this.values.add(SqlFilter.valueOf(column));
+            appendIn(key, column);
+            return;
+        }
+
+        this.sql.append(SqlFilter.patternOf(key, column.getOperator()));
+        this.values.add(SqlFilter.valueOf(column));
+        this.sqlTypes.add(column.getSqlType());
+        this.javaTypes.add(column.getJavaType());
+    }
+
+    /**
+     * IN 条件逐元素占位：值一律作为参数绑定，不参与 SQL 文本拼接。
+     */
+    private void appendIn(String key, SqlFilterColumn column) {
+        Collection<?> items = asCollection(column.getValue());
+        this.sql.append(key).append(" IN (");
+        int index = 0;
+        for (Object item : items) {
+            if (index > 0) {
+                this.sql.append(SqlConstants.CON);
+            }
+            index++;
+            this.sql.append(SqlConstants.PARAM);
+            this.values.add(item);
             this.sqlTypes.add(column.getSqlType());
             this.javaTypes.add(column.getJavaType());
         }
+        this.sql.append(")");
+    }
 
+    private static Collection<?> asCollection(Object value) {
+        if (value instanceof Collection) {
+            return (Collection<?>) value;
+        }
+        throw new JdbcSdkException(
+                "IN filter requires Collection, was:" + (value == null ? "null" : value.getClass().getName()));
     }
 
     @Override
