@@ -1,0 +1,98 @@
+package com.bytehonor.sdk.repository.jdbc.model;
+
+import com.bytehonor.sdk.framework.lang.bean.function.SetLong;
+import com.bytehonor.sdk.framework.lang.core.Tools;
+
+/**
+ * 实体描述符：类型、主键写回器与读写映射。
+ * <p>
+ * 一个实体只声明一次本对象，DAO 侧不再分别持有 type / getter / setter 三段配置。
+ * </p>
+ * <p>
+ * 实例会被 {@code AbstractJdbcDao} 的构造器读取，因此实现方应在静态初始化阶段构建本对象：
+ * 父类构造先于子类实例字段初始化，构造器里读实例字段只会拿到 null。
+ * </p>
+ *
+ * @param <T> 实体类型
+ * @author lijianqiang
+ */
+public class ModelClass<T> {
+
+    private final Class<T> type;
+
+    private final SetLong<T> idSetter;
+
+    private final ModelGetterMapper<T> getterMapper;
+
+    private final ModelSetterMapper<T> fullMapper;
+
+    private final ModelSetterMapper<T> briefMapper;
+
+    private ModelClass(Class<T> type, SetLong<T> idSetter, ModelGetterMapper<T> getterMapper,
+            ModelSetterMapper<T> fullMapper, ModelSetterMapper<T> briefMapper) {
+        this.type = type;
+        this.idSetter = idSetter;
+        this.getterMapper = getterMapper;
+        this.fullMapper = fullMapper;
+        this.briefMapper = briefMapper != null ? briefMapper : fullMapper;
+    }
+
+    /**
+     * @param type         实体类型
+     * @param idSetter     主键写回器，如 {@code Entity::setId}
+     * @param getterMapper 写入取值映射
+     * @param fullMapper   详情读映射（全部列）
+     * @param briefMapper  列表读映射（不含 heavy 列），为 null 时复用 {@code fullMapper}
+     */
+    public static <T> ModelClass<T> of(Class<T> type, SetLong<T> idSetter, ModelGetterMapper<T> getterMapper,
+            ModelSetterMapper<T> fullMapper, ModelSetterMapper<T> briefMapper) {
+        Tools.requireNonNull(type, "type");
+        Tools.requireNonNull(idSetter, "idSetter");
+        Tools.requireNonNull(getterMapper, "getterMapper");
+        Tools.requireNonNull(fullMapper, "fullMapper");
+
+        return new ModelClass<T>(type, idSetter, getterMapper, fullMapper, briefMapper);
+    }
+
+    /**
+     * 按实体注解自动生成读写成映射：字段清单来自 {@code @SqlTable} / {@code @SqlColumn}，
+     * {@code heavy} 字段只进 full，不进 brief。
+     * <p>
+     * 生成结果与手写映射等价：getter 跳过空值，主键与时间戳仍由 insert/update 的列处理逻辑负责。
+     * </p>
+     *
+     * @param type     实体类型
+     * @param idSetter 主键写回器
+     */
+    public static <T> ModelClass<T> auto(Class<T> type, SetLong<T> idSetter) {
+        Tools.requireNonNull(type, "type");
+        Tools.requireNonNull(idSetter, "idSetter");
+
+        ModelAccessors accessors = ModelAccessors.of(type);
+        return new ModelClass<T>(type, idSetter,
+                new AutoGetterMapper<T>(accessors),
+                new AutoSetterMapper<T>(type, accessors, idSetter, false),
+                new AutoSetterMapper<T>(type, accessors, idSetter, true));
+    }
+
+    public Class<T> getType() {
+        return type;
+    }
+
+    public SetLong<T> getIdSetter() {
+        return idSetter;
+    }
+
+    public ModelGetterMapper<T> getGetterMapper() {
+        return getterMapper;
+    }
+
+    public ModelSetterMapper<T> getFullMapper() {
+        return fullMapper;
+    }
+
+    public ModelSetterMapper<T> getBriefMapper() {
+        return briefMapper;
+    }
+
+}

@@ -80,6 +80,19 @@ public class ModelGetter<T> {
         fields.add(ModelField.of(key, value));
     }
 
+    /**
+     * 直接登记字段值（列名 + 值），供 {@link AutoGetterMapper} 这类无 lambda 的调用方使用。
+     *
+     * @param column 列名，下划线形式
+     * @param value  非空字段值
+     */
+    public void add(String column, Object value) {
+        if (value == null) {
+            return;
+        }
+        fields.add(ModelField.of(column, value));
+    }
+
     public T getModel() {
         return model;
     }

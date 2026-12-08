@@ -11,26 +11,29 @@ import com.bytehonor.sdk.framework.lang.bean.function.GetString;
 import com.bytehonor.sdk.framework.lang.bean.function.SetLong;
 import com.bytehonor.sdk.framework.lang.constant.BaseType;
 import com.bytehonor.sdk.framework.lang.constant.SqlOperator;
+import com.bytehonor.sdk.framework.lang.core.Tools;
 import com.bytehonor.sdk.framework.lang.query.QueryCondition;
 import com.bytehonor.sdk.framework.lang.query.QueryFilterColumn;
 import com.bytehonor.sdk.repository.jdbc.constant.Projection;
 import com.bytehonor.sdk.repository.jdbc.model.GroupStats;
-import com.bytehonor.sdk.repository.jdbc.model.ModelGetterMapper;
-import com.bytehonor.sdk.repository.jdbc.model.ModelSetterMapper;
+import com.bytehonor.sdk.repository.jdbc.model.ModelClass;
 
 /**
- * 单表 DAO 通用骨架：把「按实体的固定动作」收在这里，子类只声明类型与映射。
+ * 单表 DAO 通用骨架：把「按实体的固定动作」收在这里，子类只提供 {@link ModelClass} 描述符。
  *
  * <p>
  * 读路径分两种投影：
  * </p>
  * <ul>
- * <li>{@link #get(Long)} / {@link #getBy(String, Object, String)} 走 {@link #fullMapper()} + {@link Projection#FULL}；</li>
- * <li>{@link #list(QueryCondition)} 走 {@link #briefMapper()} + {@link Projection#BRIEF}。</li>
+ * <li>{@link #get(Long)} / {@link #getBy(String, Object, String)} 走 full 映射 + {@link Projection#FULL}；</li>
+ * <li>{@link #list(QueryCondition)} 走 brief 映射 + {@link Projection#BRIEF}。</li>
  * </ul>
  * <p>
- * 没有 {@code @SqlColumn(heavy = true)} 字段的实体，brief 与 full 等价，子类不需覆盖 {@link #briefMapper()}。
- * 有 heavy 字段时子类必须同时覆盖 {@link #briefMapper()}（不绑这些列）——否则 SQL 未取该列而映射去读，会抛错。
+ * 没有 {@code @SqlColumn(heavy = true)} 字段的实体，brief 与 full 等价，{@link ModelClass#of} 的 briefMapper
+ * 传 null 即可。有 heavy 字段时必须传一个不绑这些列的映射——否则 SQL 未取该列而映射去读，会抛错。
+ * </p>
+ * <p>
+ * 子类在构造器中通过 {@code super(MODEL)} 注入 {@link ModelClass}，基类不回调子类代码。
  * </p>
  *
  * @param <T> 实体类型
@@ -41,53 +44,47 @@ public abstract class AbstractJdbcDao<T> {
     @Autowired
     protected JdbcProxyDao jdbcProxyDao;
 
-    /**
-     * 实体类型
-     */
-    protected abstract Class<T> type();
+    private final ModelClass<T> model;
 
     /**
-     * 写入取值映射（insert / update）
+     * 由子类在构造器中注入描述符。
+     * <p>
+     * 刻意不在构造器里回调子类方法（{@code build()}）：父类构造先于子类字段初始化，
+     * 那样的虚调用只能读到 null。改为传参后，子类必须在 {@code super(MODEL)} 传静态常量，
+     * 写错编译不过。
+     * </p>
+     *
+     * @param model 实体描述符，非空
      */
-    protected abstract ModelGetterMapper<T> getterMapper();
-
-    /**
-     * 详情读映射：绑定全部列
-     */
-    protected abstract ModelSetterMapper<T> fullMapper();
-
-    /**
-     * 列表读映射：默认与详情一致；实体含 heavy 字段时覆盖为不含 heavy 列的映射
-     */
-    protected ModelSetterMapper<T> briefMapper() {
-        return fullMapper();
+    protected AbstractJdbcDao(ModelClass<T> model) {
+        this.model = Tools.requireNonNull(model, "model");
     }
 
     public int deleteById(Long id) {
-        return jdbcProxyDao.deleteById(type(), id);
+        return jdbcProxyDao.deleteById(model.getType(), id);
     }
 
     public int delete(QueryCondition condition) {
-        return jdbcProxyDao.delete(type(), condition);
+        return jdbcProxyDao.delete(model.getType(), condition);
     }
 
     /**
-     * 插入并取回自增主键。
+     * 插入并取回自增主键，主键写回器取自 {@link ModelClass#getIdSetter()}。
      *
-     * @param model    实体
-     * @param idSetter 主键写回器，如 {@code Entity::setId}
+     * @param entity 实体
      * @return 入参实体（已写回主键）
      */
-    public T insert(T model, SetLong<T> idSetter) {
-        long id = jdbcProxyDao.insert(model, getterMapper());
+    public T insert(T entity) {
+        long id = jdbcProxyDao.insert(entity, model.getGetterMapper());
+        SetLong<T> idSetter = model.getIdSetter();
         if (idSetter != null) {
-            idSetter.accept(model, id);
+            idSetter.accept(entity, id);
         }
-        return model;
+        return entity;
     }
 
     public T get(Long id) {
-        return jdbcProxyDao.queryById(type(), id, fullMapper());
+        return jdbcProxyDao.queryById(model.getType(), id, model.getFullMapper());
     }
 
     /**
@@ -101,42 +98,42 @@ public abstract class AbstractJdbcDao<T> {
     public T getBy(String column, Object value, String javaType) {
         QueryCondition condition = QueryCondition.one();
         condition.filter(QueryFilterColumn.of(column, value, javaType, SqlOperator.EQ));
-        return unique(jdbcProxyDao.query(type(), condition, fullMapper(), Projection.FULL));
+        return unique(jdbcProxyDao.query(model.getType(), condition, model.getFullMapper(), Projection.FULL));
     }
 
     public T getBy(String column, String value) {
         return getBy(column, value, BaseType.STRING);
     }
 
-    public int updateById(T model, Long id) {
-        return jdbcProxyDao.updateById(model, id, getterMapper());
+    public int updateById(T entity, Long id) {
+        return jdbcProxyDao.updateById(entity, id, model.getGetterMapper());
     }
 
-    public int update(T model, QueryCondition condition) {
-        return jdbcProxyDao.update(model, condition, getterMapper());
+    public int update(T entity, QueryCondition condition) {
+        return jdbcProxyDao.update(entity, condition, model.getGetterMapper());
     }
 
     public int count(QueryCondition condition) {
-        return jdbcProxyDao.count(type(), condition);
+        return jdbcProxyDao.count(model.getType(), condition);
     }
 
     /**
      * 列表查询（BRIEF 投影，不取 heavy 字段）。
      */
     public List<T> list(QueryCondition condition) {
-        return jdbcProxyDao.query(type(), condition, briefMapper(), Projection.BRIEF);
+        return jdbcProxyDao.query(model.getType(), condition, model.getBriefMapper(), Projection.BRIEF);
     }
 
     public List<String> strings(GetString<T> getter, QueryCondition condition) {
-        return jdbcProxyDao.strings(type(), getter, condition);
+        return jdbcProxyDao.strings(model.getType(), getter, condition);
     }
 
     public List<Long> longs(GetLong<T> getter, QueryCondition condition) {
-        return jdbcProxyDao.longs(type(), getter, condition);
+        return jdbcProxyDao.longs(model.getType(), getter, condition);
     }
 
     public List<GroupStats> groupCount(ClassGetter<T, ?> getter, QueryCondition condition) {
-        return jdbcProxyDao.groupCount(type(), getter, condition);
+        return jdbcProxyDao.groupCount(model.getType(), getter, condition);
     }
 
     /**
@@ -144,5 +141,12 @@ public abstract class AbstractJdbcDao<T> {
      */
     protected T unique(List<T> list) {
         return DataAccessUtils.uniqueResult(list);
+    }
+
+    /**
+     * 实体描述符（供子类判断投影等场景使用）。
+     */
+    protected ModelClass<T> model() {
+        return model;
     }
 }
