@@ -6,15 +6,15 @@ import java.lang.invoke.SerializedLambda;
 import java.lang.reflect.Field;
 import java.util.Arrays;
 import java.util.List;
+import java.util.function.Supplier;
 
 import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.core.annotation.AnnotationUtils;
 
-import com.bytehonor.sdk.framework.lang.function.ClassGetter;
-import com.bytehonor.sdk.framework.lang.function.ObjectGetter;
-import com.bytehonor.sdk.framework.lang.function.consumer.ConsumeString;
+import com.bytehonor.sdk.framework.lang.bean.ClassGetter;
+import com.bytehonor.sdk.framework.lang.bean.function.ConsumeString;
 import com.bytehonor.sdk.repository.jdbc.annotation.SqlColumn;
 import com.bytehonor.sdk.repository.jdbc.annotation.SqlTable;
 import com.bytehonor.sdk.repository.jdbc.function.IConvert;
@@ -33,7 +33,7 @@ public class AnnotationTest {
         student.setCreateAt(now);
         student.setUpdateAt(now);
 
-        ObjectGetter<String> getter = student::getNickname;
+        Supplier<String> getter = student::getNickname;
         LOG.info("getter:{} = {}", getter.toString(), getter.get());
 
         ClassGetter<Student, ?> nn = Student::getNickname;

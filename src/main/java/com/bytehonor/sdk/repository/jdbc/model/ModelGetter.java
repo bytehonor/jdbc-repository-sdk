@@ -4,12 +4,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.bytehonor.sdk.framework.lang.core.Tools;
-import com.bytehonor.sdk.framework.lang.function.Getters;
-import com.bytehonor.sdk.framework.lang.function.getter.GetBoolean;
-import com.bytehonor.sdk.framework.lang.function.getter.GetDouble;
-import com.bytehonor.sdk.framework.lang.function.getter.GetInteger;
-import com.bytehonor.sdk.framework.lang.function.getter.GetLong;
-import com.bytehonor.sdk.framework.lang.function.getter.GetString;
+import com.bytehonor.sdk.framework.lang.bean.Getters;
+import com.bytehonor.sdk.framework.lang.bean.function.GetBoolean;
+import com.bytehonor.sdk.framework.lang.bean.function.GetDouble;
+import com.bytehonor.sdk.framework.lang.bean.function.GetInteger;
+import com.bytehonor.sdk.framework.lang.bean.function.GetLong;
+import com.bytehonor.sdk.framework.lang.bean.function.GetString;
 
 /**
  * 模型字段提取器，把 getter 表达式转换为待持久化字段集合。

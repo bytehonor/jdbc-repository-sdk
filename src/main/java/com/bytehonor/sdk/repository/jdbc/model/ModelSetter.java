@@ -5,12 +5,12 @@ import java.sql.SQLException;
 import java.util.function.Supplier;
 
 import com.bytehonor.sdk.framework.lang.core.Tools;
-import com.bytehonor.sdk.framework.lang.function.Setters;
-import com.bytehonor.sdk.framework.lang.function.setter.SetBoolean;
-import com.bytehonor.sdk.framework.lang.function.setter.SetDouble;
-import com.bytehonor.sdk.framework.lang.function.setter.SetInteger;
-import com.bytehonor.sdk.framework.lang.function.setter.SetLong;
-import com.bytehonor.sdk.framework.lang.function.setter.SetString;
+import com.bytehonor.sdk.framework.lang.bean.Setters;
+import com.bytehonor.sdk.framework.lang.bean.function.SetBoolean;
+import com.bytehonor.sdk.framework.lang.bean.function.SetDouble;
+import com.bytehonor.sdk.framework.lang.bean.function.SetInteger;
+import com.bytehonor.sdk.framework.lang.bean.function.SetLong;
+import com.bytehonor.sdk.framework.lang.bean.function.SetString;
 import com.bytehonor.sdk.repository.jdbc.sql.SqlResult;
 
 /**
