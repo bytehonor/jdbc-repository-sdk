@@ -1,5 +1,6 @@
 package com.bytehonor.sdk.repository.jdbc.statement;
 
+import com.bytehonor.sdk.repository.jdbc.constant.Projection;
 import com.bytehonor.sdk.repository.jdbc.exception.JdbcSdkException;
 import com.bytehonor.sdk.repository.jdbc.sql.SqlCondition;
 import com.bytehonor.sdk.repository.jdbc.sql.SqlFormatter;
@@ -14,14 +15,21 @@ import com.bytehonor.sdk.repository.jdbc.util.SqlInjectUtils;
  */
 public class SelectPrepareStatement extends AbstractPrepareStatement {
 
+    private final Projection projection;
+
     public SelectPrepareStatement(Class<?> clazz, SqlCondition condition) {
+        this(clazz, condition, Projection.FULL);
+    }
+
+    public SelectPrepareStatement(Class<?> clazz, SqlCondition condition, Projection projection) {
         super(clazz, condition);
+        this.projection = projection != null ? projection : Projection.FULL;
     }
 
     @Override
     public String sql() {
         StringBuilder sql = new StringBuilder();
-        sql.append("SELECT ").append(table.getFullColumns()).append(" FROM ").append(table.getName());
+        sql.append("SELECT ").append(table.columns(projection)).append(" FROM ").append(table.getName());
         SqlFormatter.connect(sql, condition.getWhere(), condition.getOrder(), condition.getPager());
         return sql.toString();
     }

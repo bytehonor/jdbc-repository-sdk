@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Set;
 
 import com.bytehonor.sdk.framework.lang.core.StringKit;
+import com.bytehonor.sdk.repository.jdbc.constant.Projection;
 
 /**
  * 单表元数据定义，包含表名、主键、字段与列集合。
@@ -40,6 +41,11 @@ public class MetaTable implements Serializable {
 
     private String fullColumns;
 
+    /**
+     * 排除 heavy 字段后的列集，列表投影使用
+     */
+    private String briefColumns;
+
     public MetaTable() {
         fields = new ArrayList<MetaTableField>();
         camels = new HashSet<String>();
@@ -48,6 +54,10 @@ public class MetaTable implements Serializable {
 
     /**
      * 计算并冻结列缓存，供查询 SQL 直接复用。
+     * <p>
+     * 同时生成两份列集：{@code fullColumns} 含全部列；{@code briefColumns} 排除
+     * {@code heavy} 字段（列表投影用）。无 heavy 字段时两者相同。
+     * </p>
      */
     public void finish() {
         if (StringKit.isEmpty(fullColumns) == false) {
@@ -55,14 +65,20 @@ public class MetaTable implements Serializable {
         }
         camels = new HashSet<String>();
         underlines = new HashSet<String>();
-        StringBuilder sb = new StringBuilder();
-        sb.append(primary);
+        StringBuilder full = new StringBuilder();
+        StringBuilder brief = new StringBuilder();
+        full.append(primary);
+        brief.append(primary);
         for (MetaTableField field : fields) {
             camels.add(field.getCamel());
             underlines.add(field.getUnderline());
-            sb.append(", ").append(field.getUnderline());
+            full.append(", ").append(field.getUnderline());
+            if (field.isHeavy() == false) {
+                brief.append(", ").append(field.getUnderline());
+            }
         }
-        fullColumns = sb.toString();
+        fullColumns = full.toString();
+        briefColumns = brief.toString();
     }
 
     public String getClazz() {
@@ -119,6 +135,23 @@ public class MetaTable implements Serializable {
 
     public void setFullColumns(String fullColumns) {
         this.fullColumns = fullColumns;
+    }
+
+    public String getBriefColumns() {
+        return briefColumns;
+    }
+
+    /**
+     * 按投影取 SELECT 列集。
+     *
+     * @param projection 投影，为 null 时按 {@link Projection#FULL} 处理
+     * @return 逗号分隔的列名
+     */
+    public String columns(Projection projection) {
+        if (Projection.BRIEF.equals(projection) && StringKit.isEmpty(briefColumns) == false) {
+            return briefColumns;
+        }
+        return fullColumns;
     }
 
 }

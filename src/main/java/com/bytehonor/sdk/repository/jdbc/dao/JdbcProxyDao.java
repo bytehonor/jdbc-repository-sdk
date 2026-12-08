@@ -24,6 +24,7 @@ import com.bytehonor.sdk.framework.lang.core.CollectionKit;
 import com.bytehonor.sdk.framework.lang.core.Tools;
 import com.bytehonor.sdk.framework.lang.query.QueryCondition;
 import com.bytehonor.sdk.repository.jdbc.JdbcConfig;
+import com.bytehonor.sdk.repository.jdbc.constant.Projection;
 import com.bytehonor.sdk.repository.jdbc.model.GroupStats;
 import com.bytehonor.sdk.repository.jdbc.model.ModelField;
 import com.bytehonor.sdk.repository.jdbc.model.ModelGetterMapper;
@@ -64,26 +65,46 @@ public class JdbcProxyDao {
      * @return 命中数据列表
      */
     public <T> List<T> query(Class<T> clazz, QueryCondition condition, ModelSetterMapper<T> mapper) {
+        return query(clazz, condition, mapper, Projection.FULL);
+    }
+
+    /**
+     * 按条件查询实体列表，可指定列投影。
+     * <p>
+     * {@link Projection#BRIEF} 会同时影响 SELECT 列集与结果映射：mapper 必须跳过 heavy 字段，
+     * 否则会因列不在结果集中而抛错。
+     * </p>
+     *
+     * @param clazz      数据模型类型
+     * @param condition  查询条件
+     * @param mapper     结果映射器
+     * @param projection 列投影
+     * @return 命中数据列表
+     */
+    public <T> List<T> query(Class<T> clazz, QueryCondition condition, ModelSetterMapper<T> mapper,
+            Projection projection) {
         Tools.requireNonNull(clazz, "clazz");
         Tools.requireNonNull(condition, "condition");
         Tools.requireNonNull(mapper, "mapper");
 
-        return doQuery(clazz, SqlConvertor.convert(condition), mapper);
+        return doQuery(clazz, SqlConvertor.convert(condition), mapper, projection);
     }
 
-    private <T> List<T> doQuery(Class<T> clazz, SqlCondition condition, ModelSetterMapper<T> mapper) {
+    private <T> List<T> doQuery(Class<T> clazz, SqlCondition condition, ModelSetterMapper<T> mapper,
+            Projection projection) {
         Tools.requireNonNull(clazz, "clazz");
         Tools.requireNonNull(condition, "condition");
         Tools.requireNonNull(mapper, "mapper");
 
         if (condition.unlimited()) {
-            return doQuerySelectAll(clazz, condition, mapper);
+            return doQuerySelectAll(clazz, condition, mapper, projection);
         }
 
-        return doQuerySelect(clazz, condition, mapper);
+        return doQuerySelect(clazz, condition, mapper, projection);
     }
 
-    private <T> List<T> doQuerySelectAll(Class<T> clazz, SqlCondition condition, ModelSetterMapper<T> mapper) {
+    private <T> List<T> doQuerySelectAll(Class<T> clazz, SqlCondition condition, ModelSetterMapper<T> mapper,
+            Projection projection) {
         int total = doCount(clazz, condition);
         if (total < 1) {
             return new ArrayList<T>();
@@ -98,7 +119,7 @@ public class JdbcProxyDao {
             // 注意：这里会修改传入的 condition 分页参数，默认用于一次性调用链。
             condition.limit(limit);
             condition.offset(offset);
-            part = doQuerySelect(clazz, condition, mapper);
+            part = doQuerySelect(clazz, condition, mapper, projection);
             if (CollectionKit.isEmpty(part)) {
                 break;
             }
@@ -108,8 +129,9 @@ public class JdbcProxyDao {
         return result;
     }
 
-    private <T> List<T> doQuerySelect(Class<T> clazz, SqlCondition condition, ModelSetterMapper<T> mapper) {
-        PrepareStatement statement = PrepareStatementBuilder.select(clazz, condition);
+    private <T> List<T> doQuerySelect(Class<T> clazz, SqlCondition condition, ModelSetterMapper<T> mapper,
+            Projection projection) {
+        PrepareStatement statement = PrepareStatementBuilder.select(clazz, condition, projection);
         String sql = statement.sql();
         Object[] args = statement.args();
 
@@ -156,7 +178,7 @@ public class JdbcProxyDao {
         Tools.requireNonNull(clazz, "clazz");
         Tools.requireNonNull(id, "id");
 
-        List<T> result = doQuerySelect(clazz, SqlCondition.id(id), mapper);
+        List<T> result = doQuerySelect(clazz, SqlCondition.id(id), mapper, Projection.FULL);
         return DataAccessUtils.uniqueResult(result);
     }
 

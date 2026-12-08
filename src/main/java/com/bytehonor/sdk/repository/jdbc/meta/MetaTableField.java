@@ -22,6 +22,11 @@ public class MetaTableField {
      */
     private String type;
 
+    /**
+     * 是否大字段：{@code @SqlColumn(heavy = true)} 标记，列表投影不取
+     */
+    private boolean heavy;
+
     public MetaTableField() {
         this("", "", "");
     }
@@ -30,6 +35,7 @@ public class MetaTableField {
         this.camel = camel;
         this.underline = underline;
         this.type = type;
+        this.heavy = false;
     }
 
     public String getCamel() {
@@ -54,6 +60,14 @@ public class MetaTableField {
 
     public void setType(String type) {
         this.type = type;
+    }
+
+    public boolean isHeavy() {
+        return heavy;
+    }
+
+    public void setHeavy(boolean heavy) {
+        this.heavy = heavy;
     }
 
 }

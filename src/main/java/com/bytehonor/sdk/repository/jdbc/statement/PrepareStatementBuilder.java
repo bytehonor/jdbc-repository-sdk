@@ -2,6 +2,7 @@ package com.bytehonor.sdk.repository.jdbc.statement;
 
 import com.bytehonor.sdk.framework.lang.bean.ClassGetter;
 import com.bytehonor.sdk.framework.lang.core.Tools;
+import com.bytehonor.sdk.repository.jdbc.constant.Projection;
 import com.bytehonor.sdk.repository.jdbc.sql.SqlCondition;
 
 /**
@@ -12,10 +13,14 @@ import com.bytehonor.sdk.repository.jdbc.sql.SqlCondition;
 public final class PrepareStatementBuilder {
 
     public static PrepareStatement select(Class<?> clazz, SqlCondition condition) {
+        return select(clazz, condition, Projection.FULL);
+    }
+
+    public static PrepareStatement select(Class<?> clazz, SqlCondition condition, Projection projection) {
         Tools.requireNonNull(clazz, "clazz");
         Tools.requireNonNull(condition, "condition");
 
-        return new SelectPrepareStatement(clazz, condition);
+        return new SelectPrepareStatement(clazz, condition, projection);
     }
 
     public static PrepareStatement selectById(Class<?> clazz, Long id) {

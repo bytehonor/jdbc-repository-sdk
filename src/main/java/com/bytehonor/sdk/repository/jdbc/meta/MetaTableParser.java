@@ -79,11 +79,13 @@ public class MetaTableParser {
             String underline = "";
             if (field.isAnnotationPresent(SqlColumn.class)) {
                 SqlColumn sqlColumn = AnnotationUtils.getAnnotation(field, SqlColumn.class);
-                LOG.debug("camel:{}, column name:{}, ignore:{}", camel, sqlColumn.name(), sqlColumn.ignore());
+                LOG.debug("camel:{}, column name:{}, ignore:{}, heavy:{}", camel, sqlColumn.name(),
+                        sqlColumn.ignore(), sqlColumn.heavy());
                 if (sqlColumn.ignore()) {
                     continue;
                 }
                 underline = sqlColumn.name();
+                tableField.setHeavy(sqlColumn.heavy());
             }
             if (StringKit.isEmpty(underline)) {
                 LOG.debug("camel:{}, use camelToUnderline", camel);
