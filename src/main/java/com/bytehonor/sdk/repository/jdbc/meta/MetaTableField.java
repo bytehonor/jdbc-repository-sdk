@@ -28,13 +28,9 @@ public class MetaTableField {
     private boolean heavy;
 
     public MetaTableField() {
-        this("", "", "");
-    }
-
-    public MetaTableField(String camel, String underline, String type) {
-        this.camel = camel;
-        this.underline = underline;
-        this.type = type;
+        this.camel = "";
+        this.underline = "";
+        this.type = "";
         this.heavy = false;
     }
 

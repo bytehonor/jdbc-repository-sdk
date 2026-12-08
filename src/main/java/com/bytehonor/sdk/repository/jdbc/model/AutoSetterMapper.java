@@ -55,22 +55,22 @@ public class AutoSetterMapper<T> extends ModelSetterMapper<T> {
     }
 
     private static Object read(ResultSet rs, ModelAccessors.FieldAccessor accessor) throws SQLException {
-        String javaType = accessor.type();
-        if (BaseType.STRING.equals(javaType)) {
+        String baseType = accessor.type();
+        if (BaseType.STRING.equals(baseType)) {
             return rs.getString(accessor.column());
         }
-        if (BaseType.LONG.equals(javaType)) {
+        if (BaseType.LONG.equals(baseType)) {
             return rs.getLong(accessor.column());
         }
-        if (BaseType.INTEGER.equals(javaType)) {
+        if (BaseType.INTEGER.equals(baseType)) {
             return rs.getInt(accessor.column());
         }
-        if (BaseType.BOOLEAN.equals(javaType)) {
+        if (BaseType.BOOLEAN.equals(baseType)) {
             return rs.getBoolean(accessor.column());
         }
-        if (BaseType.DOUBLE.equals(javaType)) {
+        if (BaseType.DOUBLE.equals(baseType)) {
             return rs.getDouble(accessor.column());
         }
-        throw new JdbcSdkException("not support type:" + javaType + ", column:" + accessor.column());
+        throw new JdbcSdkException("not support type:" + baseType + ", column:" + accessor.column());
     }
 }

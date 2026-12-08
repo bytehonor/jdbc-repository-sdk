@@ -57,7 +57,7 @@ public class InsertPrepareStatement extends AbstractPrepareStatement {
             saveColumns.add(field.getKey());
             saveValues.add(field.getValue());
             // Java 类型名 -> java.sql.Types 整数值。
-            saveTypes.add(SqlTypeAdapter.toSqlType(field.getJavaType()));
+            saveTypes.add(SqlTypeAdapter.toSqlType(field.getBaseType()));
         }
 
         if (LOG.isDebugEnabled()) {

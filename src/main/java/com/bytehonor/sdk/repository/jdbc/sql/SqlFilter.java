@@ -115,24 +115,24 @@ public class SqlFilter {
 
         private final int sqlType;
 
-        private final String javaType;
+        private final String baseType;
 
         private final SqlOperator operator;
 
-        private SqlFilterColumn(String key, Object value, int sqlType, String javaType, SqlOperator operator) {
+        private SqlFilterColumn(String key, Object value, int sqlType, String baseType, SqlOperator operator) {
             this.key = key;
             this.value = value;
             this.sqlType = sqlType;
-            this.javaType = javaType;
+            this.baseType = baseType;
             this.operator = operator;
         }
 
         public static SqlFilterColumn create(String key, Object value, int sqlType, SqlOperator operator) {
-            return new SqlFilterColumn(key, value, sqlType, SqlTypeAdapter.toJavaType(sqlType), operator);
+            return new SqlFilterColumn(key, value, sqlType, SqlTypeAdapter.toBaseType(sqlType), operator);
         }
 
-        public static SqlFilterColumn create(String key, Object value, String javaType, SqlOperator operator) {
-            return new SqlFilterColumn(key, value, SqlTypeAdapter.toSqlType(javaType), javaType, operator);
+        public static SqlFilterColumn create(String key, Object value, String baseType, SqlOperator operator) {
+            return new SqlFilterColumn(key, value, SqlTypeAdapter.toSqlType(baseType), baseType, operator);
         }
 
         /**
@@ -248,18 +248,6 @@ public class SqlFilter {
             return create(key, value, type.getName(), SqlOperator.IN);
         }
 
-//        public static <T> SqlFilterColumn in(String key, Collection<T> value, String type) {
-//            String src = null;
-//            if (value != null && value.isEmpty() == false) {
-//                if (BaseType.STRING.equals(type)) {
-//                    src = JoinUtils.joinSafe(value);
-//                } else {
-//                    src = JoinUtils.join(value);
-//                }
-//            }
-//            return create(key, src, SqlValueTypes.STRING, SqlOperator.IN);
-//        }
-
         public String getKey() {
             return key;
         }
@@ -272,8 +260,8 @@ public class SqlFilter {
             return sqlType;
         }
 
-        public String getJavaType() {
-            return javaType;
+        public String getBaseType() {
+            return baseType;
         }
 
         public SqlOperator getOperator() {

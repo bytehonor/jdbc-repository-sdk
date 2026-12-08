@@ -23,7 +23,7 @@ public class ModelField {
     /**
      * 值类型, String Long 等
      */
-    private final String javaType;
+    private final String baseType;
 
     public ModelField(String key, Object value) {
         Tools.requireNonNull(key, "key");
@@ -31,7 +31,7 @@ public class ModelField {
 
         this.key = SqlColumnUtils.camelToUnderline(key);
         this.value = value;
-        this.javaType = value.getClass().getName();
+        this.baseType = value.getClass().getName();
     }
 
     public static ModelField of(String key, Object value) {
@@ -49,8 +49,8 @@ public class ModelField {
         return value;
     }
 
-    public String getJavaType() {
-        return javaType;
+    public String getBaseType() {
+        return baseType;
     }
 
 }

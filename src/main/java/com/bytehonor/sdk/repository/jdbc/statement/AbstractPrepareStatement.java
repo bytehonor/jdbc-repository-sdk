@@ -59,7 +59,7 @@ public abstract class AbstractPrepareStatement implements PrepareStatement {
             Object[] args = args();
             int[] types = types();
             for (int i = 0; i < argLength; i++) {
-                LOG.debug("arg:({}), type:{}, {}", args[i], types[i], SqlTypeAdapter.toJavaType(types[i]));
+                LOG.debug("arg:({}), type:{}, {}", args[i], types[i], SqlTypeAdapter.toBaseType(types[i]));
             }
         }
 

@@ -17,7 +17,7 @@ public class SqlFilterTest {
         SqlFilterColumn sc = SqlFilterColumn.like("nickname", "");
         boolean accept = SqlFilterColumn.accept(sc) == false;
         LOG.info("test {}, {}, {}, {}, {}", sc.getKey(), sc.getValue(), sc.getOperator(), sc.getSqlType(),
-                sc.getJavaType());
+                sc.getBaseType());
         assertTrue(accept, "test");
     }
 
@@ -27,7 +27,7 @@ public class SqlFilterTest {
         boolean accept = SqlFilterColumn.accept(sc);
 
         LOG.info("test2 {}, {}, {}, {}, {}", sc.getKey(), sc.getValue(), sc.getOperator(), sc.getSqlType(),
-                sc.getJavaType());
+                sc.getBaseType());
         assertTrue(accept, "test");
     }
 }

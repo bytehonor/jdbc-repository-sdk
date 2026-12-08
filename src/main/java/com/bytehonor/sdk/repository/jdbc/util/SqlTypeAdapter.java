@@ -29,22 +29,22 @@ public class SqlTypeAdapter {
 
     private static final Logger LOG = LoggerFactory.getLogger(SqlTypeAdapter.class);
 
-    private static final Map<Integer, String> SQL_JAVA = new HashMap<Integer, String>();
+    private static final Map<Integer, String> SQL_TO_BASE = new HashMap<Integer, String>();
 
-    private static final Map<String, Integer> JAVA_SQL = new HashMap<String, Integer>();
+    private static final Map<String, Integer> BASE_TO_SQL = new HashMap<String, Integer>();
 
     static {
-        SQL_JAVA.put(SqlValueType.STRING, BaseType.STRING);
-        SQL_JAVA.put(SqlValueType.LONG, BaseType.LONG);
-        SQL_JAVA.put(SqlValueType.INTEGER, BaseType.INTEGER);
-        SQL_JAVA.put(SqlValueType.BOOLEAN, BaseType.BOOLEAN);
-        SQL_JAVA.put(SqlValueType.DOUBLE, BaseType.DOUBLE);
+        SQL_TO_BASE.put(SqlValueType.STRING, BaseType.STRING);
+        SQL_TO_BASE.put(SqlValueType.LONG, BaseType.LONG);
+        SQL_TO_BASE.put(SqlValueType.INTEGER, BaseType.INTEGER);
+        SQL_TO_BASE.put(SqlValueType.BOOLEAN, BaseType.BOOLEAN);
+        SQL_TO_BASE.put(SqlValueType.DOUBLE, BaseType.DOUBLE);
 
-        JAVA_SQL.put(BaseType.STRING, SqlValueType.STRING);
-        JAVA_SQL.put(BaseType.LONG, SqlValueType.LONG);
-        JAVA_SQL.put(BaseType.INTEGER, SqlValueType.INTEGER);
-        JAVA_SQL.put(BaseType.BOOLEAN, SqlValueType.BOOLEAN);
-        JAVA_SQL.put(BaseType.DOUBLE, SqlValueType.DOUBLE);
+        BASE_TO_SQL.put(BaseType.STRING, SqlValueType.STRING);
+        BASE_TO_SQL.put(BaseType.LONG, SqlValueType.LONG);
+        BASE_TO_SQL.put(BaseType.INTEGER, SqlValueType.INTEGER);
+        BASE_TO_SQL.put(BaseType.BOOLEAN, SqlValueType.BOOLEAN);
+        BASE_TO_SQL.put(BaseType.DOUBLE, SqlValueType.DOUBLE);
     }
 
     /**
@@ -62,28 +62,28 @@ public class SqlTypeAdapter {
     }
 
     private static void set(PreparedStatement ps, int idx, ModelField field) throws SQLException {
-        String javaType = field.getJavaType();
-        if (BaseType.STRING.equals(javaType)) {
+        String baseType = field.getBaseType();
+        if (BaseType.STRING.equals(baseType)) {
             ps.setString(idx, field.getValue().toString());
             return;
         }
-        if (BaseType.LONG.equals(javaType)) {
+        if (BaseType.LONG.equals(baseType)) {
             ps.setLong(idx, longOf(field));
             return;
         }
-        if (BaseType.INTEGER.equals(javaType)) {
+        if (BaseType.INTEGER.equals(baseType)) {
             ps.setInt(idx, integerOf(field));
             return;
         }
-        if (BaseType.BOOLEAN.equals(javaType)) {
+        if (BaseType.BOOLEAN.equals(baseType)) {
             ps.setBoolean(idx, boolOf(field));
             return;
         }
-        if (BaseType.DOUBLE.equals(javaType)) {
+        if (BaseType.DOUBLE.equals(baseType)) {
             ps.setDouble(idx, doubleOf(field));
             return;
         }
-        LOG.error("not support, key:{}, value:{}, type:{}", field.getKey(), field.getValue(), javaType);
+        LOG.error("not support, key:{}, value:{}, type:{}", field.getKey(), field.getValue(), baseType);
         throw new JdbcSdkException("not support type");
     }
 
@@ -122,26 +122,26 @@ public class SqlTypeAdapter {
         }
     }
 
-    private static JdbcSdkException notValue(ModelField field, String javaType, IllegalArgumentException e) {
-        LOG.error("not {}, key:{}, value:{}", javaType, field.getKey(), field.getValue());
-        return new JdbcSdkException("not " + javaType + ", key:" + field.getKey() + ", value:" + field.getValue(), e);
+    private static JdbcSdkException notValue(ModelField field, String baseType, IllegalArgumentException e) {
+        LOG.error("not {}, key:{}, value:{}", baseType, field.getKey(), field.getValue());
+        return new JdbcSdkException("not " + baseType + ", key:" + field.getKey() + ", value:" + field.getValue(), e);
     }
 
-    public static int toSqlType(String type) {
-        Integer val = JAVA_SQL.get(type);
+    public static int toSqlType(String baseType) {
+        Integer val = BASE_TO_SQL.get(baseType);
         if (val != null) {
             return val;
         }
-        LOG.error("not support type, type:{}", type);
+        LOG.error("not support type, type:{}", baseType);
         throw new JdbcSdkException("not support type");
     }
 
-    public static String toJavaType(int type) {
-        String val = SQL_JAVA.get(type);
+    public static String toBaseType(int sqlType) {
+        String val = SQL_TO_BASE.get(sqlType);
         if (val != null) {
             return val;
         }
-        LOG.error("not support type, type:{}", type);
+        LOG.error("not support type, type:{}", sqlType);
         throw new JdbcSdkException("not support type");
     }
 

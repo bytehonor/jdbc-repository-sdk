@@ -19,7 +19,7 @@ import com.bytehonor.sdk.repository.jdbc.sql.rewrite.KeyRewriter;
 /**
  * WHERE 子句构建器，负责维护过滤表达式、参数值和参数类型。
  * <p>
- * 不变量：{@code ?} 占位符个数必须与 values / sqlTypes / javaTypes 的长度一致。
+ * 不变量：{@code ?} 占位符个数必须与 values / sqlTypes / baseTypes 的长度一致。
  * 因此「不接受的条件」必须在写入 SQL 之前丢弃，{@link #filter(SqlFilterColumn)} 是唯一入口。
  * </p>
  *
@@ -44,7 +44,7 @@ public class SqlWhere implements SqlPart {
 
     private final List<Integer> sqlTypes;
 
-    private final List<String> javaTypes;
+    private final List<String> baseTypes;
 
     private SqlWhere(QueryLogic logic, KeyRewriter rewriter) {
         this.logic = logic != null ? logic : QueryLogic.AND;
@@ -54,7 +54,7 @@ public class SqlWhere implements SqlPart {
         this.keys = new ArrayList<String>();
         this.values = new ArrayList<Object>();
         this.sqlTypes = new ArrayList<Integer>();
-        this.javaTypes = new ArrayList<String>();
+        this.baseTypes = new ArrayList<String>();
     }
 
     public static SqlWhere create(QueryLogic logic, KeyRewriter rewriter) {
@@ -107,7 +107,7 @@ public class SqlWhere implements SqlPart {
         this.sql.append(SqlFilter.patternOf(key, column.getOperator()));
         this.values.add(SqlFilter.valueOf(column));
         this.sqlTypes.add(column.getSqlType());
-        this.javaTypes.add(column.getJavaType());
+        this.baseTypes.add(column.getBaseType());
     }
 
     /**
@@ -125,7 +125,7 @@ public class SqlWhere implements SqlPart {
             this.sql.append(SqlConstants.PARAM);
             this.values.add(item);
             this.sqlTypes.add(column.getSqlType());
-            this.javaTypes.add(column.getJavaType());
+            this.baseTypes.add(column.getBaseType());
         }
         this.sql.append(")");
     }
@@ -166,8 +166,8 @@ public class SqlWhere implements SqlPart {
         return keys;
     }
 
-    public List<String> getJavaTypes() {
-        return javaTypes;
+    public List<String> getBaseTypes() {
+        return baseTypes;
     }
 
     public List<Object> getValues() {

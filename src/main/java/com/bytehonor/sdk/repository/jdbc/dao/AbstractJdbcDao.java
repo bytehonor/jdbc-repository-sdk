@@ -94,15 +94,15 @@ public abstract class AbstractJdbcDao<T> {
      *
      * @param column   列名（下划线形式）
      * @param value    列值
-     * @param javaType 值类型全限定名，见 {@link BaseType}
+     * @param baseType 值类型全限定名，见 {@link BaseType}
      * @return 唯一结果，不存在时返回 null
      */
-    public T getBy(String column, Object value, String javaType) {
+    public T getBy(String column, Object value, String baseType) {
         Objects.requireNonNull(column, "column");
         Objects.requireNonNull(value, "value");
 
         QueryCondition condition = QueryCondition.one();
-        condition.filter(QueryFilterColumn.of(column, value, javaType, SqlOperator.EQ));
+        condition.filter(QueryFilterColumn.of(column, value, baseType, SqlOperator.EQ));
         return unique(jdbcProxyDao.query(model.getClazz(), condition, model.getFullMapper(), Projection.FULL));
     }
 
@@ -133,13 +133,13 @@ public abstract class AbstractJdbcDao<T> {
         return getByGetter(getter, value, BaseType.BOOLEAN);
     }
 
-    private T getByGetter(ClassGetter<T, ?> getter, Object value, String javaType) {
+    private T getByGetter(ClassGetter<T, ?> getter, Object value, String baseType) {
         Objects.requireNonNull(getter, "getter");
         Objects.requireNonNull(value, "value");
 
         String camel = Getters.field(getter);
         QueryCondition condition = QueryCondition.one();
-        condition.filter(QueryFilterColumn.of(model.columnOf(camel), value, javaType, SqlOperator.EQ));
+        condition.filter(QueryFilterColumn.of(model.columnOf(camel), value, baseType, SqlOperator.EQ));
         return unique(jdbcProxyDao.query(model.getClazz(), condition, model.getFullMapper(), Projection.FULL));
     }
 

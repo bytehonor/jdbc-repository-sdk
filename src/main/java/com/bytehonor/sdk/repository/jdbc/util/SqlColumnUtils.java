@@ -50,7 +50,7 @@ public class SqlColumnUtils {
             if (isSaveIgnore(primary, field.getKey())) {
                 continue;
             }
-            LOG.debug("insert key:{}, value:{}, javaType:{}", field.getKey(), field.getValue(), field.getJavaType());
+            LOG.debug("insert key:{}, value:{}, baseType:{}", field.getKey(), field.getValue(), field.getBaseType());
             result.add(field);
         }
 
@@ -93,7 +93,7 @@ public class SqlColumnUtils {
                 LOG.debug("prepare ({}) filter", field.getKey());
                 continue;
             }
-            LOG.debug("update key:{}, value:{}, javaType:{}", field.getKey(), field.getValue(), field.getJavaType());
+            LOG.debug("update key:{}, value:{}, baseType:{}", field.getKey(), field.getValue(), field.getBaseType());
             result.add(field);
         }
 

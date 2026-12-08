@@ -47,9 +47,12 @@ public class MetaTable implements Serializable {
     private String briefColumns;
 
     public MetaTable() {
-        fields = new ArrayList<MetaTableField>();
-        camels = new HashSet<String>();
-        underlines = new HashSet<String>();
+        this.clazzName = "";
+        this.name = "";
+        this.primary = "";
+        this.fields = new ArrayList<MetaTableField>();
+        this.camels = new HashSet<String>();
+        this.underlines = new HashSet<String>();
     }
 
     /**
