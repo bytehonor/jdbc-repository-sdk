@@ -1,11 +1,15 @@
 package com.bytehonor.sdk.repository.jdbc.dao;
 
 import java.util.List;
+import java.util.Objects;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.support.DataAccessUtils;
 
 import com.bytehonor.sdk.framework.lang.bean.ClassGetter;
+import com.bytehonor.sdk.framework.lang.bean.Getters;
+import com.bytehonor.sdk.framework.lang.bean.function.GetBoolean;
+import com.bytehonor.sdk.framework.lang.bean.function.GetInteger;
 import com.bytehonor.sdk.framework.lang.bean.function.GetLong;
 import com.bytehonor.sdk.framework.lang.bean.function.GetString;
 import com.bytehonor.sdk.framework.lang.bean.function.SetLong;
@@ -94,6 +98,9 @@ public abstract class AbstractJdbcDao<T> {
      * @return 唯一结果，不存在时返回 null
      */
     public T getBy(String column, Object value, String javaType) {
+        Objects.requireNonNull(column, "column");
+        Objects.requireNonNull(value, "value");
+
         QueryCondition condition = QueryCondition.one();
         condition.filter(QueryFilterColumn.of(column, value, javaType, SqlOperator.EQ));
         return unique(jdbcProxyDao.query(model.getClazz(), condition, model.getFullMapper(), Projection.FULL));
@@ -101,6 +108,39 @@ public abstract class AbstractJdbcDao<T> {
 
     public T getBy(String column, String value) {
         return getBy(column, value, BaseType.STRING);
+    }
+
+    /**
+     * 按属性唯一查询：列名由方法引用解析，避免手写字符串列名后改名漏改。
+     *
+     * @param getter 属性 getter，如 {@code Entity::getGuid}
+     * @param value  属性值，非空
+     * @return 唯一结果，不存在时返回 null
+     */
+    public T getBy(GetString<T> getter, String value) {
+        return getByGetter(getter, value, BaseType.STRING);
+    }
+
+    public T getBy(GetLong<T> getter, Long value) {
+        return getByGetter(getter, value, BaseType.LONG);
+    }
+
+    public T getBy(GetInteger<T> getter, Integer value) {
+        return getByGetter(getter, value, BaseType.INTEGER);
+    }
+
+    public T getBy(GetBoolean<T> getter, Boolean value) {
+        return getByGetter(getter, value, BaseType.BOOLEAN);
+    }
+
+    private T getByGetter(ClassGetter<T, ?> getter, Object value, String javaType) {
+        Objects.requireNonNull(getter, "getter");
+        Objects.requireNonNull(value, "value");
+
+        String camel = Getters.field(getter);
+        QueryCondition condition = QueryCondition.one();
+        condition.filter(QueryFilterColumn.of(model.columnOf(camel), value, javaType, SqlOperator.EQ));
+        return unique(jdbcProxyDao.query(model.getClazz(), condition, model.getFullMapper(), Projection.FULL));
     }
 
     public int updateById(T entity, Long id) {

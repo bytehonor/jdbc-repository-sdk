@@ -1,7 +1,13 @@
 package com.bytehonor.sdk.repository.jdbc.model;
 
+import java.util.HashMap;
+import java.util.Map;
+
 import com.bytehonor.sdk.framework.lang.bean.function.SetLong;
 import com.bytehonor.sdk.framework.lang.core.Tools;
+import com.bytehonor.sdk.repository.jdbc.meta.MetaTableField;
+import com.bytehonor.sdk.repository.jdbc.meta.MetaTableParser;
+import com.bytehonor.sdk.repository.jdbc.util.SqlColumnUtils;
 
 /**
  * 实体描述符：类型、主键写回器与读写映射。
@@ -27,6 +33,9 @@ public class ModelClass<T> {
     private final ModelSetterMapper<T> fullMapper;
 
     private final ModelSetterMapper<T> briefMapper;
+
+    /** camel -> 列名；懒加载，来源 @SqlColumn(name) 或驼峰转下划线 */
+    private volatile Map<String, String> columns;
 
     private ModelClass(Class<T> clazz, SetLong<T> idSetter, ModelGetterMapper<T> getterMapper,
             ModelSetterMapper<T> fullMapper, ModelSetterMapper<T> briefMapper) {
@@ -73,6 +82,35 @@ public class ModelClass<T> {
                 new AutoGetterMapper<T>(accessors),
                 new AutoSetterMapper<T>(clazz, accessors, idSetter, false),
                 new AutoSetterMapper<T>(clazz, accessors, idSetter, true));
+    }
+
+    /**
+     * 按属性名取列名：优先 {@code @SqlColumn(name = ...)}，否则驼峰转下划线。
+     * <p>
+     * 供方法引用式查询使用（{@code Entity::getGuid} → {@code guid}），避免手写列名字符串。
+     * </p>
+     *
+     * @param camel 属性名
+     * @return 列名（下划线形式）
+     */
+    public String columnOf(String camel) {
+        Tools.requireNonNull(camel, "camel");
+
+        Map<String, String> snapshot = columns;
+        if (snapshot == null) {
+            snapshot = buildColumns(clazz);
+            columns = snapshot;
+        }
+        String column = snapshot.get(camel);
+        return column != null ? column : SqlColumnUtils.camelToUnderline(camel);
+    }
+
+    private static Map<String, String> buildColumns(Class<?> clazz) {
+        Map<String, String> map = new HashMap<String, String>();
+        for (MetaTableField field : MetaTableParser.parse(clazz).getFields()) {
+            map.put(field.getCamel(), field.getUnderline());
+        }
+        return map;
     }
 
     public Class<T> getClazz() {
