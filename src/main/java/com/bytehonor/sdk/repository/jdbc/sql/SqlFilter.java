@@ -10,8 +10,8 @@ import com.bytehonor.sdk.framework.lang.constant.SqlOperator;
 import com.bytehonor.sdk.framework.lang.core.CollectionKit;
 import com.bytehonor.sdk.framework.lang.core.StringKit;
 import com.bytehonor.sdk.repository.jdbc.constant.SqlConstants;
-import com.bytehonor.sdk.repository.jdbc.constant.SqlValueTypes;
-import com.bytehonor.sdk.repository.jdbc.util.SqlAdaptUtils;
+import com.bytehonor.sdk.repository.jdbc.constant.SqlValueType;
+import com.bytehonor.sdk.repository.jdbc.util.SqlTypeAdapter;
 import com.bytehonor.sdk.repository.jdbc.util.SqlColumnUtils;
 import com.bytehonor.sdk.repository.jdbc.util.SqlInjectUtils;
 
@@ -128,11 +128,11 @@ public class SqlFilter {
         }
 
         public static SqlFilterColumn create(String key, Object value, int sqlType, SqlOperator operator) {
-            return new SqlFilterColumn(key, value, sqlType, SqlAdaptUtils.toJavaType(sqlType), operator);
+            return new SqlFilterColumn(key, value, sqlType, SqlTypeAdapter.toJavaType(sqlType), operator);
         }
 
         public static SqlFilterColumn create(String key, Object value, String javaType, SqlOperator operator) {
-            return new SqlFilterColumn(key, value, SqlAdaptUtils.toSqlType(javaType), javaType, operator);
+            return new SqlFilterColumn(key, value, SqlTypeAdapter.toSqlType(javaType), javaType, operator);
         }
 
         /**
@@ -168,80 +168,80 @@ public class SqlFilter {
         }
 
         public static SqlFilterColumn eq(String key, String value) {
-            return create(key, value, SqlValueTypes.STRING, SqlOperator.EQ);
+            return create(key, value, SqlValueType.STRING, SqlOperator.EQ);
         }
 
         public static SqlFilterColumn eq(String key, Long value) {
-            return create(key, value, SqlValueTypes.LONG, SqlOperator.EQ);
+            return create(key, value, SqlValueType.LONG, SqlOperator.EQ);
         }
 
         public static SqlFilterColumn eq(String key, Integer value) {
 
-            return create(key, value, SqlValueTypes.INTEGER, SqlOperator.EQ);
+            return create(key, value, SqlValueType.INTEGER, SqlOperator.EQ);
         }
 
         public static SqlFilterColumn eq(String key, Boolean value) {
-            return create(key, value, SqlValueTypes.BOOLEAN, SqlOperator.EQ);
+            return create(key, value, SqlValueType.BOOLEAN, SqlOperator.EQ);
         }
 
         public static SqlFilterColumn neq(String key, String value) {
-            return create(key, value, SqlValueTypes.STRING, SqlOperator.NEQ);
+            return create(key, value, SqlValueType.STRING, SqlOperator.NEQ);
         }
 
         public static SqlFilterColumn neq(String key, Long value) {
-            return create(key, value, SqlValueTypes.LONG, SqlOperator.NEQ);
+            return create(key, value, SqlValueType.LONG, SqlOperator.NEQ);
         }
 
         public static SqlFilterColumn neq(String key, Integer value) {
-            return create(key, value, SqlValueTypes.INTEGER, SqlOperator.NEQ);
+            return create(key, value, SqlValueType.INTEGER, SqlOperator.NEQ);
         }
 
         public static SqlFilterColumn neq(String key, Boolean value) {
-            return create(key, value, SqlValueTypes.BOOLEAN, SqlOperator.NEQ);
+            return create(key, value, SqlValueType.BOOLEAN, SqlOperator.NEQ);
         }
 
         public static SqlFilterColumn gt(String key, Long value) {
-            return create(key, value, SqlValueTypes.LONG, SqlOperator.GT);
+            return create(key, value, SqlValueType.LONG, SqlOperator.GT);
         }
 
         public static SqlFilterColumn gt(String key, Integer value) {
-            return create(key, value, SqlValueTypes.INTEGER, SqlOperator.GT);
+            return create(key, value, SqlValueType.INTEGER, SqlOperator.GT);
         }
 
         public static SqlFilterColumn egt(String key, Long value) {
-            return create(key, value, SqlValueTypes.LONG, SqlOperator.EGT);
+            return create(key, value, SqlValueType.LONG, SqlOperator.EGT);
         }
 
         public static SqlFilterColumn egt(String key, Integer value) {
-            return create(key, value, SqlValueTypes.INTEGER, SqlOperator.EGT);
+            return create(key, value, SqlValueType.INTEGER, SqlOperator.EGT);
         }
 
         public static SqlFilterColumn lt(String key, Long value) {
-            return create(key, value, SqlValueTypes.LONG, SqlOperator.LT);
+            return create(key, value, SqlValueType.LONG, SqlOperator.LT);
         }
 
         public static SqlFilterColumn lt(String key, Integer value) {
-            return create(key, value, SqlValueTypes.INTEGER, SqlOperator.LT);
+            return create(key, value, SqlValueType.INTEGER, SqlOperator.LT);
         }
 
         public static SqlFilterColumn elt(String key, Long value) {
-            return create(key, value, SqlValueTypes.LONG, SqlOperator.ELT);
+            return create(key, value, SqlValueType.LONG, SqlOperator.ELT);
         }
 
         public static SqlFilterColumn elt(String key, Integer value) {
-            return create(key, value, SqlValueTypes.INTEGER, SqlOperator.ELT);
+            return create(key, value, SqlValueType.INTEGER, SqlOperator.ELT);
         }
 
         public static SqlFilterColumn like(String key, String value) {
-            return create(key, SqlInjectUtils.like(value, true, true), SqlValueTypes.STRING, SqlOperator.LIKE);
+            return create(key, SqlInjectUtils.like(value, true, true), SqlValueType.STRING, SqlOperator.LIKE);
         }
 
         public static SqlFilterColumn likeLeft(String key, String value) {
-            return create(key, SqlInjectUtils.like(value, true, false), SqlValueTypes.STRING, SqlOperator.LIKE_LEFT);
+            return create(key, SqlInjectUtils.like(value, true, false), SqlValueType.STRING, SqlOperator.LIKE_LEFT);
         }
 
         public static SqlFilterColumn likeRight(String key, String value) {
-            return create(key, SqlInjectUtils.like(value, false, true), SqlValueTypes.STRING, SqlOperator.LIKE_RIGHT);
+            return create(key, SqlInjectUtils.like(value, false, true), SqlValueType.STRING, SqlOperator.LIKE_RIGHT);
         }
 
         public static <T> SqlFilterColumn in(String key, Collection<T> value, Class<T> type) {

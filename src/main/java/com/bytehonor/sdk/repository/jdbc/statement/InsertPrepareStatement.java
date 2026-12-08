@@ -13,7 +13,7 @@ import com.bytehonor.sdk.repository.jdbc.exception.JdbcSdkException;
 import com.bytehonor.sdk.repository.jdbc.model.ModelField;
 import com.bytehonor.sdk.repository.jdbc.model.ModelGetter;
 import com.bytehonor.sdk.repository.jdbc.model.ModelGetterMapper;
-import com.bytehonor.sdk.repository.jdbc.util.SqlAdaptUtils;
+import com.bytehonor.sdk.repository.jdbc.util.SqlTypeAdapter;
 import com.bytehonor.sdk.repository.jdbc.util.SqlColumnUtils;
 import com.bytehonor.sdk.repository.jdbc.util.SqlInjectUtils;
 
@@ -57,7 +57,7 @@ public class InsertPrepareStatement extends AbstractPrepareStatement {
             saveColumns.add(field.getKey());
             saveValues.add(field.getValue());
             // Java 类型名 -> java.sql.Types 整数值。
-            saveTypes.add(SqlAdaptUtils.toSqlType(field.getJavaType()));
+            saveTypes.add(SqlTypeAdapter.toSqlType(field.getJavaType()));
         }
 
         if (LOG.isDebugEnabled()) {

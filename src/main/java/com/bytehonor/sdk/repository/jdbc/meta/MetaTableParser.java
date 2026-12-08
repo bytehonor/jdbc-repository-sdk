@@ -49,7 +49,7 @@ public class MetaTableParser {
         }
 
         mata = new MetaTable();
-        mata.setClazz(clazzName);
+        mata.setClazzName(clazzName);
 
         SqlTable annotation = AnnotationUtils.getAnnotation(clazz, SqlTable.class);
         String primary = annotation.primary();

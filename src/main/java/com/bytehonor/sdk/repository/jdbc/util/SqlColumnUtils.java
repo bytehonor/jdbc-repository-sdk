@@ -18,7 +18,6 @@ import com.bytehonor.sdk.repository.jdbc.constant.SqlConstants;
 import com.bytehonor.sdk.repository.jdbc.exception.JdbcSdkException;
 import com.bytehonor.sdk.repository.jdbc.meta.MetaTable;
 import com.bytehonor.sdk.repository.jdbc.model.ModelField;
-import com.google.common.collect.Sets;
 
 /**
  * 列名与持久化字段处理工具。
@@ -35,7 +34,7 @@ public class SqlColumnUtils {
 
     private static final Map<String, Boolean> ENABLED_CACHE = new ConcurrentHashMap<String, Boolean>();
 
-    private static final Set<String> IGNORES = Sets.newHashSet(SqlConstants.UPDATE_AT_KEY,
+    private static final Set<String> IGNORES = Set.of(SqlConstants.UPDATE_AT_KEY,
             SqlConstants.UPDATE_AT_COLUMN, SqlConstants.CREATE_AT_KEY, SqlConstants.CREATE_AT_COLUMN);
 
     /**
@@ -107,7 +106,7 @@ public class SqlColumnUtils {
     }
 
     public static boolean autoUpdateAt(MetaTable metaTable) {
-        String key = metaTable.getClazz() + ":update";
+        String key = metaTable.getClazzName() + ":update";
         Boolean enabled = ENABLED_CACHE.get(key);
         if (enabled != null) {
             return enabled;
@@ -128,7 +127,7 @@ public class SqlColumnUtils {
     }
 
     public static boolean autoCreateAt(MetaTable metaTable) {
-        String key = metaTable.getClazz() + ":create";
+        String key = metaTable.getClazzName() + ":create";
         Boolean enabled = ENABLED_CACHE.get(key);
         if (enabled != null) {
             return enabled;

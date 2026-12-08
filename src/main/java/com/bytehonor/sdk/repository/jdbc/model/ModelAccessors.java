@@ -37,7 +37,7 @@ final class ModelAccessors {
         List<FieldAccessor> all = new ArrayList<FieldAccessor>();
         List<FieldAccessor> brief = new ArrayList<FieldAccessor>();
         for (MetaTableField field : table.getFields()) {
-            FieldAccessor accessor = FieldAccessor.of(table.getClazz(), field);
+            FieldAccessor accessor = FieldAccessor.of(table.getClazzName(), field);
             all.add(accessor);
             if (field.isHeavy() == false) {
                 brief.add(accessor);

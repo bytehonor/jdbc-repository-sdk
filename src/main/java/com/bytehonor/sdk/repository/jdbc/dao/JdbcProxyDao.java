@@ -34,7 +34,7 @@ import com.bytehonor.sdk.repository.jdbc.sql.SqlConvertor;
 import com.bytehonor.sdk.repository.jdbc.sql.rewrite.PrefixRewriter;
 import com.bytehonor.sdk.repository.jdbc.statement.PrepareStatement;
 import com.bytehonor.sdk.repository.jdbc.statement.PrepareStatementBuilder;
-import com.bytehonor.sdk.repository.jdbc.util.SqlAdaptUtils;
+import com.bytehonor.sdk.repository.jdbc.util.SqlTypeAdapter;
 import com.bytehonor.sdk.repository.jdbc.util.SqlInjectUtils;
 
 /**
@@ -370,7 +370,7 @@ public class JdbcProxyDao {
             @Override
             public PreparedStatement createPreparedStatement(Connection connection) throws SQLException {
                 // 通过 RETURN_GENERATED_KEYS 让 KeyHolder 可读取自增主键。
-                return SqlAdaptUtils.make(sql, fields, connection);
+                return SqlTypeAdapter.make(sql, fields, connection);
             }
         }, holder);
 

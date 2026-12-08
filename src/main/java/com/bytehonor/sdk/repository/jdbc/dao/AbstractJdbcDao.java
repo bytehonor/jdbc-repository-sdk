@@ -77,9 +77,7 @@ public abstract class AbstractJdbcDao<T> {
     public T insert(T entity) {
         long id = jdbcProxyDao.insert(entity, model.getGetterMapper());
         SetLong<T> idSetter = model.getIdSetter();
-        if (idSetter != null) {
-            idSetter.accept(entity, id);
-        }
+        idSetter.accept(entity, id);
         return entity;
     }
 

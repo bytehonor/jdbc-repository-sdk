@@ -12,7 +12,7 @@ import com.bytehonor.sdk.repository.jdbc.meta.MetaTableParser;
 import com.bytehonor.sdk.repository.jdbc.model.ModelField;
 import com.bytehonor.sdk.repository.jdbc.model.ModelGetterMapper;
 import com.bytehonor.sdk.repository.jdbc.sql.SqlCondition;
-import com.bytehonor.sdk.repository.jdbc.util.SqlAdaptUtils;
+import com.bytehonor.sdk.repository.jdbc.util.SqlTypeAdapter;
 import com.bytehonor.sdk.repository.jdbc.util.SqlInjectUtils;
 
 /**
@@ -59,7 +59,7 @@ public abstract class AbstractPrepareStatement implements PrepareStatement {
             Object[] args = args();
             int[] types = types();
             for (int i = 0; i < argLength; i++) {
-                LOG.debug("arg:({}), type:{}, {}", args[i], types[i], SqlAdaptUtils.toJavaType(types[i]));
+                LOG.debug("arg:({}), type:{}, {}", args[i], types[i], SqlTypeAdapter.toJavaType(types[i]));
             }
         }
 

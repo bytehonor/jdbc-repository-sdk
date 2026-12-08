@@ -13,7 +13,7 @@ import com.bytehonor.sdk.repository.jdbc.model.ModelField;
 import com.bytehonor.sdk.repository.jdbc.model.ModelGetterMapper;
 import com.bytehonor.sdk.repository.jdbc.sql.SqlCondition;
 import com.bytehonor.sdk.repository.jdbc.sql.SqlFormatter;
-import com.bytehonor.sdk.repository.jdbc.util.SqlAdaptUtils;
+import com.bytehonor.sdk.repository.jdbc.util.SqlTypeAdapter;
 import com.bytehonor.sdk.repository.jdbc.util.SqlInjectUtils;
 
 /**
@@ -94,7 +94,7 @@ public class LeftJoinPrepareStatement implements PrepareStatement {
 
         if (LOG.isDebugEnabled()) {
             for (int i = 0; i < argLength; i++) {
-                LOG.debug("arg:({}), type:{}, {}", args[i], types[i], SqlAdaptUtils.toJavaType(types[i]));
+                LOG.debug("arg:({}), type:{}, {}", args[i], types[i], SqlTypeAdapter.toJavaType(types[i]));
             }
         }
     }

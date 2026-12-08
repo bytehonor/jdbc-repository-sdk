@@ -16,7 +16,7 @@ import com.bytehonor.sdk.framework.lang.core.BooleanKit;
 import com.bytehonor.sdk.framework.lang.core.DoubleKit;
 import com.bytehonor.sdk.framework.lang.core.IntegerKit;
 import com.bytehonor.sdk.framework.lang.core.LongKit;
-import com.bytehonor.sdk.repository.jdbc.constant.SqlValueTypes;
+import com.bytehonor.sdk.repository.jdbc.constant.SqlValueType;
 import com.bytehonor.sdk.repository.jdbc.exception.JdbcSdkException;
 import com.bytehonor.sdk.repository.jdbc.model.ModelField;
 
@@ -25,26 +25,26 @@ import com.bytehonor.sdk.repository.jdbc.model.ModelField;
  *
  * @author lijianqiang
  */
-public class SqlAdaptUtils {
+public class SqlTypeAdapter {
 
-    private static final Logger LOG = LoggerFactory.getLogger(SqlAdaptUtils.class);
+    private static final Logger LOG = LoggerFactory.getLogger(SqlTypeAdapter.class);
 
     private static final Map<Integer, String> SQL_JAVA = new HashMap<Integer, String>();
 
     private static final Map<String, Integer> JAVA_SQL = new HashMap<String, Integer>();
 
     static {
-        SQL_JAVA.put(SqlValueTypes.STRING, BaseType.STRING);
-        SQL_JAVA.put(SqlValueTypes.LONG, BaseType.LONG);
-        SQL_JAVA.put(SqlValueTypes.INTEGER, BaseType.INTEGER);
-        SQL_JAVA.put(SqlValueTypes.BOOLEAN, BaseType.BOOLEAN);
-        SQL_JAVA.put(SqlValueTypes.DOUBLE, BaseType.DOUBLE);
+        SQL_JAVA.put(SqlValueType.STRING, BaseType.STRING);
+        SQL_JAVA.put(SqlValueType.LONG, BaseType.LONG);
+        SQL_JAVA.put(SqlValueType.INTEGER, BaseType.INTEGER);
+        SQL_JAVA.put(SqlValueType.BOOLEAN, BaseType.BOOLEAN);
+        SQL_JAVA.put(SqlValueType.DOUBLE, BaseType.DOUBLE);
 
-        JAVA_SQL.put(BaseType.STRING, SqlValueTypes.STRING);
-        JAVA_SQL.put(BaseType.LONG, SqlValueTypes.LONG);
-        JAVA_SQL.put(BaseType.INTEGER, SqlValueTypes.INTEGER);
-        JAVA_SQL.put(BaseType.BOOLEAN, SqlValueTypes.BOOLEAN);
-        JAVA_SQL.put(BaseType.DOUBLE, SqlValueTypes.DOUBLE);
+        JAVA_SQL.put(BaseType.STRING, SqlValueType.STRING);
+        JAVA_SQL.put(BaseType.LONG, SqlValueType.LONG);
+        JAVA_SQL.put(BaseType.INTEGER, SqlValueType.INTEGER);
+        JAVA_SQL.put(BaseType.BOOLEAN, SqlValueType.BOOLEAN);
+        JAVA_SQL.put(BaseType.DOUBLE, SqlValueType.DOUBLE);
     }
 
     /**

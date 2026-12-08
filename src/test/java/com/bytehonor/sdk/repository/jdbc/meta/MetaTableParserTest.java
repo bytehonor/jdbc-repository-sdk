@@ -8,8 +8,8 @@ import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.bytehonor.sdk.framework.lang.core.Tools;
 import com.bytehonor.sdk.repository.jdbc.Student;
-import com.google.common.base.Objects;
 
 public class MetaTableParserTest {
 
@@ -24,7 +24,7 @@ public class MetaTableParserTest {
             LOG.info("camel:{}, underline:{}, type:{}", field.getCamel(), field.getUnderline(), field.getType());
         }
 
-        assertTrue(Objects.equal("tbl_student", table.getName()), "testColumn");
+        assertTrue(Tools.equals("tbl_student", table.getName()), "testColumn");
     }
 
 }

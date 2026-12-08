@@ -21,7 +21,7 @@ public class MetaTable implements Serializable {
     /**
      * Model Clazz
      */
-    private String clazz;
+    private String clazzName;
 
     /**
      * Table Name
@@ -81,12 +81,12 @@ public class MetaTable implements Serializable {
         briefColumns = brief.toString();
     }
 
-    public String getClazz() {
-        return clazz;
+    public String getClazzName() {
+        return clazzName;
     }
 
-    public void setClazz(String clazz) {
-        this.clazz = clazz;
+    public void setClazzName(String clazzName) {
+        this.clazzName = clazzName;
     }
 
     public String getName() {

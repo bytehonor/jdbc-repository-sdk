@@ -7,7 +7,7 @@ import java.sql.Types;
  *
  * @author lijianqiang
  */
-public class SqlValueTypes {
+public class SqlValueType {
     
     public static final int STRING = Types.VARCHAR;
 
