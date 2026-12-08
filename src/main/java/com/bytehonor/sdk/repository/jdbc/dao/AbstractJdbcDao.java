@@ -143,6 +143,21 @@ public abstract class AbstractJdbcDao<T> {
         return unique(jdbcProxyDao.query(model.getClazz(), condition, model.getFullMapper(), Projection.FULL));
     }
 
+    /**
+     * 按条件取唯一结果（详情投影）。
+     * <p>
+     * 供「多条件 / 非等值 / 带排序」的唯一查询使用；单列等值用 {@link #getBy} 重载更简洁。
+     * </p>
+     *
+     * @param condition 查询条件
+     * @return 唯一结果，不存在时返回 null
+     */
+    public T getOne(QueryCondition condition) {
+        Objects.requireNonNull(condition, "condition");
+
+        return unique(jdbcProxyDao.query(model.getClazz(), condition, model.getFullMapper(), Projection.FULL));
+    }
+
     public int updateById(T entity, Long id) {
         return jdbcProxyDao.updateById(entity, id, model.getGetterMapper());
     }
