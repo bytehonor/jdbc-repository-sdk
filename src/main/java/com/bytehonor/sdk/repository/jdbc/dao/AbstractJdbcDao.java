@@ -61,11 +61,11 @@ public abstract class AbstractJdbcDao<T> {
     }
 
     public int deleteById(Long id) {
-        return jdbcProxyDao.deleteById(model.getType(), id);
+        return jdbcProxyDao.deleteById(model.getClazz(), id);
     }
 
     public int delete(QueryCondition condition) {
-        return jdbcProxyDao.delete(model.getType(), condition);
+        return jdbcProxyDao.delete(model.getClazz(), condition);
     }
 
     /**
@@ -84,7 +84,7 @@ public abstract class AbstractJdbcDao<T> {
     }
 
     public T get(Long id) {
-        return jdbcProxyDao.queryById(model.getType(), id, model.getFullMapper());
+        return jdbcProxyDao.queryById(model.getClazz(), id, model.getFullMapper());
     }
 
     /**
@@ -98,7 +98,7 @@ public abstract class AbstractJdbcDao<T> {
     public T getBy(String column, Object value, String javaType) {
         QueryCondition condition = QueryCondition.one();
         condition.filter(QueryFilterColumn.of(column, value, javaType, SqlOperator.EQ));
-        return unique(jdbcProxyDao.query(model.getType(), condition, model.getFullMapper(), Projection.FULL));
+        return unique(jdbcProxyDao.query(model.getClazz(), condition, model.getFullMapper(), Projection.FULL));
     }
 
     public T getBy(String column, String value) {
@@ -114,26 +114,26 @@ public abstract class AbstractJdbcDao<T> {
     }
 
     public int count(QueryCondition condition) {
-        return jdbcProxyDao.count(model.getType(), condition);
+        return jdbcProxyDao.count(model.getClazz(), condition);
     }
 
     /**
      * 列表查询（BRIEF 投影，不取 heavy 字段）。
      */
     public List<T> list(QueryCondition condition) {
-        return jdbcProxyDao.query(model.getType(), condition, model.getBriefMapper(), Projection.BRIEF);
+        return jdbcProxyDao.query(model.getClazz(), condition, model.getBriefMapper(), Projection.BRIEF);
     }
 
     public List<String> strings(GetString<T> getter, QueryCondition condition) {
-        return jdbcProxyDao.strings(model.getType(), getter, condition);
+        return jdbcProxyDao.strings(model.getClazz(), getter, condition);
     }
 
     public List<Long> longs(GetLong<T> getter, QueryCondition condition) {
-        return jdbcProxyDao.longs(model.getType(), getter, condition);
+        return jdbcProxyDao.longs(model.getClazz(), getter, condition);
     }
 
     public List<GroupStats> groupCount(ClassGetter<T, ?> getter, QueryCondition condition) {
-        return jdbcProxyDao.groupCount(model.getType(), getter, condition);
+        return jdbcProxyDao.groupCount(model.getClazz(), getter, condition);
     }
 
     /**

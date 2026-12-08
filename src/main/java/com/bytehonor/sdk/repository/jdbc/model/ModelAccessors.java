@@ -47,13 +47,13 @@ final class ModelAccessors {
         this.briefFields = brief.toArray(new FieldAccessor[0]);
     }
 
-    static ModelAccessors of(Class<?> type) {
-        String name = type.getName();
+    static ModelAccessors of(Class<?> clazz) {
+        String name = clazz.getName();
         ModelAccessors cached = CACHE.get(name);
         if (cached != null) {
             return cached;
         }
-        ModelAccessors created = new ModelAccessors(MetaTableParser.parse(type));
+        ModelAccessors created = new ModelAccessors(MetaTableParser.parse(clazz));
         CACHE.put(name, created);
         return created;
     }

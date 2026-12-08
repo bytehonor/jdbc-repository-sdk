@@ -19,7 +19,7 @@ import com.bytehonor.sdk.repository.jdbc.exception.JdbcSdkException;
  */
 public class AutoSetterMapper<T> extends ModelSetterMapper<T> {
 
-    private final Class<T> type;
+    private final Class<T> clazz;
 
     private final ModelAccessors accessors;
 
@@ -27,8 +27,8 @@ public class AutoSetterMapper<T> extends ModelSetterMapper<T> {
 
     private final boolean brief;
 
-    AutoSetterMapper(Class<T> type, ModelAccessors accessors, SetLong<T> idSetter, boolean brief) {
-        this.type = type;
+    AutoSetterMapper(Class<T> clazz, ModelAccessors accessors, SetLong<T> idSetter, boolean brief) {
+        this.clazz = clazz;
         this.accessors = accessors;
         this.idSetter = idSetter;
         this.brief = brief;
@@ -48,9 +48,9 @@ public class AutoSetterMapper<T> extends ModelSetterMapper<T> {
 
     private T newInstance() {
         try {
-            return type.getDeclaredConstructor().newInstance();
+            return clazz.getDeclaredConstructor().newInstance();
         } catch (ReflectiveOperationException e) {
-            throw new JdbcSdkException("cannot instantiate " + type.getName(), e);
+            throw new JdbcSdkException("cannot instantiate " + clazz.getName(), e);
         }
     }
 
