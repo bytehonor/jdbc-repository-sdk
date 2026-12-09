@@ -184,6 +184,10 @@ public abstract class AbstractJdbcDao<T> {
     public List<Long> longs(GetLong<T> getter, QueryCondition condition) {
         return jdbcProxyDao.longs(model.getClazz(), getter, condition);
     }
+    
+    public List<Integer> integers(GetInteger<T> getter, QueryCondition condition) {
+        return jdbcProxyDao.integers(model.getClazz(), getter, condition);
+    }
 
     public List<GroupStats> groupCount(ClassGetter<T, ?> getter, QueryCondition condition) {
         return jdbcProxyDao.groupCount(model.getClazz(), getter, condition);
