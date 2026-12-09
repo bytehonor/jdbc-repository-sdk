@@ -93,7 +93,7 @@ public class AutoMapperTest {
 
     @Test
     public void fullMapperFillsEveryColumnIncludingHeavy() throws Exception {
-        ModelClass<Probe> model = ModelClass.auto(Probe.class, Probe::setId);
+        ModelClass<Probe> model = ModelClass.auto(Probe.class);
 
         Probe probe = model.getFullMapper().mapRow(resultSet(), 0);
 
@@ -107,7 +107,7 @@ public class AutoMapperTest {
 
     @Test
     public void briefMapperSkipsHeavyColumn() throws Exception {
-        ModelClass<Probe> model = ModelClass.auto(Probe.class, Probe::setId);
+        ModelClass<Probe> model = ModelClass.auto(Probe.class);
 
         Probe probe = model.getBriefMapper().mapRow(resultSet(), 0);
 
@@ -117,7 +117,7 @@ public class AutoMapperTest {
 
     @Test
     public void getterSkipsNullValuesAndExcludesPrimary() {
-        ModelClass<Probe> model = ModelClass.auto(Probe.class, Probe::setId);
+        ModelClass<Probe> model = ModelClass.auto(Probe.class);
 
         Probe probe = new Probe();
         probe.setId(9L);
@@ -132,7 +132,7 @@ public class AutoMapperTest {
 
     @Test
     public void getterKeepsHeavyColumnForWrite() {
-        ModelClass<Probe> model = ModelClass.auto(Probe.class, Probe::setId);
+        ModelClass<Probe> model = ModelClass.auto(Probe.class);
 
         Probe probe = new Probe();
         probe.setNickname("ann");

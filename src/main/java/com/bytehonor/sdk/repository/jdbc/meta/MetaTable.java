@@ -35,6 +35,11 @@ public class MetaTable implements Serializable {
 
     private List<MetaTableField> fields;
 
+    /**
+     * 主键字段（camel/列名/类型），不参与 fields
+     */
+    private MetaTableField primaryField;
+
     private Set<String> camels;
 
     private Set<String> underlines;
@@ -106,6 +111,14 @@ public class MetaTable implements Serializable {
 
     public void setPrimary(String primary) {
         this.primary = primary;
+    }
+
+    public MetaTableField getPrimaryField() {
+        return primaryField;
+    }
+
+    public void setPrimaryField(MetaTableField primaryField) {
+        this.primaryField = primaryField;
     }
 
     public List<MetaTableField> getFields() {

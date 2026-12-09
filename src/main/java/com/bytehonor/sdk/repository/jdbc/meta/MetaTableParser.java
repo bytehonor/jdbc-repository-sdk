@@ -66,6 +66,11 @@ public class MetaTableParser {
         for (Field field : fields) {
             String camel = field.getName();
             if (primary.equals(camel)) {
+                MetaTableField keyField = new MetaTableField();
+                keyField.setCamel(camel);
+                keyField.setUnderline(primary);
+                keyField.setType(field.getType().getName());
+                mata.setPrimaryField(keyField);
                 continue;
             }
             if (Modifier.isStatic(field.getModifiers())) {

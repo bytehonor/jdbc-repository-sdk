@@ -3,7 +3,6 @@ package com.bytehonor.sdk.repository.jdbc.model;
 import java.util.HashMap;
 import java.util.Map;
 
-import com.bytehonor.sdk.framework.lang.bean.function.SetLong;
 import com.bytehonor.sdk.framework.lang.core.Tools;
 import com.bytehonor.sdk.repository.jdbc.meta.MetaTableField;
 import com.bytehonor.sdk.repository.jdbc.meta.MetaTableParser;
@@ -26,7 +25,7 @@ public class ModelClass<T> {
 
     private final Class<T> clazz;
 
-    private final SetLong<T> idSetter;
+    private final ModelPrimary<T> primary;
 
     private final ModelGetterMapper<T> getterMapper;
 
@@ -37,30 +36,30 @@ public class ModelClass<T> {
     /** camel -> 列名；懒加载，来源 @SqlColumn(name) 或驼峰转下划线 */
     private volatile Map<String, String> columns;
 
-    private ModelClass(Class<T> clazz, SetLong<T> idSetter, ModelGetterMapper<T> getterMapper,
-            ModelSetterMapper<T> fullMapper, ModelSetterMapper<T> briefMapper) {
+    private ModelClass(Class<T> clazz, ModelGetterMapper<T> getterMapper, ModelSetterMapper<T> fullMapper,
+            ModelSetterMapper<T> briefMapper) {
         this.clazz = clazz;
-        this.idSetter = idSetter;
+        this.primary = ModelPrimary.of(clazz);
         this.getterMapper = getterMapper;
         this.fullMapper = fullMapper;
         this.briefMapper = briefMapper != null ? briefMapper : fullMapper;
     }
 
     /**
-     * @param clazz         实体类型
-     * @param idSetter     主键写回器，如 {@code Entity::setId}
+     * 手写映射路径：读写成由调用方提供，主键访问器仍按 {@code @SqlTable.primary} 解析。
+     *
+     * @param clazz        实体类型
      * @param getterMapper 写入取值映射
      * @param fullMapper   详情读映射（全部列）
      * @param briefMapper  列表读映射（不含 heavy 列），为 null 时复用 {@code fullMapper}
      */
-    public static <T> ModelClass<T> of(Class<T> clazz, SetLong<T> idSetter, ModelGetterMapper<T> getterMapper,
+    public static <T> ModelClass<T> of(Class<T> clazz, ModelGetterMapper<T> getterMapper,
             ModelSetterMapper<T> fullMapper, ModelSetterMapper<T> briefMapper) {
         Tools.requireNonNull(clazz, "clazz");
-        Tools.requireNonNull(idSetter, "idSetter");
         Tools.requireNonNull(getterMapper, "getterMapper");
         Tools.requireNonNull(fullMapper, "fullMapper");
 
-        return new ModelClass<T>(clazz, idSetter, getterMapper, fullMapper, briefMapper);
+        return new ModelClass<T>(clazz, getterMapper, fullMapper, briefMapper);
     }
 
     /**
@@ -70,18 +69,17 @@ public class ModelClass<T> {
      * 生成结果与手写映射等价：getter 跳过空值，主键与时间戳仍由 insert/update 的列处理逻辑负责。
      * </p>
      *
-     * @param clazz     实体类型
-     * @param idSetter 主键写回器
+     * @param clazz 实体类型
      */
-    public static <T> ModelClass<T> auto(Class<T> clazz, SetLong<T> idSetter) {
+    public static <T> ModelClass<T> auto(Class<T> clazz) {
         Tools.requireNonNull(clazz, "clazz");
-        Tools.requireNonNull(idSetter, "idSetter");
 
         ModelAccessors accessors = ModelAccessors.of(clazz);
-        return new ModelClass<T>(clazz, idSetter,
+        ModelPrimary<T> primary = ModelPrimary.of(clazz);
+        return new ModelClass<T>(clazz,
                 new AutoGetterMapper<T>(accessors),
-                new AutoSetterMapper<T>(clazz, accessors, idSetter, false),
-                new AutoSetterMapper<T>(clazz, accessors, idSetter, true));
+                new AutoSetterMapper<T>(clazz, accessors, primary, false),
+                new AutoSetterMapper<T>(clazz, accessors, primary, true));
     }
 
     /**
@@ -117,8 +115,11 @@ public class ModelClass<T> {
         return clazz;
     }
 
-    public SetLong<T> getIdSetter() {
-        return idSetter;
+    /**
+     * 主键访问器（限定 Long）
+     */
+    public ModelPrimary<T> getPrimary() {
+        return primary;
     }
 
     public ModelGetterMapper<T> getGetterMapper() {

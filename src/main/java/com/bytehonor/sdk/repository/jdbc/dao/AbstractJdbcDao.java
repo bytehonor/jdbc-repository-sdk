@@ -12,7 +12,6 @@ import com.bytehonor.sdk.framework.lang.bean.function.GetBoolean;
 import com.bytehonor.sdk.framework.lang.bean.function.GetInteger;
 import com.bytehonor.sdk.framework.lang.bean.function.GetLong;
 import com.bytehonor.sdk.framework.lang.bean.function.GetString;
-import com.bytehonor.sdk.framework.lang.bean.function.SetLong;
 import com.bytehonor.sdk.framework.lang.constant.BaseType;
 import com.bytehonor.sdk.framework.lang.constant.SqlOperator;
 import com.bytehonor.sdk.framework.lang.core.Tools;
@@ -73,15 +72,14 @@ public abstract class AbstractJdbcDao<T> {
     }
 
     /**
-     * 插入并取回自增主键，主键写回器取自 {@link ModelClass#getIdSetter()}。
+     * 插入并取回自增主键，主键写回器取自 {@link ModelClass#getPrimary()}。
      *
      * @param entity 实体
      * @return 入参实体（已写回主键）
      */
     public T insert(T entity) {
         long id = jdbcProxyDao.insert(entity, model.getGetterMapper());
-        SetLong<T> idSetter = model.getIdSetter();
-        idSetter.accept(entity, id);
+        model.getPrimary().setId(entity, id);
         return entity;
     }
 
@@ -156,6 +154,13 @@ public abstract class AbstractJdbcDao<T> {
         Objects.requireNonNull(condition, "condition");
 
         return unique(jdbcProxyDao.query(model.getClazz(), condition, model.getFullMapper(), Projection.FULL));
+    }
+
+    /**
+     * 按实体自身主键更新。
+     */
+    public int update(T entity) {
+        return jdbcProxyDao.updateById(entity, model.getPrimary().getId(entity), model.getGetterMapper());
     }
 
     public int updateById(T entity, Long id) {

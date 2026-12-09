@@ -50,21 +50,21 @@ public class ModelColumnTest {
 
     @Test
     public void customColumnNameWins() {
-        ModelClass<Probe> model = ModelClass.auto(Probe.class, Probe::setId);
+        ModelClass<Probe> model = ModelClass.auto(Probe.class);
 
         assertEquals("custom_col", model.columnOf("custom"));
     }
 
     @Test
     public void camelFallsBackToUnderline() {
-        ModelClass<Probe> model = ModelClass.auto(Probe.class, Probe::setId);
+        ModelClass<Probe> model = ModelClass.auto(Probe.class);
 
         assertEquals("nick_name", model.columnOf("nickName"));
     }
 
     @Test
     public void primaryFallsBackToUnderline() {
-        ModelClass<Probe> model = ModelClass.auto(Probe.class, Probe::setId);
+        ModelClass<Probe> model = ModelClass.auto(Probe.class);
 
         // 主键不参与 MetaTable.fields，走驼峰转下划线兜底
         assertEquals("id", model.columnOf("id"));
