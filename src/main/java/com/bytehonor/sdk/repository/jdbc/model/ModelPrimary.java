@@ -20,6 +20,11 @@ import com.bytehonor.sdk.repository.jdbc.meta.MetaTableParser;
  * @author lijianqiang
  */
 public final class ModelPrimary<T> {
+    
+    /** 主键支持的 Java 类型：包装类与其原始类型 */
+    private static final String PRIMARY_TYPE = Long.class.getName();
+
+    private static final String PRIMARY_PRIMITIVE_TYPE = Long.TYPE.getName();
 
     private final String column;
 
@@ -41,7 +46,7 @@ public final class ModelPrimary<T> {
         }
 
         String type = field.getType();
-        if ("java.lang.Long".equals(type) == false && "long".equals(type) == false) {
+        if (acceptType(type) == false) {
             throw new JdbcSdkException(
                     "Primary must be Long, clazz:" + clazz.getName() + ", field:" + field.getCamel() + ", type:" + type);
         }
@@ -85,5 +90,9 @@ public final class ModelPrimary<T> {
         } catch (Throwable e) {
             throw new JdbcSdkException("Write primary failed, column:" + column, e);
         }
+    }
+    
+    private static boolean acceptType(String type) {
+        return PRIMARY_TYPE.equals(type) || PRIMARY_PRIMITIVE_TYPE.equals(type);
     }
 }

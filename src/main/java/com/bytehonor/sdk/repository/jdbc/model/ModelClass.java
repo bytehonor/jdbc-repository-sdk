@@ -4,9 +4,10 @@ import java.util.HashMap;
 import java.util.Map;
 
 import com.bytehonor.sdk.framework.lang.core.Tools;
+import com.bytehonor.sdk.repository.jdbc.exception.JdbcSdkException;
+import com.bytehonor.sdk.repository.jdbc.meta.MetaTable;
 import com.bytehonor.sdk.repository.jdbc.meta.MetaTableField;
 import com.bytehonor.sdk.repository.jdbc.meta.MetaTableParser;
-import com.bytehonor.sdk.repository.jdbc.util.SqlColumnUtils;
 
 /**
  * 实体描述符：类型、主键写回器与读写映射。
@@ -33,8 +34,8 @@ public class ModelClass<T> {
 
     private final ModelSetterMapper<T> briefMapper;
 
-    /** camel -> 列名；懒加载，来源 @SqlColumn(name) 或驼峰转下划线 */
-    private volatile Map<String, String> columns;
+    /** 属性名 -> 列名；构造时构建，来源 @SqlColumn(name)、主键声明或驼峰转下划线 */
+    private final Map<String, String> columns;
 
     private ModelClass(Class<T> clazz, ModelGetterMapper<T> getterMapper, ModelSetterMapper<T> fullMapper,
             ModelSetterMapper<T> briefMapper) {
@@ -43,6 +44,7 @@ public class ModelClass<T> {
         this.getterMapper = getterMapper;
         this.fullMapper = fullMapper;
         this.briefMapper = briefMapper != null ? briefMapper : fullMapper;
+        this.columns = buildColumns(clazz);
     }
 
     /**
@@ -83,9 +85,10 @@ public class ModelClass<T> {
     }
 
     /**
-     * 按属性名取列名：优先 {@code @SqlColumn(name = ...)}，否则驼峰转下划线。
+     * 按属性名取列名：来源为主键声明或 {@code @SqlColumn(name = ...)}，缺省驼峰转下划线。
      * <p>
      * 供方法引用式查询使用（{@code Entity::getGuid} → {@code guid}），避免手写列名字符串。
+     * 属性不存在（含 {@code @SqlColumn(ignore = true)}）直接报错，不做列名兜底猜测。
      * </p>
      *
      * @param camel 属性名
@@ -94,18 +97,22 @@ public class ModelClass<T> {
     public String columnOf(String camel) {
         Tools.requireNonNull(camel, "camel");
 
-        Map<String, String> snapshot = columns;
-        if (snapshot == null) {
-            snapshot = buildColumns(clazz);
-            columns = snapshot;
+        String column = columns.get(camel);
+        if (column == null) {
+            throw new JdbcSdkException("No column for property:" + camel + ", clazz:" + clazz.getName());
         }
-        String column = snapshot.get(camel);
-        return column != null ? column : SqlColumnUtils.camelToUnderline(camel);
+        return column;
     }
 
     private static Map<String, String> buildColumns(Class<?> clazz) {
         Map<String, String> map = new HashMap<String, String>();
-        for (MetaTableField field : MetaTableParser.parse(clazz).getFields()) {
+
+        MetaTable table = MetaTableParser.parse(clazz);
+        MetaTableField primary = table.getPrimaryField();
+        if (primary != null) {
+            map.put(primary.getCamel(), primary.getUnderline());
+        }
+        for (MetaTableField field : table.getFields()) {
             map.put(field.getCamel(), field.getUnderline());
         }
         return map;

@@ -1,11 +1,13 @@
 package com.bytehonor.sdk.repository.jdbc;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import org.junit.jupiter.api.Test;
 
 import com.bytehonor.sdk.repository.jdbc.annotation.SqlColumn;
 import com.bytehonor.sdk.repository.jdbc.annotation.SqlTable;
+import com.bytehonor.sdk.repository.jdbc.exception.JdbcSdkException;
 import com.bytehonor.sdk.repository.jdbc.model.ModelClass;
 
 /**
@@ -63,10 +65,17 @@ public class ModelColumnTest {
     }
 
     @Test
-    public void primaryFallsBackToUnderline() {
+    public void primaryResolvedFromDeclaration() {
         ModelClass<Probe> model = ModelClass.auto(Probe.class);
 
-        // 主键不参与 MetaTable.fields，走驼峰转下划线兜底
+        // 主键不参与 MetaTable.fields，由 primaryField 单独提供
         assertEquals("id", model.columnOf("id"));
+    }
+
+    @Test
+    public void unknownPropertyIsRejected() {
+        ModelClass<Probe> model = ModelClass.auto(Probe.class);
+
+        assertThrows(JdbcSdkException.class, () -> model.columnOf("notExist"));
     }
 }
