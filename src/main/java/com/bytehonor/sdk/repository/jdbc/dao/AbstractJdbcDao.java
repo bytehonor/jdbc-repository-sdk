@@ -50,11 +50,18 @@ public abstract class AbstractJdbcDao<T> {
     private final ModelClass<T> model;
 
     /**
-     * 由子类在构造器中注入描述符。
+     * 按实体类自动装配读写映射，DAOx 只需要 {@code super(Entity.class)}。
+     *
+     * @param clazz 实体类型
+     */
+    protected AbstractJdbcDao(Class<T> clazz) {
+        this(ModelClass.auto(Tools.requireNonNull(clazz, "clazz")));
+    }
+
+    /**
+     * 由子类注入自定义描述符（需要手写 mapper 时使用）。
      * <p>
-     * 刻意不在构造器里回调子类方法（{@code build()}）：父类构造先于子类字段初始化，
-     * 那样的虚调用只能读到 null。改为传参后，子类必须在 {@code super(MODEL)} 传静态常量，
-     * 写错编译不过。
+     * 刻意不在构造器里回调子类方法：父类构造先于子类字段初始化，那样的虚调用只能读到 null。
      * </p>
      *
      * @param model 实体描述符，非空
@@ -63,11 +70,11 @@ public abstract class AbstractJdbcDao<T> {
         this.model = Tools.requireNonNull(model, "model");
     }
 
-    public final int deleteById(Long id) {
+    public int deleteById(Long id) {
         return jdbcProxyDao.deleteById(model.getClazz(), id);
     }
 
-    public final int delete(QueryCondition condition) {
+    public int delete(QueryCondition condition) {
         return jdbcProxyDao.delete(model.getClazz(), condition);
     }
 
@@ -77,13 +84,13 @@ public abstract class AbstractJdbcDao<T> {
      * @param entity 实体
      * @return 入参实体（已写回主键）
      */
-    public final T insert(T entity) {
+    public T insert(T entity) {
         long id = jdbcProxyDao.insert(entity, model.getGetterMapper());
         model.getPrimary().setId(entity, id);
         return entity;
     }
 
-    public final T get(Long id) {
+    public T get(Long id) {
         return jdbcProxyDao.queryById(model.getClazz(), id, model.getFullMapper());
     }
 
@@ -95,7 +102,7 @@ public abstract class AbstractJdbcDao<T> {
      * @param baseType 值类型全限定名，见 {@link BaseType}
      * @return 唯一结果，不存在时返回 null
      */
-    public final T getBy(String column, Object value, String baseType) {
+    public T getBy(String column, Object value, String baseType) {
         Objects.requireNonNull(column, "column");
         Objects.requireNonNull(value, "value");
 
@@ -104,7 +111,7 @@ public abstract class AbstractJdbcDao<T> {
         return unique(jdbcProxyDao.query(model.getClazz(), condition, model.getFullMapper(), Projection.FULL));
     }
 
-    public final T getBy(String column, String value) {
+    public T getBy(String column, String value) {
         return getBy(column, value, BaseType.STRING);
     }
 
@@ -115,23 +122,23 @@ public abstract class AbstractJdbcDao<T> {
      * @param value  属性值，非空
      * @return 唯一结果，不存在时返回 null
      */
-    public final T getBy(GetString<T> getter, String value) {
+    public T getBy(GetString<T> getter, String value) {
         return getByGetter(getter, value, BaseType.STRING);
     }
 
-    public final T getBy(GetLong<T> getter, Long value) {
+    public T getBy(GetLong<T> getter, Long value) {
         return getByGetter(getter, value, BaseType.LONG);
     }
 
-    public final T getBy(GetInteger<T> getter, Integer value) {
+    public T getBy(GetInteger<T> getter, Integer value) {
         return getByGetter(getter, value, BaseType.INTEGER);
     }
 
-    public final T getBy(GetBoolean<T> getter, Boolean value) {
+    public T getBy(GetBoolean<T> getter, Boolean value) {
         return getByGetter(getter, value, BaseType.BOOLEAN);
     }
 
-    private final T getByGetter(ClassGetter<T, ?> getter, Object value, String baseType) {
+    private T getByGetter(ClassGetter<T, ?> getter, Object value, String baseType) {
         Objects.requireNonNull(getter, "getter");
         Objects.requireNonNull(value, "value");
 
@@ -150,7 +157,7 @@ public abstract class AbstractJdbcDao<T> {
      * @param condition 查询条件
      * @return 唯一结果，不存在时返回 null
      */
-    public final T getOne(QueryCondition condition) {
+    public T getOne(QueryCondition condition) {
         Objects.requireNonNull(condition, "condition");
 
         return unique(jdbcProxyDao.query(model.getClazz(), condition, model.getFullMapper(), Projection.FULL));
@@ -159,56 +166,56 @@ public abstract class AbstractJdbcDao<T> {
     /**
      * 按实体自身主键更新。
      */
-    public final int update(T entity) {
+    public int update(T entity) {
         return jdbcProxyDao.updateById(entity, model.getPrimary().getId(entity), model.getGetterMapper());
     }
 
-    public final int updateById(T entity, Long id) {
+    public int updateById(T entity, Long id) {
         return jdbcProxyDao.updateById(entity, id, model.getGetterMapper());
     }
 
-    public final int update(T entity, QueryCondition condition) {
+    public int update(T entity, QueryCondition condition) {
         return jdbcProxyDao.update(entity, condition, model.getGetterMapper());
     }
 
-    public final int count(QueryCondition condition) {
+    public int count(QueryCondition condition) {
         return jdbcProxyDao.count(model.getClazz(), condition);
     }
 
     /**
      * 列表查询（BRIEF 投影，不取 heavy 字段）。
      */
-    public final List<T> list(QueryCondition condition) {
+    public List<T> list(QueryCondition condition) {
         return jdbcProxyDao.query(model.getClazz(), condition, model.getBriefMapper(), Projection.BRIEF);
     }
 
-    public final List<String> strings(GetString<T> getter, QueryCondition condition) {
+    public List<String> strings(GetString<T> getter, QueryCondition condition) {
         return jdbcProxyDao.strings(model.getClazz(), getter, condition);
     }
 
-    public final List<Long> longs(GetLong<T> getter, QueryCondition condition) {
+    public List<Long> longs(GetLong<T> getter, QueryCondition condition) {
         return jdbcProxyDao.longs(model.getClazz(), getter, condition);
     }
     
-    public final List<Integer> integers(GetInteger<T> getter, QueryCondition condition) {
+    public List<Integer> integers(GetInteger<T> getter, QueryCondition condition) {
         return jdbcProxyDao.integers(model.getClazz(), getter, condition);
     }
 
-    public final List<GroupStats> groupCount(ClassGetter<T, ?> getter, QueryCondition condition) {
+    public List<GroupStats> groupCount(ClassGetter<T, ?> getter, QueryCondition condition) {
         return jdbcProxyDao.groupCount(model.getClazz(), getter, condition);
     }
 
     /**
      * 唯一结果收敛，供按唯一键查询复用。
      */
-    protected final T unique(List<T> list) {
+    protected T unique(List<T> list) {
         return DataAccessUtils.uniqueResult(list);
     }
 
     /**
      * 实体描述符（供子类判断投影等场景使用）。
      */
-    protected final ModelClass<T> model() {
+    protected ModelClass<T> model() {
         return model;
     }
 }
