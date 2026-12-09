@@ -26,10 +26,10 @@ public class AutoSetterMapper<T> extends ModelSetterMapper<T> {
 
     private final boolean brief;
 
-    AutoSetterMapper(Class<T> clazz, ModelAccessors accessors, ModelPrimary<T> primary, boolean brief) {
-        this.clazz = clazz;
-        this.accessors = accessors;
-        this.primary = primary;
+    AutoSetterMapper(ModelSchema<T> schema, boolean brief) {
+        this.clazz = schema.getClazz();
+        this.accessors = schema.accessors();
+        this.primary = schema.getPrimary();
         this.brief = brief;
     }
 

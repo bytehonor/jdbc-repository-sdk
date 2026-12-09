@@ -1,18 +1,11 @@
 package com.bytehonor.sdk.repository.jdbc.model;
 
-import java.util.HashMap;
-import java.util.Map;
-
 import com.bytehonor.sdk.framework.lang.core.Tools;
-import com.bytehonor.sdk.repository.jdbc.exception.JdbcSdkException;
-import com.bytehonor.sdk.repository.jdbc.meta.MetaTable;
-import com.bytehonor.sdk.repository.jdbc.meta.MetaTableField;
-import com.bytehonor.sdk.repository.jdbc.meta.MetaTableParser;
 
 /**
- * 实体描述符：类型、主键写回器与读写映射。
+ * 实体描述符：绑定实体结构与读写成三个映射。
  * <p>
- * 一个实体只声明一次本对象，DAO 侧不再分别持有 clazz / getter / setter 三段配置。
+ * 实体结构（主键、访问计划、属性列映射）由 {@link ModelSchema} 解析一次，本类只负责绑定映射。
  * </p>
  * <p>
  * 实例会被 {@code AbstractJdbcDao} 的构造器读取，因此实现方应在静态初始化阶段构建本对象：
@@ -24,9 +17,7 @@ import com.bytehonor.sdk.repository.jdbc.meta.MetaTableParser;
  */
 public class ModelClass<T> {
 
-    private final Class<T> clazz;
-
-    private final ModelPrimary<T> primary;
+    private final ModelSchema<T> schema;
 
     private final ModelGetterMapper<T> getterMapper;
 
@@ -34,17 +25,12 @@ public class ModelClass<T> {
 
     private final ModelSetterMapper<T> briefMapper;
 
-    /** 属性名 -> 列名；构造时构建，来源 @SqlColumn(name)、主键声明或驼峰转下划线 */
-    private final Map<String, String> columns;
-
-    private ModelClass(Class<T> clazz, ModelGetterMapper<T> getterMapper, ModelSetterMapper<T> fullMapper,
-            ModelSetterMapper<T> briefMapper) {
-        this.clazz = clazz;
-        this.primary = ModelPrimary.of(clazz);
+    private ModelClass(ModelSchema<T> schema, ModelGetterMapper<T> getterMapper,
+            ModelSetterMapper<T> fullMapper, ModelSetterMapper<T> briefMapper) {
+        this.schema = schema;
         this.getterMapper = getterMapper;
         this.fullMapper = fullMapper;
         this.briefMapper = briefMapper != null ? briefMapper : fullMapper;
-        this.columns = buildColumns(clazz);
     }
 
     /**
@@ -61,7 +47,7 @@ public class ModelClass<T> {
         Tools.requireNonNull(getterMapper, "getterMapper");
         Tools.requireNonNull(fullMapper, "fullMapper");
 
-        return new ModelClass<T>(clazz, getterMapper, fullMapper, briefMapper);
+        return new ModelClass<T>(ModelSchema.of(clazz), getterMapper, fullMapper, briefMapper);
     }
 
     /**
@@ -76,12 +62,11 @@ public class ModelClass<T> {
     public static <T> ModelClass<T> auto(Class<T> clazz) {
         Tools.requireNonNull(clazz, "clazz");
 
-        ModelAccessors accessors = ModelAccessors.of(clazz);
-        ModelPrimary<T> primary = ModelPrimary.of(clazz);
-        return new ModelClass<T>(clazz,
-                new AutoGetterMapper<T>(accessors),
-                new AutoSetterMapper<T>(clazz, accessors, primary, false),
-                new AutoSetterMapper<T>(clazz, accessors, primary, true));
+        ModelSchema<T> schema = ModelSchema.of(clazz);
+        return new ModelClass<T>(schema,
+                new AutoGetterMapper<T>(schema),
+                new AutoSetterMapper<T>(schema, false),
+                new AutoSetterMapper<T>(schema, true));
     }
 
     /**
@@ -95,38 +80,25 @@ public class ModelClass<T> {
      * @return 列名（下划线形式）
      */
     public String columnOf(String camel) {
-        Tools.requireNonNull(camel, "camel");
-
-        String column = columns.get(camel);
-        if (column == null) {
-            throw new JdbcSdkException("No column for property:" + camel + ", clazz:" + clazz.getName());
-        }
-        return column;
-    }
-
-    private static Map<String, String> buildColumns(Class<?> clazz) {
-        Map<String, String> map = new HashMap<String, String>();
-
-        MetaTable table = MetaTableParser.parse(clazz);
-        MetaTableField primary = table.getPrimaryField();
-        if (primary != null) {
-            map.put(primary.getCamel(), primary.getUnderline());
-        }
-        for (MetaTableField field : table.getFields()) {
-            map.put(field.getCamel(), field.getUnderline());
-        }
-        return map;
+        return schema.columnOf(camel);
     }
 
     public Class<T> getClazz() {
-        return clazz;
+        return schema.getClazz();
     }
 
     /**
      * 主键访问器（限定 Long）
      */
     public ModelPrimary<T> getPrimary() {
-        return primary;
+        return schema.getPrimary();
+    }
+
+    /**
+     * 实体结构（主键、访问计划、属性列映射）
+     */
+    public ModelSchema<T> getSchema() {
+        return schema;
     }
 
     public ModelGetterMapper<T> getGetterMapper() {

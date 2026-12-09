@@ -5,24 +5,19 @@ import java.lang.invoke.MethodHandles;
 import java.lang.invoke.MethodType;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
 
 import com.bytehonor.sdk.repository.jdbc.meta.MetaTable;
 import com.bytehonor.sdk.repository.jdbc.meta.MetaTableField;
-import com.bytehonor.sdk.repository.jdbc.meta.MetaTableParser;
 
 /**
  * 反射访问计划：按 {@link MetaTable} 的字段清单，缓存每个字段的取值 / 赋值句柄。
  * <p>
- * 计划按类型缓存一次，行循环里只做句柄调用，不再解析字段名。
+ * 由 {@link ModelSchema} 在解析时构建一次，行循环里只做句柄调用，不再解析字段名。
  * </p>
  *
  * @author lijianqiang
  */
 final class ModelAccessors {
-
-    private static final Map<String, ModelAccessors> CACHE = new ConcurrentHashMap<String, ModelAccessors>();
 
     private final MetaTable table;
 
@@ -47,15 +42,8 @@ final class ModelAccessors {
         this.briefFields = brief.toArray(new FieldAccessor[0]);
     }
 
-    static ModelAccessors of(Class<?> clazz) {
-        String name = clazz.getName();
-        ModelAccessors cached = CACHE.get(name);
-        if (cached != null) {
-            return cached;
-        }
-        ModelAccessors created = new ModelAccessors(MetaTableParser.parse(clazz));
-        CACHE.put(name, created);
-        return created;
+    static ModelAccessors of(MetaTable table) {
+        return new ModelAccessors(table);
     }
 
     MetaTable table() {

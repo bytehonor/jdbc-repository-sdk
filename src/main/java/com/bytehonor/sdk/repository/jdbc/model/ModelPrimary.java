@@ -4,6 +4,7 @@ import java.lang.invoke.MethodHandle;
 import java.lang.invoke.MethodHandles;
 import java.lang.invoke.MethodType;
 
+import com.bytehonor.sdk.framework.lang.core.Tools;
 import com.bytehonor.sdk.repository.jdbc.exception.JdbcSdkException;
 import com.bytehonor.sdk.repository.jdbc.meta.MetaTable;
 import com.bytehonor.sdk.repository.jdbc.meta.MetaTableField;
@@ -38,17 +39,26 @@ public final class ModelPrimary<T> {
         this.setter = setter;
     }
 
-    public static <T> ModelPrimary<T> of(Class<T> clazz) {
-        MetaTable table = MetaTableParser.parse(clazz);
+    /**
+     * 按已解析的元数据构建，避免重复 {@code MetaTableParser.parse}。
+     *
+     * @param clazz 实体类型
+     * @param table 表元数据
+     */
+    public static <T> ModelPrimary<T> of(Class<T> clazz, MetaTable table) {
+        Tools.requireNonNull(clazz, "clazz");
+        Tools.requireNonNull(table, "table");
+
+        String clazzName = clazz.getName();
         MetaTableField field = table.getPrimaryField();
         if (field == null) {
-            throw new JdbcSdkException("No primary field, clazz:" + clazz.getName());
+            throw new JdbcSdkException("No primary field, clazz:" + clazzName);
         }
 
         String type = field.getType();
         if (acceptType(type) == false) {
             throw new JdbcSdkException(
-                    "Primary must be Long, clazz:" + clazz.getName() + ", field:" + field.getCamel() + ", type:" + type);
+                    "Primary must be Long, clazz:" + clazzName + ", field:" + field.getCamel() + ", type:" + type);
         }
 
         String camel = field.getCamel();
@@ -59,8 +69,17 @@ public final class ModelPrimary<T> {
             MethodHandle setter = lookup.findVirtual(clazz, "set" + suffix, MethodType.methodType(void.class, Long.class));
             return new ModelPrimary<T>(field.getUnderline(), getter, setter);
         } catch (ReflectiveOperationException e) {
-            throw new JdbcSdkException("No primary accessor, clazz:" + clazz.getName() + ", field:" + camel, e);
+            throw new JdbcSdkException("No primary accessor, clazz:" + clazzName + ", field:" + camel, e);
         }
+    }
+
+    /**
+     * 直接按实体类构建（内部会解析元数据），便于单独使用。
+     */
+    public static <T> ModelPrimary<T> of(Class<T> clazz) {
+        Tools.requireNonNull(clazz, "clazz");
+
+        return of(clazz, MetaTableParser.parse(clazz));
     }
 
     /**

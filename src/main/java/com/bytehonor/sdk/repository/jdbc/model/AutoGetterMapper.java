@@ -14,8 +14,8 @@ public class AutoGetterMapper<T> implements ModelGetterMapper<T> {
 
     private final ModelAccessors accessors;
 
-    AutoGetterMapper(ModelAccessors accessors) {
-        this.accessors = accessors;
+    AutoGetterMapper(ModelSchema<T> schema) {
+        this.accessors = schema.accessors();
     }
 
     @Override
