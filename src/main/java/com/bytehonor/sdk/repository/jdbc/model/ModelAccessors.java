@@ -27,12 +27,12 @@ final class ModelAccessors {
     /** 列表读：跳过 heavy 字段 */
     private final FieldAccessor[] briefFields;
 
-    private ModelAccessors(MetaTable table) {
+    private ModelAccessors(Class<?> clazz, MetaTable table) {
         this.table = table;
         List<FieldAccessor> all = new ArrayList<FieldAccessor>();
         List<FieldAccessor> brief = new ArrayList<FieldAccessor>();
         for (MetaTableField field : table.getFields()) {
-            FieldAccessor accessor = FieldAccessor.of(table.getClazzName(), field);
+            FieldAccessor accessor = FieldAccessor.of(clazz, field);
             all.add(accessor);
             if (field.isHeavy() == false) {
                 brief.add(accessor);
@@ -42,8 +42,8 @@ final class ModelAccessors {
         this.briefFields = brief.toArray(new FieldAccessor[0]);
     }
 
-    static ModelAccessors of(MetaTable table) {
-        return new ModelAccessors(table);
+    static ModelAccessors of(Class<?> clazz, MetaTable table) {
+        return new ModelAccessors(clazz, table);
     }
 
     MetaTable table() {
@@ -74,9 +74,8 @@ final class ModelAccessors {
             this.setter = setter;
         }
 
-        static FieldAccessor of(String clazzName, MetaTableField field) {
+        static FieldAccessor of(Class<?> clazz, MetaTableField field) {
             try {
-                Class<?> clazz = Class.forName(clazzName);
                 String camel = field.getCamel();
                 String suffix = Character.toUpperCase(camel.charAt(0)) + camel.substring(1);
                 Class<?> fieldType = Class.forName(field.getType());
@@ -85,7 +84,7 @@ final class ModelAccessors {
                 MethodHandle setter = lookup.findVirtual(clazz, "set" + suffix, MethodType.methodType(void.class, fieldType));
                 return new FieldAccessor(field.getUnderline(), field.getType(), getter, setter);
             } catch (ReflectiveOperationException e) {
-                throw new IllegalStateException("no accessor for " + clazzName + "#" + field.getCamel(), e);
+                throw new IllegalStateException("no accessor for " + clazz.getName() + "#" + field.getCamel(), e);
             }
         }
 

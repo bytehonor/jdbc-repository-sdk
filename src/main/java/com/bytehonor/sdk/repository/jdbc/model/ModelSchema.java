@@ -32,7 +32,7 @@ public final class ModelSchema<T> {
     private ModelSchema(Class<T> clazz, MetaTable table) {
         this.clazz = clazz;
         this.primary = ModelPrimary.of(clazz, table);
-        this.accessors = ModelAccessors.of(table);
+        this.accessors = ModelAccessors.of(clazz, table);
         this.columns = buildColumns(table);
     }
 
