@@ -5,9 +5,9 @@ import java.util.List;
 
 import com.bytehonor.sdk.framework.lang.constant.ValueKind;
 import com.bytehonor.sdk.framework.lang.core.CollectionKit;
-import com.bytehonor.sdk.framework.lang.query.ColumnFilter;
-import com.bytehonor.sdk.framework.lang.query.ColumnOrder;
-import com.bytehonor.sdk.framework.lang.query.OrderSet;
+import com.bytehonor.sdk.framework.lang.query.QueryFilter;
+import com.bytehonor.sdk.framework.lang.query.QueryOrder;
+import com.bytehonor.sdk.framework.lang.query.QueryOrderSet;
 import com.bytehonor.sdk.repository.jdbc.sql.rewrite.KeyRewriter;
 import com.bytehonor.sdk.repository.jdbc.sql.rewrite.UnderlineRewriter;
 
@@ -67,95 +67,95 @@ public class SqlCondition {
     }
 
     public SqlCondition eq(String column, String value) {
-        return this.filter(ColumnFilter.eq(column, value));
+        return this.filter(QueryFilter.eq(column, value));
     }
 
     public SqlCondition eq(String column, Long value) {
-        return this.filter(ColumnFilter.eq(column, value));
+        return this.filter(QueryFilter.eq(column, value));
     }
 
     public SqlCondition eq(String column, Integer value) {
-        return this.filter(ColumnFilter.eq(column, value));
+        return this.filter(QueryFilter.eq(column, value));
     }
 
     public SqlCondition eq(String column, Boolean value) {
-        return this.filter(ColumnFilter.eq(column, value));
+        return this.filter(QueryFilter.eq(column, value));
     }
 
     public SqlCondition neq(String column, String value) {
-        return this.filter(ColumnFilter.neq(column, value));
+        return this.filter(QueryFilter.neq(column, value));
     }
 
     public SqlCondition neq(String column, Long value) {
-        return this.filter(ColumnFilter.neq(column, value));
+        return this.filter(QueryFilter.neq(column, value));
     }
 
     public SqlCondition neq(String column, Integer value) {
-        return this.filter(ColumnFilter.neq(column, value));
+        return this.filter(QueryFilter.neq(column, value));
     }
 
     public SqlCondition neq(String column, Boolean value) {
-        return this.filter(ColumnFilter.neq(column, value));
+        return this.filter(QueryFilter.neq(column, value));
     }
 
     public SqlCondition gt(String column, Long value) {
-        return this.filter(ColumnFilter.gt(column, value));
+        return this.filter(QueryFilter.gt(column, value));
     }
 
     public SqlCondition gt(String column, Integer value) {
-        return this.filter(ColumnFilter.gt(column, value));
+        return this.filter(QueryFilter.gt(column, value));
     }
 
     public SqlCondition egt(String column, Long value) {
-        return this.filter(ColumnFilter.egt(column, value));
+        return this.filter(QueryFilter.egt(column, value));
     }
 
     public SqlCondition egt(String column, Integer value) {
-        return this.filter(ColumnFilter.egt(column, value));
+        return this.filter(QueryFilter.egt(column, value));
     }
 
     public SqlCondition lt(String column, Long value) {
-        return this.filter(ColumnFilter.lt(column, value));
+        return this.filter(QueryFilter.lt(column, value));
     }
 
     public SqlCondition lt(String column, Integer value) {
-        return this.filter(ColumnFilter.lt(column, value));
+        return this.filter(QueryFilter.lt(column, value));
     }
 
     public SqlCondition elt(String column, Long value) {
-        return this.filter(ColumnFilter.elt(column, value));
+        return this.filter(QueryFilter.elt(column, value));
     }
 
     public SqlCondition elt(String column, Integer value) {
-        return this.filter(ColumnFilter.elt(column, value));
+        return this.filter(QueryFilter.elt(column, value));
     }
 
     public SqlCondition like(String column, String value) {
-        return this.filter(ColumnFilter.like(column, value));
+        return this.filter(QueryFilter.like(column, value));
     }
 
     public SqlCondition likeLeft(String column, String value) {
-        return this.filter(ColumnFilter.likeLeft(column, value));
+        return this.filter(QueryFilter.likeLeft(column, value));
     }
 
     public SqlCondition likeRight(String column, String value) {
-        return this.filter(ColumnFilter.likeRight(column, value));
+        return this.filter(QueryFilter.likeRight(column, value));
     }
 
     public <T> SqlCondition in(String column, Collection<T> values, Class<T> type) {
-        return this.filter(ColumnFilter.inValues(column, values, ValueKind.of(type)));
+        return this.filter(QueryFilter.inValues(column, values, ValueKind.of(type)));
     }
 
-    public SqlCondition filter(ColumnFilter filter) {
+    public SqlCondition filter(QueryFilter filter) {
         this.where.filter(filter);
         return this;
     }
 
-    public SqlCondition filters(List<ColumnFilter> list) {
+    public SqlCondition filters(List<QueryFilter> list) {
         if (CollectionKit.isEmpty(list)) {
             return this;
         }
-        for (ColumnFilter item : list) {
+        for (QueryFilter item : list) {
             filter(item);
         }
         return this;
@@ -167,23 +167,23 @@ public class SqlCondition {
      * @param set 排序项集合
      * @return 当前对象
      */
-    public SqlCondition order(OrderSet set) {
+    public SqlCondition order(QueryOrderSet set) {
         this.order = OrderClause.of(set, rewriter);
         return this;
     }
 
-    public SqlCondition order(ColumnOrder column) {
+    public SqlCondition order(QueryOrder column) {
         this.order.with(column);
         return this;
     }
 
     public SqlCondition desc(String column) {
-        this.order.with(ColumnOrder.desc(column));
+        this.order.with(QueryOrder.desc(column));
         return this;
     }
 
     public SqlCondition asc(String column) {
-        this.order.with(ColumnOrder.asc(column));
+        this.order.with(QueryOrder.asc(column));
         return this;
     }
 

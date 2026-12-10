@@ -2,7 +2,7 @@ package com.bytehonor.sdk.repository.jdbc.sql;
 
 import java.util.Objects;
 
-import com.bytehonor.sdk.framework.lang.query.Pager;
+import com.bytehonor.sdk.framework.lang.query.QueryPager;
 import com.bytehonor.sdk.framework.lang.query.QueryCondition;
 import com.bytehonor.sdk.repository.jdbc.sql.rewrite.KeyRewriter;
 import com.bytehonor.sdk.repository.jdbc.sql.rewrite.UnderlineRewriter;
@@ -10,7 +10,7 @@ import com.bytehonor.sdk.repository.jdbc.sql.rewrite.UnderlineRewriter;
 /**
  * {@link QueryCondition} 到 {@link SqlCondition} 的适配器。
  * <p>
- * 只做「换容器」：分页取值、过滤项引用转移、排序项重建。过滤项是同一个 {@code ColumnFilter} 对象，
+ * 只做「换容器」：分页取值、过滤项引用转移、排序项重建。过滤项是同一个 {@code QueryFilter} 对象，
  * 不做字段搬运，也没有类型二次转换。
  * </p>
  *
@@ -42,7 +42,7 @@ public final class SqlConverter {
         Objects.requireNonNull(condition, "condition");
         Objects.requireNonNull(rewriter, "rewriter");
 
-        Pager pager = condition.getPager();
+        QueryPager pager = condition.getPager();
         SqlCondition model = SqlCondition.create(LimitClause.of(pager.getOffset(), pager.getLimit()), rewriter);
         model.filters(condition.getFilterSet().getFilters());
         model.order(condition.getOrderSet());

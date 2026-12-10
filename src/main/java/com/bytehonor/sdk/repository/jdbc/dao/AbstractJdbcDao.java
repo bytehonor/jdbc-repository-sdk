@@ -12,10 +12,10 @@ import com.bytehonor.sdk.framework.lang.bean.function.GetBoolean;
 import com.bytehonor.sdk.framework.lang.bean.function.GetInteger;
 import com.bytehonor.sdk.framework.lang.bean.function.GetLong;
 import com.bytehonor.sdk.framework.lang.bean.function.GetString;
-import com.bytehonor.sdk.framework.lang.constant.SqlOperator;
+import com.bytehonor.sdk.framework.lang.constant.ValueOperator;
 import com.bytehonor.sdk.framework.lang.constant.ValueKind;
 import com.bytehonor.sdk.framework.lang.core.Tools;
-import com.bytehonor.sdk.framework.lang.query.ColumnFilter;
+import com.bytehonor.sdk.framework.lang.query.QueryFilter;
 import com.bytehonor.sdk.framework.lang.query.QueryCondition;
 import com.bytehonor.sdk.repository.jdbc.constant.Projection;
 import com.bytehonor.sdk.repository.jdbc.model.GroupStats;
@@ -107,7 +107,7 @@ public abstract class AbstractJdbcDao<T> {
         Objects.requireNonNull(value, "value");
 
         QueryCondition condition = QueryCondition.one();
-        condition.filter(ColumnFilter.of(column, value, kind, SqlOperator.EQ));
+        condition.filter(QueryFilter.of(column, value, kind, ValueOperator.EQ));
         return unique(jdbcProxyDao.query(model.getClazz(), condition, model.getFullMapper(), Projection.FULL));
     }
 
@@ -144,7 +144,7 @@ public abstract class AbstractJdbcDao<T> {
 
         String camel = Getters.field(getter);
         QueryCondition condition = QueryCondition.one();
-        condition.filter(ColumnFilter.of(model.columnOf(camel), value, kind, SqlOperator.EQ));
+        condition.filter(QueryFilter.of(model.columnOf(camel), value, kind, ValueOperator.EQ));
         return unique(jdbcProxyDao.query(model.getClazz(), condition, model.getFullMapper(), Projection.FULL));
     }
 

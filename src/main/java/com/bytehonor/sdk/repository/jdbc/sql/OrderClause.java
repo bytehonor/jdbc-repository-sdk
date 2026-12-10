@@ -4,27 +4,27 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.bytehonor.sdk.framework.lang.core.StringKit;
-import com.bytehonor.sdk.framework.lang.query.ColumnOrder;
-import com.bytehonor.sdk.framework.lang.query.OrderSet;
+import com.bytehonor.sdk.framework.lang.query.QueryOrder;
+import com.bytehonor.sdk.framework.lang.query.QueryOrderSet;
 import com.bytehonor.sdk.repository.jdbc.constant.SqlConstants;
 import com.bytehonor.sdk.repository.jdbc.sql.rewrite.KeyRewriter;
 
 /**
- * ORDER BY 子句：把 {@link OrderSet} 渲染成 SQL 片段。
+ * ORDER BY 子句：把 {@link QueryOrderSet} 渲染成 SQL 片段。
  * <p>
- * 与 {@link OrderSet} 分工：{@code OrderSet} 只存「按哪些列、什么方向排」，本类负责列名重写与文本拼接。
+ * 与 {@link QueryOrderSet} 分工：{@code QueryOrderSet} 只存「按哪些列、什么方向排」，本类负责列名重写与文本拼接。
  * </p>
  *
  * @author lijianqiang
  */
 public final class OrderClause implements SqlPart {
 
-    private final List<ColumnOrder> orders;
+    private final List<QueryOrder> orders;
 
     private final KeyRewriter rewriter;
 
     private OrderClause(KeyRewriter rewriter) {
-        this.orders = new ArrayList<ColumnOrder>();
+        this.orders = new ArrayList<QueryOrder>();
         this.rewriter = rewriter;
     }
 
@@ -39,17 +39,17 @@ public final class OrderClause implements SqlPart {
      * @param rewriter 列名重写器
      * @return 子句对象
      */
-    public static OrderClause of(OrderSet set, KeyRewriter rewriter) {
+    public static OrderClause of(QueryOrderSet set, KeyRewriter rewriter) {
         OrderClause clause = new OrderClause(rewriter);
         if (set != null) {
-            for (ColumnOrder order : set.getOrders()) {
+            for (QueryOrder order : set.getOrders()) {
                 clause.with(order);
             }
         }
         return clause;
     }
 
-    public OrderClause with(ColumnOrder order) {
+    public OrderClause with(QueryOrder order) {
         if (order == null) {
             return this;
         }
@@ -72,7 +72,7 @@ public final class OrderClause implements SqlPart {
         StringBuilder sb = new StringBuilder();
         sb.append("ORDER BY ");
         int index = 0;
-        for (ColumnOrder order : orders) {
+        for (QueryOrder order : orders) {
             if (index > 0) {
                 sb.append(SqlConstants.CON).append(SqlConstants.BLANK);
             }
@@ -82,7 +82,7 @@ public final class OrderClause implements SqlPart {
         return sb.toString().trim();
     }
 
-    public List<ColumnOrder> getOrders() {
+    public List<QueryOrder> getOrders() {
         return orders;
     }
 
