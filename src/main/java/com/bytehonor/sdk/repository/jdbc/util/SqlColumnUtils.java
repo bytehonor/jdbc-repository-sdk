@@ -47,10 +47,10 @@ public class SqlColumnUtils {
 
         String primary = table.getPrimary();
         for (ModelField field : fields) {
-            if (isSaveIgnore(primary, field.getKey())) {
+            if (isSaveIgnore(primary, field.getColumn())) {
                 continue;
             }
-            LOG.debug("insert key:{}, value:{}, kind:{}", field.getKey(), field.getValue(), field.getKind());
+            LOG.debug("insert key:{}, value:{}, kind:{}", field.getColumn(), field.getValue(), field.getKind());
             result.add(field);
         }
 
@@ -86,14 +86,14 @@ public class SqlColumnUtils {
 
         boolean canFilter = CollectionKit.isEmpty(ignores) == false;
         for (ModelField field : fields) {
-            if (isSaveIgnore(primary, field.getKey())) {
+            if (isSaveIgnore(primary, field.getColumn())) {
                 continue;
             }
-            if (canFilter && ignores.contains(field.getKey())) {
-                LOG.debug("prepare ({}) filter", field.getKey());
+            if (canFilter && ignores.contains(field.getColumn())) {
+                LOG.debug("prepare ({}) filter", field.getColumn());
                 continue;
             }
-            LOG.debug("update key:{}, value:{}, kind:{}", field.getKey(), field.getValue(), field.getKind());
+            LOG.debug("update key:{}, value:{}, kind:{}", field.getColumn(), field.getValue(), field.getKind());
             result.add(field);
         }
 

@@ -126,7 +126,7 @@ public class AutoMapperTest {
         List<ModelField> fields = model.getGetterMapper().create(probe).getFields();
 
         assertEquals(1, fields.size(), "只应有非空且非主键的列:" + fields.size());
-        assertEquals("nickname", fields.get(0).getKey());
+        assertEquals("nickname", fields.get(0).getColumn());
         assertEquals("ann", fields.get(0).getValue());
     }
 
@@ -140,7 +140,7 @@ public class AutoMapperTest {
 
         List<ModelField> fields = model.getGetterMapper().create(probe).getFields();
 
-        assertTrue(fields.stream().anyMatch(f -> "body".equals(f.getKey())), "写入必须包含 heavy 列");
+        assertTrue(fields.stream().anyMatch(f -> "body".equals(f.getColumn())), "写入必须包含 heavy 列");
         assertEquals(2, fields.size());
     }
 

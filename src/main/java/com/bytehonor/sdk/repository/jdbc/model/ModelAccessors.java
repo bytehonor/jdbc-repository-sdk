@@ -82,7 +82,7 @@ final class ModelAccessors {
                 MethodHandles.Lookup lookup = MethodHandles.publicLookup();
                 MethodHandle getter = lookup.findVirtual(clazz, "get" + suffix, MethodType.methodType(fieldType));
                 MethodHandle setter = lookup.findVirtual(clazz, "set" + suffix, MethodType.methodType(void.class, fieldType));
-                return new FieldAccessor(field.getUnderline(), field.getType(), getter, setter);
+                return new FieldAccessor(field.getColumn(), field.getType(), getter, setter);
             } catch (ReflectiveOperationException e) {
                 throw new IllegalStateException("no accessor for " + clazz.getName() + "#" + field.getCamel(), e);
             }

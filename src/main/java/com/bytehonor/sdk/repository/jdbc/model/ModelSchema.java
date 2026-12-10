@@ -52,10 +52,10 @@ public final class ModelSchema<T> {
 
         MetaTableField primary = table.getPrimaryField();
         if (primary != null) {
-            map.put(primary.getCamel(), primary.getUnderline());
+            map.put(primary.getCamel(), primary.getColumn());
         }
         for (MetaTableField field : table.getFields()) {
-            map.put(field.getCamel(), field.getUnderline());
+            map.put(field.getCamel(), field.getColumn());
         }
         return map;
     }

@@ -13,26 +13,26 @@ import com.bytehonor.sdk.framework.lang.core.Tools;
 public class ResultSetReader {
 
     public static String string(ResultSet rs, String column) throws SQLException {
-        return rs.getString(underline(column));
+        return rs.getString(column(column));
     }
 
     public static long longer(ResultSet rs, String column) throws SQLException {
-        return rs.getLong(underline(column));
+        return rs.getLong(column(column));
     }
 
     public static int integer(ResultSet rs, String column) throws SQLException {
-        return rs.getInt(underline(column));
+        return rs.getInt(column(column));
     }
 
     public static boolean bool(ResultSet rs, String column) throws SQLException {
-        return rs.getBoolean(underline(column));
+        return rs.getBoolean(column(column));
     }
 
     public static double doubler(ResultSet rs, String column) throws SQLException {
-        return rs.getDouble(underline(column));
+        return rs.getDouble(column(column));
     }
 
-    private static String underline(String column) {
+    private static String column(String column) {
         Tools.requireNonNull(column, "column");
 
         return SqlColumnUtils.camelToUnderline(column);

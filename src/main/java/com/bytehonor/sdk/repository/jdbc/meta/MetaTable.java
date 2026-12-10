@@ -79,10 +79,10 @@ public class MetaTable implements Serializable {
         brief.append(primary);
         for (MetaTableField field : fields) {
             camels.add(field.getCamel());
-            underlines.add(field.getUnderline());
-            full.append(", ").append(field.getUnderline());
+            underlines.add(field.getColumn());
+            full.append(", ").append(field.getColumn());
             if (field.isHeavy() == false) {
-                brief.append(", ").append(field.getUnderline());
+                brief.append(", ").append(field.getColumn());
             }
         }
         fullColumns = full.toString();

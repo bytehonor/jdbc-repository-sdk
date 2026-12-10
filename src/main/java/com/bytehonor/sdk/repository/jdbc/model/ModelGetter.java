@@ -40,8 +40,8 @@ public class ModelGetter<T> {
         if (value == null) {
             return;
         }
-        String key = Getters.field(getter);
-        fields.add(ModelField.of(key, value));
+        String camel = Getters.field(getter);
+        fields.add(ModelField.of(camel, value));
     }
 
     public void add(GetLong<T> getter) {
@@ -49,8 +49,8 @@ public class ModelGetter<T> {
         if (value == null) {
             return;
         }
-        String key = Getters.field(getter);
-        fields.add(ModelField.of(key, value));
+        String camel = Getters.field(getter);
+        fields.add(ModelField.of(camel, value));
     }
 
     public void add(GetInteger<T> getter) {
@@ -58,8 +58,8 @@ public class ModelGetter<T> {
         if (value == null) {
             return;
         }
-        String key = Getters.field(getter);
-        fields.add(ModelField.of(key, value));
+        String camel = Getters.field(getter);
+        fields.add(ModelField.of(camel, value));
     }
 
     public void add(GetBoolean<T> getter) {
@@ -67,8 +67,8 @@ public class ModelGetter<T> {
         if (value == null) {
             return;
         }
-        String key = Getters.field(getter);
-        fields.add(ModelField.of(key, value));
+        String camel = Getters.field(getter);
+        fields.add(ModelField.of(camel, value));
     }
 
     public void add(GetDouble<T> getter) {
@@ -76,8 +76,8 @@ public class ModelGetter<T> {
         if (value == null) {
             return;
         }
-        String key = Getters.field(getter);
-        fields.add(ModelField.of(key, value));
+        String camel = Getters.field(getter);
+        fields.add(ModelField.of(camel, value));
     }
 
     /**

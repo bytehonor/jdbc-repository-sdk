@@ -63,7 +63,7 @@ public class ParameterBinder {
                 ps.setDouble(idx, doubleOf(field));
                 return;
             default:
-                LOG.error("not support, key:{}, value:{}, type:{}", field.getKey(), field.getValue(), kind.key());
+                LOG.error("not support, key:{}, value:{}, type:{}", field.getColumn(), field.getValue(), kind.key());
                 throw new JdbcSdkException("not support type: " + kind.key());
         }
     }
@@ -104,7 +104,7 @@ public class ParameterBinder {
     }
 
     private static JdbcSdkException notValue(ModelField field, String baseType, IllegalArgumentException e) {
-        LOG.error("not {}, key:{}, value:{}", baseType, field.getKey(), field.getValue());
-        return new JdbcSdkException("not " + baseType + ", key:" + field.getKey() + ", value:" + field.getValue(), e);
+        LOG.error("not {}, key:{}, value:{}", baseType, field.getColumn(), field.getValue());
+        return new JdbcSdkException("not " + baseType + ", key:" + field.getColumn() + ", value:" + field.getValue(), e);
     }
 }

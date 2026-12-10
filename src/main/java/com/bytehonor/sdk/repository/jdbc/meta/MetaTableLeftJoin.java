@@ -55,21 +55,21 @@ public class MetaTableLeftJoin implements Serializable {
 
         sb.append("m.").append(main.getPrimary());
         for (MetaTableField field : fields) {
-            if (field.getUnderline().equals(main.getPrimary())) {
+            if (field.getColumn().equals(main.getPrimary())) {
                 continue;
             }
-            if (field.getUnderline().equals(sub.getPrimary())) {
+            if (field.getColumn().equals(sub.getPrimary())) {
                 continue;
             }
             camels.add(field.getCamel());
-            underlines.add(field.getUnderline());
+            underlines.add(field.getColumn());
             sb.append(", ");
-            if (main.getUnderlines().contains(field.getUnderline())) {
+            if (main.getUnderlines().contains(field.getColumn())) {
                 sb.append("m.");
             } else {
                 sb.append("s.");
             }
-            sb.append(field.getUnderline());
+            sb.append(field.getColumn());
         }
         fullColumns = sb.toString();
     }

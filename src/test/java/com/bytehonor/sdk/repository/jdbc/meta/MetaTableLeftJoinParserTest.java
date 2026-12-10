@@ -20,7 +20,7 @@ public class MetaTableLeftJoinParserTest {
         LOG.info("full:{}", table.getFullColumns());
         List<MetaTableField> fields = table.getFields();
         for (MetaTableField field : fields) {
-            LOG.info("camel:{}, underline:{}, type:{}", field.getCamel(), field.getUnderline(), field.getType());
+            LOG.info("camel:{}, column:{}, type:{}", field.getCamel(), field.getColumn(), field.getType());
         }
 
     }

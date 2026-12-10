@@ -54,7 +54,7 @@ public class InsertPrepareStatement extends AbstractPrepareStatement {
         List<ModelField> fields = SqlColumnUtils.prepareInsert(getTable(), rawFields);
 
         for (ModelField field : fields) {
-            saveColumns.add(field.getKey());
+            saveColumns.add(field.getColumn());
             saveValues.add(field.getValue());
             saveTypes.add(SqlValueTypes.of(field.getKind()));
         }

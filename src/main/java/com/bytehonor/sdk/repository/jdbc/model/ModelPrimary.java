@@ -67,7 +67,7 @@ public final class ModelPrimary<T> {
             MethodHandles.Lookup lookup = MethodHandles.publicLookup();
             MethodHandle getter = lookup.findVirtual(clazz, "get" + suffix, MethodType.methodType(Long.class));
             MethodHandle setter = lookup.findVirtual(clazz, "set" + suffix, MethodType.methodType(void.class, Long.class));
-            return new ModelPrimary<T>(field.getUnderline(), getter, setter);
+            return new ModelPrimary<T>(field.getColumn(), getter, setter);
         } catch (ReflectiveOperationException e) {
             throw new JdbcSdkException("No primary accessor, clazz:" + clazzName + ", field:" + camel, e);
         }

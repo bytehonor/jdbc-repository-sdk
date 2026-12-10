@@ -21,7 +21,7 @@ public class MetaTableParserTest {
         LOG.info("name:{}, primary:{}", table.getName(), table.getPrimary());
         List<MetaTableField> fields = table.getFields();
         for (MetaTableField field : fields) {
-            LOG.info("camel:{}, underline:{}, type:{}", field.getCamel(), field.getUnderline(), field.getType());
+            LOG.info("camel:{}, column:{}, type:{}", field.getCamel(), field.getColumn(), field.getType());
         }
 
         assertTrue(Tools.equals("tbl_student", table.getName()), "testColumn");

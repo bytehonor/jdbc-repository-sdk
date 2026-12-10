@@ -58,7 +58,7 @@ public class UpdatePrepareStatement extends AbstractPrepareStatement {
         List<ModelField> fields = SqlColumnUtils.prepareUpdate(getTable(), rawFields, filterColumns);
 
         for (ModelField field : fields) {
-            saveColumns.add(field.getKey());
+            saveColumns.add(field.getColumn());
             saveValues.add(field.getValue());
             saveTypes.add(SqlValueTypes.of(field.getKind()));
         }

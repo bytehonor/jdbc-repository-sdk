@@ -68,7 +68,7 @@ public class MetaTableParser {
             if (primary.equals(camel)) {
                 MetaTableField keyField = new MetaTableField();
                 keyField.setCamel(camel);
-                keyField.setUnderline(primary);
+                keyField.setColumn(primary);
                 keyField.setType(field.getType().getName());
                 mata.setPrimaryField(keyField);
                 continue;
@@ -81,7 +81,7 @@ public class MetaTableParser {
             tableField.setCamel(camel);
             tableField.setType(field.getType().getName());
 
-            String underline = "";
+            String column = "";
             if (field.isAnnotationPresent(SqlColumn.class)) {
                 SqlColumn sqlColumn = AnnotationUtils.getAnnotation(field, SqlColumn.class);
                 LOG.debug("camel:{}, column name:{}, ignore:{}, heavy:{}", camel, sqlColumn.name(),
@@ -89,14 +89,14 @@ public class MetaTableParser {
                 if (sqlColumn.ignore()) {
                     continue;
                 }
-                underline = sqlColumn.name();
+                column = sqlColumn.name();
                 tableField.setHeavy(sqlColumn.heavy());
             }
-            if (StringKit.isEmpty(underline)) {
+            if (StringKit.isEmpty(column)) {
                 LOG.debug("camel:{}, use camelToUnderline", camel);
-                underline = SqlColumnUtils.camelToUnderline(camel);
+                column = SqlColumnUtils.camelToUnderline(camel);
             }
-            tableField.setUnderline(underline);
+            tableField.setColumn(column);
             metaTableFields.add(tableField);
         }
         mata.setFields(metaTableFields);

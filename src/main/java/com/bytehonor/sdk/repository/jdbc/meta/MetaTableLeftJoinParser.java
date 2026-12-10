@@ -68,20 +68,20 @@ public class MetaTableLeftJoinParser {
             tableField.setCamel(camel);
             tableField.setType(field.getType().getName());
 
-            String underline = "";
+            String column = "";
             if (field.isAnnotationPresent(SqlColumn.class)) {
                 SqlColumn sqlColumn = AnnotationUtils.getAnnotation(field, SqlColumn.class);
                 LOG.debug("camel:{}, column name:{}, ignore:{}", camel, sqlColumn.name(), sqlColumn.ignore());
                 if (sqlColumn.ignore()) {
                     continue;
                 }
-                underline = sqlColumn.name();
+                column = sqlColumn.name();
             }
-            if (StringKit.isEmpty(underline)) {
+            if (StringKit.isEmpty(column)) {
                 LOG.debug("camel:{}, use camelToUnderline", camel);
-                underline = SqlColumnUtils.camelToUnderline(camel);
+                column = SqlColumnUtils.camelToUnderline(camel);
             }
-            tableField.setUnderline(underline);
+            tableField.setColumn(column);
             metaTableFields.add(tableField);
         }
         meta.setFields(metaTableFields);
