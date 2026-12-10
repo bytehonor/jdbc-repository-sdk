@@ -11,7 +11,7 @@ import com.bytehonor.sdk.framework.lang.constant.ValueOperator;
 import com.bytehonor.sdk.framework.lang.core.CollectionKit;
 import com.bytehonor.sdk.framework.lang.core.StringKit;
 import com.bytehonor.sdk.framework.lang.query.QueryFilter;
-import com.bytehonor.sdk.repository.jdbc.constant.OperatorSql;
+import com.bytehonor.sdk.repository.jdbc.constant.SqlOperator;
 import com.bytehonor.sdk.repository.jdbc.constant.SqlConstants;
 import com.bytehonor.sdk.repository.jdbc.constant.SqlValueTypes;
 import com.bytehonor.sdk.repository.jdbc.exception.JdbcSdkException;
@@ -89,7 +89,7 @@ public final class WhereClause implements SqlPart {
             return this;
         }
 
-        sql.append(column).append(SqlConstants.BLANK).append(OperatorSql.of(filter.getOperator()))
+        sql.append(column).append(SqlConstants.BLANK).append(SqlOperator.of(filter.getOperator()))
                 .append(SqlConstants.BLANK);
         sql.append(SqlConstants.PARAM);
         values.add(renderValue(filter));

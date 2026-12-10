@@ -19,7 +19,7 @@ import com.bytehonor.sdk.repository.jdbc.exception.JdbcSdkException;
  *
  * @author lijianqiang
  */
-public final class OperatorSql {
+public final class SqlOperator {
 
     private static final Map<ValueOperator, String> MAPPING = new EnumMap<ValueOperator, String>(ValueOperator.class);
 
@@ -37,7 +37,7 @@ public final class OperatorSql {
         put(ValueOperator.IN, "IN");
     }
 
-    private OperatorSql() {
+    private SqlOperator() {
     }
 
     private static void put(ValueOperator operator, String sql) {
