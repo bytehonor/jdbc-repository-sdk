@@ -1,5 +1,7 @@
 package com.bytehonor.sdk.repository.jdbc.meta;
 
+import com.bytehonor.sdk.framework.lang.constant.ValueKind;
+
 /**
  * 表字段元信息。
  *
@@ -18,9 +20,9 @@ public class MetaTableField {
     private String column;
 
     /**
-     * java类型
+     * 值类型
      */
-    private String type;
+    private ValueKind kind;
 
     /**
      * 是否大字段：{@code @SqlColumn(heavy = true)} 标记，列表投影不取
@@ -30,7 +32,7 @@ public class MetaTableField {
     public MetaTableField() {
         this.camel = "";
         this.column = "";
-        this.type = "";
+        this.kind = null;
         this.heavy = false;
     }
 
@@ -50,12 +52,12 @@ public class MetaTableField {
         this.column = column;
     }
 
-    public String getType() {
-        return type;
+    public ValueKind getKind() {
+        return kind;
     }
 
-    public void setType(String type) {
-        this.type = type;
+    public void setKind(ValueKind kind) {
+        this.kind = kind;
     }
 
     public boolean isHeavy() {

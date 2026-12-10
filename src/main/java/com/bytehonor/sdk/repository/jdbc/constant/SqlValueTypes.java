@@ -50,7 +50,7 @@ public final class SqlValueTypes {
         }
         Integer sqlType = KIND_TO_SQL.get(kind);
         if (sqlType == null) {
-            throw new IllegalArgumentException("unsupported value kind: " + kind.key());
+            throw new IllegalArgumentException("unsupported value kind: " + kind.code());
         }
         return sqlType;
     }
@@ -77,6 +77,6 @@ public final class SqlValueTypes {
      */
     public static String nameOf(int sqlType) {
         ValueKind kind = SQL_TO_KIND.get(sqlType);
-        return kind != null ? kind.key() : "unknown(" + sqlType + ")";
+        return kind != null ? kind.code() : "unknown(" + sqlType + ")";
     }
 }

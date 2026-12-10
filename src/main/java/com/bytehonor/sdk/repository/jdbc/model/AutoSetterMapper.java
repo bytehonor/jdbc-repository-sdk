@@ -52,7 +52,7 @@ public class AutoSetterMapper<T> extends ModelSetterMapper<T> {
     }
 
     private static Object read(ResultSet rs, ModelAccessors.FieldAccessor accessor) throws SQLException {
-        ValueKind kind = ValueKind.ofName(accessor.type());
+        ValueKind kind = accessor.kind();
         switch (kind) {
             case STRING:
                 return rs.getString(accessor.column());
@@ -65,7 +65,7 @@ public class AutoSetterMapper<T> extends ModelSetterMapper<T> {
             case DOUBLE:
                 return rs.getDouble(accessor.column());
             default:
-                throw new JdbcSdkException("not support type:" + kind.key() + ", column:" + accessor.column());
+                throw new JdbcSdkException("not support type:" + kind.code() + ", column:" + accessor.column());
         }
     }
 }

@@ -28,7 +28,7 @@ public class MetaTableLeftJoin implements Serializable {
 
     private Set<String> camels;
 
-    private Set<String> underlines;
+    private Set<String> columns;
 
     private String fullColumns;
 
@@ -39,7 +39,7 @@ public class MetaTableLeftJoin implements Serializable {
     public MetaTableLeftJoin() {
         fields = new ArrayList<MetaTableField>();
         camels = new HashSet<String>();
-        underlines = new HashSet<String>();
+        columns = new HashSet<String>();
     }
 
     /**
@@ -50,7 +50,7 @@ public class MetaTableLeftJoin implements Serializable {
             return;
         }
         camels = new HashSet<String>();
-        underlines = new HashSet<String>();
+        columns = new HashSet<String>();
         StringBuilder sb = new StringBuilder();
 
         sb.append("m.").append(main.getPrimary());
@@ -62,9 +62,9 @@ public class MetaTableLeftJoin implements Serializable {
                 continue;
             }
             camels.add(field.getCamel());
-            underlines.add(field.getColumn());
+            columns.add(field.getColumn());
             sb.append(", ");
-            if (main.getUnderlines().contains(field.getColumn())) {
+            if (main.getColumns().contains(field.getColumn())) {
                 sb.append("m.");
             } else {
                 sb.append("s.");
@@ -106,12 +106,12 @@ public class MetaTableLeftJoin implements Serializable {
         this.camels = camels;
     }
 
-    public Set<String> getUnderlines() {
-        return underlines;
+    public Set<String> getColumns() {
+        return columns;
     }
 
-    public void setUnderlines(Set<String> underlines) {
-        this.underlines = underlines;
+    public void setColumns(Set<String> columns) {
+        this.columns = columns;
     }
 
     public MetaTable getMain() {

@@ -120,7 +120,7 @@ public class SqlColumnUtils {
         if (metaTable.getCamels().contains(SqlConstants.UPDATE_AT_KEY)) {
             return true;
         }
-        if (metaTable.getUnderlines().contains(SqlConstants.UPDATE_AT_COLUMN)) {
+        if (metaTable.getColumns().contains(SqlConstants.UPDATE_AT_COLUMN)) {
             return true;
         }
         return false;
@@ -141,7 +141,7 @@ public class SqlColumnUtils {
         if (metaTable.getCamels().contains(SqlConstants.CREATE_AT_KEY)) {
             return true;
         }
-        if (metaTable.getUnderlines().contains(SqlConstants.CREATE_AT_COLUMN)) {
+        if (metaTable.getColumns().contains(SqlConstants.CREATE_AT_COLUMN)) {
             return true;
         }
         return false;

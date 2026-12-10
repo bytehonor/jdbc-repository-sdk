@@ -1,7 +1,7 @@
 package com.bytehonor.sdk.repository.jdbc.statement;
 
-import com.bytehonor.sdk.framework.lang.bean.ClassGetter;
 import com.bytehonor.sdk.framework.lang.bean.Getters;
+import com.bytehonor.sdk.framework.lang.bean.function.ClassGetter;
 import com.bytehonor.sdk.framework.lang.core.StringKit;
 import com.bytehonor.sdk.repository.jdbc.exception.JdbcSdkException;
 import com.bytehonor.sdk.repository.jdbc.sql.OrderClause;

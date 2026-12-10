@@ -11,6 +11,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.core.annotation.AnnotationUtils;
 
+import com.bytehonor.sdk.framework.lang.constant.ValueKind;
 import com.bytehonor.sdk.framework.lang.core.StringKit;
 import com.bytehonor.sdk.framework.lang.core.Tools;
 import com.bytehonor.sdk.repository.jdbc.annotation.SqlColumn;
@@ -66,7 +67,7 @@ public class MetaTableLeftJoinParser {
 
             MetaTableField tableField = new MetaTableField();
             tableField.setCamel(camel);
-            tableField.setType(field.getType().getName());
+            tableField.setKind(ValueKind.of(field.getType()));
 
             String column = "";
             if (field.isAnnotationPresent(SqlColumn.class)) {

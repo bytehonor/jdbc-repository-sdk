@@ -42,7 +42,7 @@ public class MetaTable implements Serializable {
 
     private Set<String> camels;
 
-    private Set<String> underlines;
+    private Set<String> columns;
 
     private String fullColumns;
 
@@ -57,7 +57,7 @@ public class MetaTable implements Serializable {
         this.primary = "";
         this.fields = new ArrayList<MetaTableField>();
         this.camels = new HashSet<String>();
-        this.underlines = new HashSet<String>();
+        this.columns = new HashSet<String>();
     }
 
     /**
@@ -72,14 +72,14 @@ public class MetaTable implements Serializable {
             return;
         }
         camels = new HashSet<String>();
-        underlines = new HashSet<String>();
+        columns = new HashSet<String>();
         StringBuilder full = new StringBuilder();
         StringBuilder brief = new StringBuilder();
         full.append(primary);
         brief.append(primary);
         for (MetaTableField field : fields) {
             camels.add(field.getCamel());
-            underlines.add(field.getColumn());
+            columns.add(field.getColumn());
             full.append(", ").append(field.getColumn());
             if (field.isHeavy() == false) {
                 brief.append(", ").append(field.getColumn());
@@ -137,12 +137,12 @@ public class MetaTable implements Serializable {
         this.camels = camels;
     }
 
-    public Set<String> getUnderlines() {
-        return underlines;
+    public Set<String> getColumns() {
+        return columns;
     }
 
-    public void setUnderlines(Set<String> underlines) {
-        this.underlines = underlines;
+    public void setColumns(Set<String> columns) {
+        this.columns = columns;
     }
 
     public String getFullColumns() {

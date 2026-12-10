@@ -1,6 +1,6 @@
 package com.bytehonor.sdk.repository.jdbc.statement;
 
-import com.bytehonor.sdk.framework.lang.bean.ClassGetter;
+import com.bytehonor.sdk.framework.lang.bean.function.ClassGetter;
 import com.bytehonor.sdk.framework.lang.core.Tools;
 import com.bytehonor.sdk.repository.jdbc.constant.Projection;
 import com.bytehonor.sdk.repository.jdbc.sql.SqlCondition;

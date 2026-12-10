@@ -14,7 +14,7 @@ import org.springframework.jdbc.core.PreparedStatementCreator;
 import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.jdbc.support.KeyHolder;
 
-import com.bytehonor.sdk.framework.lang.bean.ClassGetter;
+import com.bytehonor.sdk.framework.lang.bean.function.ClassGetter;
 import com.bytehonor.sdk.framework.lang.bean.function.GetBoolean;
 import com.bytehonor.sdk.framework.lang.bean.function.GetInteger;
 import com.bytehonor.sdk.framework.lang.bean.function.GetLong;
@@ -34,8 +34,8 @@ import com.bytehonor.sdk.repository.jdbc.sql.SqlConverter;
 import com.bytehonor.sdk.repository.jdbc.sql.rewrite.PrefixRewriter;
 import com.bytehonor.sdk.repository.jdbc.statement.PrepareStatement;
 import com.bytehonor.sdk.repository.jdbc.statement.PrepareStatementBuilder;
-import com.bytehonor.sdk.repository.jdbc.util.SqlInjectUtils;
 import com.bytehonor.sdk.repository.jdbc.util.ParameterBinder;
+import com.bytehonor.sdk.repository.jdbc.util.SqlInjectUtils;
 
 /**
  * JDBC 访问门面，统一封装查询、聚合、增删改能力。

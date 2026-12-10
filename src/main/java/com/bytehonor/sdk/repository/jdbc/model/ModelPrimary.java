@@ -4,6 +4,7 @@ import java.lang.invoke.MethodHandle;
 import java.lang.invoke.MethodHandles;
 import java.lang.invoke.MethodType;
 
+import com.bytehonor.sdk.framework.lang.constant.ValueKind;
 import com.bytehonor.sdk.framework.lang.core.Tools;
 import com.bytehonor.sdk.repository.jdbc.exception.JdbcSdkException;
 import com.bytehonor.sdk.repository.jdbc.meta.MetaTable;
@@ -23,9 +24,7 @@ import com.bytehonor.sdk.repository.jdbc.meta.MetaTableParser;
 public final class ModelPrimary<T> {
     
     /** 主键支持的 Java 类型：包装类与其原始类型 */
-    private static final String PRIMARY_TYPE = Long.class.getName();
-
-    private static final String PRIMARY_PRIMITIVE_TYPE = Long.TYPE.getName();
+    private static final ValueKind PRIMARY_KIND = ValueKind.LONG;
 
     private final String column;
 
@@ -55,10 +54,10 @@ public final class ModelPrimary<T> {
             throw new JdbcSdkException("No primary field, clazz:" + clazzName);
         }
 
-        String type = field.getType();
-        if (acceptType(type) == false) {
-            throw new JdbcSdkException(
-                    "Primary must be Long, clazz:" + clazzName + ", field:" + field.getCamel() + ", type:" + type);
+        ValueKind kind = field.getKind();
+        if (PRIMARY_KIND.equals(kind) == false) {
+            throw new JdbcSdkException("Primary must be Long, clazz:" + clazzName + ", field:" + field.getCamel()
+                    + ", kind:" + (kind == null ? "null" : kind.code()));
         }
 
         String camel = field.getCamel();
@@ -111,7 +110,4 @@ public final class ModelPrimary<T> {
         }
     }
     
-    private static boolean acceptType(String type) {
-        return PRIMARY_TYPE.equals(type) || PRIMARY_PRIMITIVE_TYPE.equals(type);
-    }
 }

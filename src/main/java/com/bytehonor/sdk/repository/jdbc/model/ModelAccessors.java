@@ -6,6 +6,7 @@ import java.lang.invoke.MethodType;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.bytehonor.sdk.framework.lang.constant.ValueKind;
 import com.bytehonor.sdk.repository.jdbc.meta.MetaTable;
 import com.bytehonor.sdk.repository.jdbc.meta.MetaTableField;
 
@@ -61,15 +62,15 @@ final class ModelAccessors {
 
         private final String column;
 
-        private final String type;
+        private final ValueKind kind;
 
         private final MethodHandle getter;
 
         private final MethodHandle setter;
 
-        private FieldAccessor(String column, String type, MethodHandle getter, MethodHandle setter) {
+        private FieldAccessor(String column, ValueKind kind, MethodHandle getter, MethodHandle setter) {
             this.column = column;
-            this.type = type;
+            this.kind = kind;
             this.getter = getter;
             this.setter = setter;
         }
@@ -78,11 +79,11 @@ final class ModelAccessors {
             try {
                 String camel = field.getCamel();
                 String suffix = Character.toUpperCase(camel.charAt(0)) + camel.substring(1);
-                Class<?> fieldType = Class.forName(field.getType());
+                Class<?> fieldType = field.getKind().type();
                 MethodHandles.Lookup lookup = MethodHandles.publicLookup();
                 MethodHandle getter = lookup.findVirtual(clazz, "get" + suffix, MethodType.methodType(fieldType));
                 MethodHandle setter = lookup.findVirtual(clazz, "set" + suffix, MethodType.methodType(void.class, fieldType));
-                return new FieldAccessor(field.getColumn(), field.getType(), getter, setter);
+                return new FieldAccessor(field.getColumn(), field.getKind(), getter, setter);
             } catch (ReflectiveOperationException e) {
                 throw new IllegalStateException("no accessor for " + clazz.getName() + "#" + field.getCamel(), e);
             }
@@ -92,8 +93,8 @@ final class ModelAccessors {
             return column;
         }
 
-        String type() {
-            return type;
+        ValueKind kind() {
+            return kind;
         }
 
         Object read(Object model) {

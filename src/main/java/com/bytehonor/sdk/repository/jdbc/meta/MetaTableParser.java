@@ -11,6 +11,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.core.annotation.AnnotationUtils;
 
+import com.bytehonor.sdk.framework.lang.constant.ValueKind;
 import com.bytehonor.sdk.framework.lang.core.StringKit;
 import com.bytehonor.sdk.framework.lang.core.Tools;
 import com.bytehonor.sdk.repository.jdbc.annotation.SqlColumn;
@@ -69,7 +70,7 @@ public class MetaTableParser {
                 MetaTableField keyField = new MetaTableField();
                 keyField.setCamel(camel);
                 keyField.setColumn(primary);
-                keyField.setType(field.getType().getName());
+                keyField.setKind(ValueKind.of(field.getType()));
                 mata.setPrimaryField(keyField);
                 continue;
             }
@@ -79,7 +80,7 @@ public class MetaTableParser {
 
             MetaTableField tableField = new MetaTableField();
             tableField.setCamel(camel);
-            tableField.setType(field.getType().getName());
+            tableField.setKind(ValueKind.of(field.getType()));
 
             String column = "";
             if (field.isAnnotationPresent(SqlColumn.class)) {

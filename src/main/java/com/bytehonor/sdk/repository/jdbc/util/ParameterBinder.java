@@ -63,8 +63,8 @@ public class ParameterBinder {
                 ps.setDouble(idx, doubleOf(field));
                 return;
             default:
-                LOG.error("not support, key:{}, value:{}, type:{}", field.getColumn(), field.getValue(), kind.key());
-                throw new JdbcSdkException("not support type: " + kind.key());
+                LOG.error("not support, key:{}, value:{}, type:{}", field.getColumn(), field.getValue(), kind.code());
+                throw new JdbcSdkException("not support type: " + kind.code());
         }
     }
 
