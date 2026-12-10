@@ -15,8 +15,6 @@ public class SqlConstants {
 
     public static final String AND = "AND";
 
-    public static final String OR = "OR";
-
     public static final String PARAM = "?";
 
     public static final String SET = " SET ";

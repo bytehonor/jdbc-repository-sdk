@@ -32,7 +32,7 @@ public class ModelGetterTest {
 
         List<ModelField> fields = getter.getFields();
         for (ModelField field : fields) {
-            LOG.info("key:{}, value:{}, baseType:{}", field.getKey(), field.getValue(), field.getBaseType());
+            LOG.info("key:{}, value:{}, kind:{}", field.getKey(), field.getValue(), field.getKind());
         }
     }
 

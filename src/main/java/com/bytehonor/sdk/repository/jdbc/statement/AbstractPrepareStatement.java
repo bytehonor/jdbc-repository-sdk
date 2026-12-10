@@ -6,13 +6,13 @@ import java.util.List;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.bytehonor.sdk.repository.jdbc.constant.SqlValueTypes;
 import com.bytehonor.sdk.repository.jdbc.exception.JdbcSdkException;
 import com.bytehonor.sdk.repository.jdbc.meta.MetaTable;
 import com.bytehonor.sdk.repository.jdbc.meta.MetaTableParser;
 import com.bytehonor.sdk.repository.jdbc.model.ModelField;
 import com.bytehonor.sdk.repository.jdbc.model.ModelGetterMapper;
 import com.bytehonor.sdk.repository.jdbc.sql.SqlCondition;
-import com.bytehonor.sdk.repository.jdbc.util.SqlTypeAdapter;
 import com.bytehonor.sdk.repository.jdbc.util.SqlInjectUtils;
 
 /**
@@ -59,7 +59,7 @@ public abstract class AbstractPrepareStatement implements PrepareStatement {
             Object[] args = args();
             int[] types = types();
             for (int i = 0; i < argLength; i++) {
-                LOG.debug("arg:({}), type:{}, {}", args[i], types[i], SqlTypeAdapter.toBaseType(types[i]));
+                LOG.debug("arg:({}), type:{}, {}", args[i], types[i], SqlValueTypes.nameOf(types[i]));
             }
         }
 

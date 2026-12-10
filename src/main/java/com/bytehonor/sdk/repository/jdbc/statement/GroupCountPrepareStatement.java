@@ -4,9 +4,9 @@ import com.bytehonor.sdk.framework.lang.bean.ClassGetter;
 import com.bytehonor.sdk.framework.lang.bean.Getters;
 import com.bytehonor.sdk.framework.lang.core.StringKit;
 import com.bytehonor.sdk.repository.jdbc.exception.JdbcSdkException;
+import com.bytehonor.sdk.repository.jdbc.sql.OrderClause;
 import com.bytehonor.sdk.repository.jdbc.sql.SqlCondition;
 import com.bytehonor.sdk.repository.jdbc.sql.SqlFormatter;
-import com.bytehonor.sdk.repository.jdbc.sql.SqlOrder;
 import com.bytehonor.sdk.repository.jdbc.util.SqlColumnUtils;
 import com.bytehonor.sdk.repository.jdbc.util.SqlInjectUtils;
 
@@ -42,7 +42,7 @@ public class GroupCountPrepareStatement extends AbstractPrepareStatement {
         return sql.toString();
     }
 
-    private String orderBy(SqlOrder order) {
+    private String orderBy(OrderClause order) {
         String sql = order != null ? order.toSql() : "";
         if (StringKit.isEmpty(sql)) {
             // 空排序时显式返回 ORDER BY NULL，避免数据库隐式排序。

@@ -34,8 +34,8 @@ import com.bytehonor.sdk.repository.jdbc.sql.SqlConvertor;
 import com.bytehonor.sdk.repository.jdbc.sql.rewrite.PrefixRewriter;
 import com.bytehonor.sdk.repository.jdbc.statement.PrepareStatement;
 import com.bytehonor.sdk.repository.jdbc.statement.PrepareStatementBuilder;
-import com.bytehonor.sdk.repository.jdbc.util.SqlTypeAdapter;
 import com.bytehonor.sdk.repository.jdbc.util.SqlInjectUtils;
+import com.bytehonor.sdk.repository.jdbc.util.SqlTypeAdapter;
 
 /**
  * JDBC 访问门面，统一封装查询、聚合、增删改能力。

@@ -3,7 +3,7 @@ package com.bytehonor.sdk.repository.jdbc.model;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
-import com.bytehonor.sdk.framework.lang.constant.BaseType;
+import com.bytehonor.sdk.framework.lang.constant.ValueKind;
 import com.bytehonor.sdk.repository.jdbc.exception.JdbcSdkException;
 
 /**
@@ -52,22 +52,20 @@ public class AutoSetterMapper<T> extends ModelSetterMapper<T> {
     }
 
     private static Object read(ResultSet rs, ModelAccessors.FieldAccessor accessor) throws SQLException {
-        String baseType = accessor.type();
-        if (BaseType.STRING.equals(baseType)) {
-            return rs.getString(accessor.column());
+        ValueKind kind = ValueKind.ofName(accessor.type());
+        switch (kind) {
+            case STRING:
+                return rs.getString(accessor.column());
+            case LONG:
+                return rs.getLong(accessor.column());
+            case INTEGER:
+                return rs.getInt(accessor.column());
+            case BOOLEAN:
+                return rs.getBoolean(accessor.column());
+            case DOUBLE:
+                return rs.getDouble(accessor.column());
+            default:
+                throw new JdbcSdkException("not support type:" + kind.key() + ", column:" + accessor.column());
         }
-        if (BaseType.LONG.equals(baseType)) {
-            return rs.getLong(accessor.column());
-        }
-        if (BaseType.INTEGER.equals(baseType)) {
-            return rs.getInt(accessor.column());
-        }
-        if (BaseType.BOOLEAN.equals(baseType)) {
-            return rs.getBoolean(accessor.column());
-        }
-        if (BaseType.DOUBLE.equals(baseType)) {
-            return rs.getDouble(accessor.column());
-        }
-        throw new JdbcSdkException("not support type:" + baseType + ", column:" + accessor.column());
     }
 }

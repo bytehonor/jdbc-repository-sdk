@@ -1,7 +1,6 @@
 package com.bytehonor.sdk.repository.jdbc.statement;
 
 import com.bytehonor.sdk.repository.jdbc.constant.Projection;
-import com.bytehonor.sdk.repository.jdbc.exception.JdbcSdkException;
 import com.bytehonor.sdk.repository.jdbc.sql.SqlCondition;
 import com.bytehonor.sdk.repository.jdbc.sql.SqlFormatter;
 import com.bytehonor.sdk.repository.jdbc.util.SqlInjectUtils;
@@ -30,17 +29,13 @@ public class SelectPrepareStatement extends AbstractPrepareStatement {
     public String sql() {
         StringBuilder sql = new StringBuilder();
         sql.append("SELECT ").append(table.columns(projection)).append(" FROM ").append(table.getName());
-        SqlFormatter.connect(sql, condition.getWhere(), condition.getOrder(), condition.getPager());
+        SqlFormatter.connect(sql, condition.getWhere(), condition.getOrder(), condition.getLimit());
         return sql.toString();
     }
 
     @Override
     public Object[] args() {
         if (condition.ignoreFilter()) {
-            if (condition.getPager() == null) {
-                // 禁全表无分页查询
-                throw new JdbcSdkException("select sql condition args isEmpty");
-            }
             return new Object[0];
         }
         return condition.values().toArray();

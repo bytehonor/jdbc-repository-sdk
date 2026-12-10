@@ -12,11 +12,11 @@ import com.bytehonor.sdk.framework.lang.bean.function.GetBoolean;
 import com.bytehonor.sdk.framework.lang.bean.function.GetInteger;
 import com.bytehonor.sdk.framework.lang.bean.function.GetLong;
 import com.bytehonor.sdk.framework.lang.bean.function.GetString;
-import com.bytehonor.sdk.framework.lang.constant.BaseType;
 import com.bytehonor.sdk.framework.lang.constant.SqlOperator;
+import com.bytehonor.sdk.framework.lang.constant.ValueKind;
 import com.bytehonor.sdk.framework.lang.core.Tools;
+import com.bytehonor.sdk.framework.lang.query.ColumnFilter;
 import com.bytehonor.sdk.framework.lang.query.QueryCondition;
-import com.bytehonor.sdk.framework.lang.query.QueryFilterColumn;
 import com.bytehonor.sdk.repository.jdbc.constant.Projection;
 import com.bytehonor.sdk.repository.jdbc.model.GroupStats;
 import com.bytehonor.sdk.repository.jdbc.model.ModelClass;
@@ -99,20 +99,20 @@ public abstract class AbstractJdbcDao<T> {
      *
      * @param column   列名（下划线形式）
      * @param value    列值
-     * @param baseType 值类型全限定名，见 {@link BaseType}
+     * @param kind     值类型，见 {@link ValueKind}
      * @return 唯一结果，不存在时返回 null
      */
-    public T getBy(String column, Object value, String baseType) {
+    public T getBy(String column, Object value, ValueKind kind) {
         Objects.requireNonNull(column, "column");
         Objects.requireNonNull(value, "value");
 
         QueryCondition condition = QueryCondition.one();
-        condition.filter(QueryFilterColumn.of(column, value, baseType, SqlOperator.EQ));
+        condition.filter(ColumnFilter.of(column, value, kind, SqlOperator.EQ));
         return unique(jdbcProxyDao.query(model.getClazz(), condition, model.getFullMapper(), Projection.FULL));
     }
 
     public T getBy(String column, String value) {
-        return getBy(column, value, BaseType.STRING);
+        return getBy(column, value, ValueKind.STRING);
     }
 
     /**
@@ -123,28 +123,28 @@ public abstract class AbstractJdbcDao<T> {
      * @return 唯一结果，不存在时返回 null
      */
     public T getBy(GetString<T> getter, String value) {
-        return getByGetter(getter, value, BaseType.STRING);
+        return getByGetter(getter, value, ValueKind.STRING);
     }
 
     public T getBy(GetLong<T> getter, Long value) {
-        return getByGetter(getter, value, BaseType.LONG);
+        return getByGetter(getter, value, ValueKind.LONG);
     }
 
     public T getBy(GetInteger<T> getter, Integer value) {
-        return getByGetter(getter, value, BaseType.INTEGER);
+        return getByGetter(getter, value, ValueKind.INTEGER);
     }
 
     public T getBy(GetBoolean<T> getter, Boolean value) {
-        return getByGetter(getter, value, BaseType.BOOLEAN);
+        return getByGetter(getter, value, ValueKind.BOOLEAN);
     }
 
-    private T getByGetter(ClassGetter<T, ?> getter, Object value, String baseType) {
+    private T getByGetter(ClassGetter<T, ?> getter, Object value, ValueKind kind) {
         Objects.requireNonNull(getter, "getter");
         Objects.requireNonNull(value, "value");
 
         String camel = Getters.field(getter);
         QueryCondition condition = QueryCondition.one();
-        condition.filter(QueryFilterColumn.of(model.columnOf(camel), value, baseType, SqlOperator.EQ));
+        condition.filter(ColumnFilter.of(model.columnOf(camel), value, kind, SqlOperator.EQ));
         return unique(jdbcProxyDao.query(model.getClazz(), condition, model.getFullMapper(), Projection.FULL));
     }
 

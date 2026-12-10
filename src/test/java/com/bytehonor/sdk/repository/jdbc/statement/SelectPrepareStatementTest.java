@@ -56,7 +56,7 @@ public class SelectPrepareStatementTest {
     @Test
     public void testNonFilterNoPage() {
         SqlCondition condition = SqlCondition.create();
-        condition.getPager().setLimit(-1);
+        condition.getLimit().setLimit(-1);
         PrepareStatement statement = new SelectPrepareStatement(Student.class, condition);
         String sql = statement.sql();
         boolean hasError = false;

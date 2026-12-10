@@ -1,54 +1,56 @@
 package com.bytehonor.sdk.repository.jdbc.sql;
 
-import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
-import com.bytehonor.sdk.framework.lang.constant.QueryLogic;
+import com.bytehonor.sdk.framework.lang.constant.ValueKind;
 import com.bytehonor.sdk.framework.lang.core.CollectionKit;
-import com.bytehonor.sdk.framework.lang.core.Tools;
-import com.bytehonor.sdk.repository.jdbc.sql.SqlFilter.SqlFilterColumn;
-import com.bytehonor.sdk.repository.jdbc.sql.SqlOrder.SqlOrderColumn;
+import com.bytehonor.sdk.framework.lang.query.ColumnFilter;
+import com.bytehonor.sdk.framework.lang.query.ColumnOrder;
+import com.bytehonor.sdk.framework.lang.query.OrderSet;
 import com.bytehonor.sdk.repository.jdbc.sql.rewrite.KeyRewriter;
 import com.bytehonor.sdk.repository.jdbc.sql.rewrite.UnderlineRewriter;
 
 /**
- * SQL 条件聚合对象，统一管理 where/order/pager 三段信息。
+ * SQL 条件聚合：统一管理 where / order / limit 三段，供 SELECT、COUNT、DISTINCT、GROUP BY、
+ * UPDATE、DELETE、LEFT JOIN 共用。
+ * <p>
+ * 过滤项之间固定 {@code AND}；本类不承载「条件连接方式」这一维度，因此没有 logic 参数。
+ * </p>
  *
  * @author lijianqiang
  */
 public class SqlCondition {
 
-    private final SqlPager pager;
+    private final WhereClause where;
 
-    private final SqlWhere where;
+    private final LimitClause limit;
 
-    private final SqlOrder order;
+    private final KeyRewriter rewriter;
 
-    private SqlCondition(QueryLogic logic, SqlPager pager, KeyRewriter rewriter) {
-        Tools.requireNonNull(logic, "logic");
-        Tools.requireNonNull(pager, "pager");
-        Tools.requireNonNull(rewriter, "rewriter");
+    private OrderClause order;
 
-        this.where = SqlWhere.create(logic, rewriter);
-        this.order = SqlOrder.create(rewriter);
-        this.pager = pager;
+    private SqlCondition(LimitClause limit, KeyRewriter rewriter) {
+        this.where = WhereClause.create(rewriter);
+        this.order = OrderClause.create(rewriter);
+        this.limit = limit;
+        this.rewriter = rewriter;
     }
 
     public static SqlCondition create() {
-        return new SqlCondition(QueryLogic.AND, SqlPager.create(), new UnderlineRewriter());
+        return new SqlCondition(LimitClause.create(), new UnderlineRewriter());
     }
 
-    public static SqlCondition create(QueryLogic logic, SqlPager pager) {
-        return new SqlCondition(logic, pager, new UnderlineRewriter());
+    public static SqlCondition create(LimitClause limit) {
+        return new SqlCondition(limit, new UnderlineRewriter());
     }
 
     public static SqlCondition create(KeyRewriter rewriter) {
-        return new SqlCondition(QueryLogic.AND, SqlPager.create(), rewriter);
+        return new SqlCondition(LimitClause.create(), rewriter);
     }
 
-    public static SqlCondition create(QueryLogic logic, SqlPager pager, KeyRewriter rewriter) {
-        return new SqlCondition(logic, pager, rewriter);
+    public static SqlCondition create(LimitClause limit, KeyRewriter rewriter) {
+        return new SqlCondition(limit, rewriter);
     }
 
     /**
@@ -58,108 +60,135 @@ public class SqlCondition {
      * @return 条件对象
      */
     public static SqlCondition id(Long id) {
-        Tools.requireNonNull(id, "id");
-        SqlCondition condition = SqlCondition.create(QueryLogic.AND, SqlPager.of(0, 1));
-        return condition.eq("id", id);
+        if (id == null) {
+            throw new NullPointerException("id");
+        }
+        return create(LimitClause.of(0, 1)).eq("id", id);
     }
 
-    public SqlCondition eq(String key, String value) {
-        return this.filter(SqlFilterColumn.eq(key, value));
+    public SqlCondition eq(String column, String value) {
+        return this.filter(ColumnFilter.eq(column, value));
     }
 
-    public SqlCondition eq(String key, Long value) {
-        return this.filter(SqlFilterColumn.eq(key, value));
+    public SqlCondition eq(String column, Long value) {
+        return this.filter(ColumnFilter.eq(column, value));
     }
 
-    public SqlCondition eq(String key, Integer value) {
-        return this.filter(SqlFilterColumn.eq(key, value));
+    public SqlCondition eq(String column, Integer value) {
+        return this.filter(ColumnFilter.eq(column, value));
     }
 
-    public SqlCondition eq(String key, Boolean value) {
-        return this.filter(SqlFilterColumn.eq(key, value));
+    public SqlCondition eq(String column, Boolean value) {
+        return this.filter(ColumnFilter.eq(column, value));
     }
 
-    public SqlCondition neq(String key, String value) {
-        return this.filter(SqlFilterColumn.neq(key, value));
+    public SqlCondition neq(String column, String value) {
+        return this.filter(ColumnFilter.neq(column, value));
     }
 
-    public SqlCondition neq(String key, Long value) {
-        return this.filter(SqlFilterColumn.neq(key, value));
+    public SqlCondition neq(String column, Long value) {
+        return this.filter(ColumnFilter.neq(column, value));
     }
 
-    public SqlCondition neq(String key, Integer value) {
-        return this.filter(SqlFilterColumn.neq(key, value));
+    public SqlCondition neq(String column, Integer value) {
+        return this.filter(ColumnFilter.neq(column, value));
     }
 
-    public SqlCondition neq(String key, Boolean value) {
-        return this.filter(SqlFilterColumn.neq(key, value));
+    public SqlCondition neq(String column, Boolean value) {
+        return this.filter(ColumnFilter.neq(column, value));
     }
 
-    public SqlCondition gt(String key, Long value) {
-        return this.filter(SqlFilterColumn.gt(key, value));
+    public SqlCondition gt(String column, Long value) {
+        return this.filter(ColumnFilter.gt(column, value));
     }
 
-    public SqlCondition gt(String key, Integer value) {
-        return this.filter(SqlFilterColumn.gt(key, value));
+    public SqlCondition gt(String column, Integer value) {
+        return this.filter(ColumnFilter.gt(column, value));
     }
 
-    public SqlCondition egt(String key, Long value) {
-        return this.filter(SqlFilterColumn.egt(key, value));
+    public SqlCondition egt(String column, Long value) {
+        return this.filter(ColumnFilter.egt(column, value));
     }
 
-    public SqlCondition egt(String key, Integer value) {
-        return this.filter(SqlFilterColumn.egt(key, value));
+    public SqlCondition egt(String column, Integer value) {
+        return this.filter(ColumnFilter.egt(column, value));
     }
 
-    public SqlCondition lt(String key, Long value) {
-        return this.filter(SqlFilterColumn.lt(key, value));
+    public SqlCondition lt(String column, Long value) {
+        return this.filter(ColumnFilter.lt(column, value));
     }
 
-    public SqlCondition lt(String key, Integer value) {
-        return this.filter(SqlFilterColumn.lt(key, value));
+    public SqlCondition lt(String column, Integer value) {
+        return this.filter(ColumnFilter.lt(column, value));
     }
 
-    public SqlCondition elt(String key, Long value) {
-        return this.filter(SqlFilterColumn.elt(key, value));
+    public SqlCondition elt(String column, Long value) {
+        return this.filter(ColumnFilter.elt(column, value));
     }
 
-    public SqlCondition elt(String key, Integer value) {
-        return this.filter(SqlFilterColumn.elt(key, value));
+    public SqlCondition elt(String column, Integer value) {
+        return this.filter(ColumnFilter.elt(column, value));
     }
 
-    public SqlCondition like(String key, String value) {
-        return this.filter(SqlFilterColumn.like(key, value));
+    public SqlCondition like(String column, String value) {
+        return this.filter(ColumnFilter.like(column, value));
     }
 
-    public SqlCondition likeLeft(String key, String value) {
-        return this.filter(SqlFilterColumn.likeLeft(key, value));
+    public SqlCondition likeLeft(String column, String value) {
+        return this.filter(ColumnFilter.likeLeft(column, value));
     }
 
-    public SqlCondition likeRight(String key, String value) {
-        return this.filter(SqlFilterColumn.likeRight(key, value));
+    public SqlCondition likeRight(String column, String value) {
+        return this.filter(ColumnFilter.likeRight(column, value));
     }
 
-    public <T> SqlCondition in(String key, Collection<T> value, Class<T> type) {
-        return this.filter(SqlFilterColumn.in(key, value, type));
+    public <T> SqlCondition in(String column, Collection<T> values, Class<T> type) {
+        return this.filter(ColumnFilter.inValues(column, values, ValueKind.of(type)));
     }
 
-    public SqlCondition filter(SqlFilterColumn filter) {
+    public SqlCondition filter(ColumnFilter filter) {
         this.where.filter(filter);
         return this;
     }
 
-    public SqlCondition filters(List<SqlFilterColumn> list) {
+    public SqlCondition filters(List<ColumnFilter> list) {
         if (CollectionKit.isEmpty(list)) {
             return this;
         }
-        for (SqlFilterColumn item : list) {
+        for (ColumnFilter item : list) {
             filter(item);
         }
         return this;
     }
 
+    /**
+     * 由排序项集合重建 ORDER BY 段。
+     *
+     * @param set 排序项集合
+     * @return 当前对象
+     */
+    public SqlCondition order(OrderSet set) {
+        this.order = OrderClause.of(set, rewriter);
+        return this;
+    }
+
+    public SqlCondition order(ColumnOrder column) {
+        this.order.with(column);
+        return this;
+    }
+
+    public SqlCondition desc(String column) {
+        this.order.with(ColumnOrder.desc(column));
+        return this;
+    }
+
+    public SqlCondition asc(String column) {
+        this.order.with(ColumnOrder.asc(column));
+        return this;
+    }
+
     public boolean canFilter() {
-        return getWhere().canFilter();
+        return where.canFilter();
     }
 
     public boolean ignoreFilter() {
@@ -167,38 +196,32 @@ public class SqlCondition {
     }
 
     public List<Object> values() {
-        if (where == null) {
-            return new ArrayList<Object>();
-        }
         return where.getValues();
     }
 
     public List<Integer> types() {
-        if (where == null) {
-            return new ArrayList<Integer>();
-        }
         return where.getSqlTypes();
     }
 
-    public SqlOrder getOrder() {
-        return order;
-    }
-
-    public SqlPager getPager() {
-        return pager;
-    }
-
-    public SqlWhere getWhere() {
+    public WhereClause getWhere() {
         return where;
     }
 
+    public OrderClause getOrder() {
+        return order;
+    }
+
+    public LimitClause getLimit() {
+        return limit;
+    }
+
     public SqlCondition offset(int offset) {
-        this.pager.setOffset(offset);
+        this.limit.setOffset(offset);
         return this;
     }
 
     public SqlCondition limit(int limit) {
-        this.pager.setLimit(limit);
+        this.limit.setLimit(limit);
         return this;
     }
 
@@ -206,33 +229,7 @@ public class SqlCondition {
         return order.canOrder();
     }
 
-    public SqlCondition desc(String key) {
-        this.order.desc(key);
-        return this;
-    }
-
-    public SqlCondition asc(String key) {
-        this.order.asc(key);
-        return this;
-    }
-
-    public <T> SqlCondition order(SqlOrderColumn column) {
-        this.order.with(column);
-        return this;
-    }
-
-    public <T> SqlCondition orders(List<SqlOrderColumn> list) {
-        if (CollectionKit.isEmpty(list)) {
-            return this;
-        }
-        for (SqlOrderColumn item : list) {
-            order(item);
-        }
-        return this;
-    }
-
     public boolean unlimited() {
-        return this.pager.unlimited();
+        return this.limit.unlimited();
     }
-
 }

@@ -1,87 +1,51 @@
 package com.bytehonor.sdk.repository.jdbc.sql;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.Objects;
 
-import com.bytehonor.sdk.framework.lang.core.CollectionKit;
-import com.bytehonor.sdk.framework.lang.core.Tools;
+import com.bytehonor.sdk.framework.lang.query.Pager;
 import com.bytehonor.sdk.framework.lang.query.QueryCondition;
-import com.bytehonor.sdk.framework.lang.query.QueryFilter;
-import com.bytehonor.sdk.framework.lang.query.QueryFilterColumn;
-import com.bytehonor.sdk.framework.lang.query.QueryOrder;
-import com.bytehonor.sdk.framework.lang.query.QueryOrderColumn;
-import com.bytehonor.sdk.framework.lang.query.QueryPager;
-import com.bytehonor.sdk.repository.jdbc.sql.SqlFilter.SqlFilterColumn;
-import com.bytehonor.sdk.repository.jdbc.sql.SqlOrder.SqlOrderColumn;
 import com.bytehonor.sdk.repository.jdbc.sql.rewrite.KeyRewriter;
+import com.bytehonor.sdk.repository.jdbc.sql.rewrite.UnderlineRewriter;
 
 /**
- * QueryCondition 到 SqlCondition 的适配转换器。
+ * {@link QueryCondition} 到 {@link SqlCondition} 的适配器。
+ * <p>
+ * 只做「换容器」：分页取值、过滤项引用转移、排序项重建。过滤项是同一个 {@code ColumnFilter} 对象，
+ * 不做字段搬运，也没有类型二次转换。
+ * </p>
  *
  * @author lijianqiang
  */
-public class SqlConvertor {
+public final class SqlConvertor {
+
+    private SqlConvertor() {
+    }
 
     /**
-     * 使用默认列重写策略进行转换。
+     * 使用默认列重写策略（驼峰转下划线）。
      *
      * @param condition 外部查询条件
      * @return 内部 SQL 条件
      */
     public static SqlCondition convert(QueryCondition condition) {
-        Tools.requireNonNull(condition, "condition");
-
-        SqlCondition model = SqlCondition.create(condition.getLogic(), toPager(condition.getPager()));
-
-        model.filters(toFilters(condition.getFilter()));
-        model.orders(toOrders(condition.getOrder()));
-        return model;
+        return convert(condition, new UnderlineRewriter());
     }
 
     /**
-     * 使用指定列重写策略进行转换。
+     * 使用指定列重写策略（例如 LEFT JOIN 的 {@code m.} / {@code s.} 前缀）。
      *
      * @param condition 外部查询条件
-     * @param rewriter 列重写器
+     * @param rewriter  列重写器
      * @return 内部 SQL 条件
      */
     public static SqlCondition convert(QueryCondition condition, KeyRewriter rewriter) {
-        Tools.requireNonNull(condition, "condition");
+        Objects.requireNonNull(condition, "condition");
+        Objects.requireNonNull(rewriter, "rewriter");
 
-        SqlCondition model = SqlCondition.create(condition.getLogic(), toPager(condition.getPager()), rewriter);
-
-        model.filters(toFilters(condition.getFilter()));
-        model.orders(toOrders(condition.getOrder()));
+        Pager pager = condition.getPager();
+        SqlCondition model = SqlCondition.create(LimitClause.of(pager.getOffset(), pager.getLimit()), rewriter);
+        model.filters(condition.getFilterSet().getFilters());
+        model.order(condition.getOrderSet());
         return model;
     }
-
-    public static List<SqlOrderColumn> toOrders(QueryOrder order) {
-        List<SqlOrderColumn> list = new ArrayList<SqlOrderColumn>();
-        List<QueryOrderColumn> items = order.getColumns();
-        if (CollectionKit.isEmpty(items)) {
-            return list;
-        }
-        for (QueryOrderColumn item : items) {
-            list.add(SqlOrderColumn.of(item.getKey(), item.getSorter()));
-        }
-        return list;
-    }
-
-    public static SqlPager toPager(QueryPager pager) {
-        return pager != null ? SqlPager.of(pager.getOffset(), pager.getLimit()) : SqlPager.create();
-    }
-
-    public static List<SqlFilterColumn> toFilters(QueryFilter filter) {
-        List<SqlFilterColumn> list = new ArrayList<SqlFilterColumn>();
-        List<QueryFilterColumn> items = filter.getColumns();
-        if (CollectionKit.isEmpty(items)) {
-            return list;
-        }
-
-        for (QueryFilterColumn item : items) {
-            list.add(SqlFilterColumn.create(item.getKey(), item.getValue(), item.getType(), item.getOperator()));
-        }
-        return list;
-    }
-
 }

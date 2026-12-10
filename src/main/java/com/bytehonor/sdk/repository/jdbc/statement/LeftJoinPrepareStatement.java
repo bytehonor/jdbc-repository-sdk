@@ -6,6 +6,7 @@ import java.util.List;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.bytehonor.sdk.repository.jdbc.constant.SqlValueTypes;
 import com.bytehonor.sdk.repository.jdbc.exception.JdbcSdkException;
 import com.bytehonor.sdk.repository.jdbc.meta.MetaTableLeftJoin;
 import com.bytehonor.sdk.repository.jdbc.meta.MetaTableLeftJoinParser;
@@ -13,7 +14,6 @@ import com.bytehonor.sdk.repository.jdbc.model.ModelField;
 import com.bytehonor.sdk.repository.jdbc.model.ModelGetterMapper;
 import com.bytehonor.sdk.repository.jdbc.sql.SqlCondition;
 import com.bytehonor.sdk.repository.jdbc.sql.SqlFormatter;
-import com.bytehonor.sdk.repository.jdbc.util.SqlTypeAdapter;
 import com.bytehonor.sdk.repository.jdbc.util.SqlInjectUtils;
 
 /**
@@ -47,17 +47,13 @@ public class LeftJoinPrepareStatement implements PrepareStatement {
 //        sql.append(SqlFormatter.toWhereSql(condition.getWhere()));
 //        sql.append(SqlFormatter.toOrderSql(condition.getOrder()));
 //        sql.append(SqlFormatter.toLimitSql(condition.getPager()));
-        SqlFormatter.connect(sql, condition.getWhere(), condition.getOrder(), condition.getPager());
+        SqlFormatter.connect(sql, condition.getWhere(), condition.getOrder(), condition.getLimit());
         return sql.toString();
     }
 
     @Override
     public Object[] args() {
         if (condition.ignoreFilter()) {
-            if (condition.getPager() == null) {
-                // 禁全表无分页查询
-                throw new JdbcSdkException("left join sql condition args isEmpty");
-            }
             return new Object[0];
         }
         // 当前实现要求 left join 场景必须使用显式分页参数。
@@ -94,7 +90,7 @@ public class LeftJoinPrepareStatement implements PrepareStatement {
 
         if (LOG.isDebugEnabled()) {
             for (int i = 0; i < argLength; i++) {
-                LOG.debug("arg:({}), type:{}, {}", args[i], types[i], SqlTypeAdapter.toBaseType(types[i]));
+                LOG.debug("arg:({}), type:{}, {}", args[i], types[i], SqlValueTypes.nameOf(types[i]));
             }
         }
     }

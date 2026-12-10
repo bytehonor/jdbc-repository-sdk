@@ -9,11 +9,11 @@ import org.slf4j.LoggerFactory;
 import com.bytehonor.sdk.framework.lang.core.CollectionKit;
 import com.bytehonor.sdk.framework.lang.core.Tools;
 import com.bytehonor.sdk.repository.jdbc.constant.SqlConstants;
+import com.bytehonor.sdk.repository.jdbc.constant.SqlValueTypes;
 import com.bytehonor.sdk.repository.jdbc.exception.JdbcSdkException;
 import com.bytehonor.sdk.repository.jdbc.model.ModelField;
 import com.bytehonor.sdk.repository.jdbc.model.ModelGetter;
 import com.bytehonor.sdk.repository.jdbc.model.ModelGetterMapper;
-import com.bytehonor.sdk.repository.jdbc.util.SqlTypeAdapter;
 import com.bytehonor.sdk.repository.jdbc.util.SqlColumnUtils;
 import com.bytehonor.sdk.repository.jdbc.util.SqlInjectUtils;
 
@@ -56,8 +56,7 @@ public class InsertPrepareStatement extends AbstractPrepareStatement {
         for (ModelField field : fields) {
             saveColumns.add(field.getKey());
             saveValues.add(field.getValue());
-            // Java 类型名 -> java.sql.Types 整数值。
-            saveTypes.add(SqlTypeAdapter.toSqlType(field.getBaseType()));
+            saveTypes.add(SqlValueTypes.of(field.getKind()));
         }
 
         if (LOG.isDebugEnabled()) {

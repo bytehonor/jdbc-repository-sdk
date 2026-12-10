@@ -9,13 +9,13 @@ import org.slf4j.LoggerFactory;
 import com.bytehonor.sdk.framework.lang.core.CollectionKit;
 import com.bytehonor.sdk.framework.lang.core.Tools;
 import com.bytehonor.sdk.repository.jdbc.constant.SqlConstants;
+import com.bytehonor.sdk.repository.jdbc.constant.SqlValueTypes;
 import com.bytehonor.sdk.repository.jdbc.exception.JdbcSdkException;
 import com.bytehonor.sdk.repository.jdbc.model.ModelField;
 import com.bytehonor.sdk.repository.jdbc.model.ModelGetter;
 import com.bytehonor.sdk.repository.jdbc.model.ModelGetterMapper;
 import com.bytehonor.sdk.repository.jdbc.sql.SqlCondition;
 import com.bytehonor.sdk.repository.jdbc.sql.SqlFormatter;
-import com.bytehonor.sdk.repository.jdbc.util.SqlTypeAdapter;
 import com.bytehonor.sdk.repository.jdbc.util.SqlColumnUtils;
 import com.bytehonor.sdk.repository.jdbc.util.SqlInjectUtils;
 
@@ -53,15 +53,14 @@ public class UpdatePrepareStatement extends AbstractPrepareStatement {
         Tools.requireNonNull(getter, "getter");
 
         // 防止更新列与过滤列冲突（例如 where id=? 同时 set id=?）。
-        List<String> filterKeys = condition.getWhere().getKeys();
+        List<String> filterColumns = condition.getWhere().getColumns();
         List<ModelField> rawFields = getter.getFields();
-        List<ModelField> fields = SqlColumnUtils.prepareUpdate(getTable(), rawFields, filterKeys);
+        List<ModelField> fields = SqlColumnUtils.prepareUpdate(getTable(), rawFields, filterColumns);
 
         for (ModelField field : fields) {
             saveColumns.add(field.getKey());
             saveValues.add(field.getValue());
-            // Java 类型名 -> java.sql.Types 整数值。
-            saveTypes.add(SqlTypeAdapter.toSqlType(field.getBaseType()));
+            saveTypes.add(SqlValueTypes.of(field.getKind()));
         }
 
         if (LOG.isDebugEnabled()) {
