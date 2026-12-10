@@ -187,12 +187,12 @@ public class SqlCondition {
         return this;
     }
 
-    public boolean canFilter() {
-        return where.canFilter();
+    public boolean filtered() {
+        return where.filtered();
     }
 
     public boolean ignoreFilter() {
-        return !canFilter();
+        return !filtered();
     }
 
     public List<Object> values() {
@@ -225,8 +225,8 @@ public class SqlCondition {
         return this;
     }
 
-    public boolean canOrder() {
-        return order.canOrder();
+    public boolean ordered() {
+        return order.ordered();
     }
 
     public boolean unlimited() {

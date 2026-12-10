@@ -1,6 +1,7 @@
 package com.bytehonor.sdk.repository.jdbc.sql;
 
 import com.bytehonor.sdk.framework.lang.constant.HttpConstants;
+import com.bytehonor.sdk.framework.lang.constant.PageLimits;
 
 /**
  * LIMIT 子句：渲染 {@code LIMIT offset,limit}。
@@ -13,16 +14,16 @@ import com.bytehonor.sdk.framework.lang.constant.HttpConstants;
  */
 public final class LimitClause implements SqlPart {
 
-    private static final int LIMIT_DEF = HttpConstants.LIMIT_DEF;
+    private static final int LIMIT_DEF = PageLimits.LIMIT_DEF;
 
-    private static final int LIMIT_ALL = HttpConstants.LIMIT_NON;
+    private static final int LIMIT_ALL = PageLimits.LIMIT_NON;
 
     private int offset;
 
     private int limit;
 
     private LimitClause() {
-        this.offset = HttpConstants.OFFSET_DEF;
+        this.offset = PageLimits.OFFSET_DEF;
         this.limit = LIMIT_DEF;
     }
 
@@ -50,7 +51,7 @@ public final class LimitClause implements SqlPart {
     }
 
     public void setOffset(int offset) {
-        this.offset = offset > -1 ? offset : HttpConstants.OFFSET_DEF;
+        this.offset = offset > -1 ? offset : PageLimits.OFFSET_DEF;
     }
 
     public int getLimit() {

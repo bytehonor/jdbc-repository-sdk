@@ -19,7 +19,7 @@ import com.bytehonor.sdk.framework.lang.bean.function.GetBoolean;
 import com.bytehonor.sdk.framework.lang.bean.function.GetInteger;
 import com.bytehonor.sdk.framework.lang.bean.function.GetLong;
 import com.bytehonor.sdk.framework.lang.bean.function.GetString;
-import com.bytehonor.sdk.framework.lang.constant.HttpConstants;
+import com.bytehonor.sdk.framework.lang.constant.PageLimits;
 import com.bytehonor.sdk.framework.lang.core.CollectionKit;
 import com.bytehonor.sdk.framework.lang.core.Tools;
 import com.bytehonor.sdk.framework.lang.query.QueryCondition;
@@ -114,7 +114,7 @@ public class JdbcProxyDao {
         List<T> part = new ArrayList<T>();
         int offset = 0;
         // 单次查询限制，避免一次性全量拉取导致内存峰值过高。
-        int limit = HttpConstants.LIMIT_MAX_TOP;
+        int limit = PageLimits.LIMIT_MAX_TOP;
         while (offset < total) {
             // 注意：这里会修改传入的 condition 分页参数，默认用于一次性调用链。
             condition.limit(limit);

@@ -60,13 +60,13 @@ public final class OrderClause implements SqlPart {
         return this;
     }
 
-    public boolean canOrder() {
+    public boolean ordered() {
         return !orders.isEmpty();
     }
 
     @Override
     public String toSql() {
-        if (canOrder() == false) {
+        if (ordered() == false) {
             return "";
         }
         StringBuilder sb = new StringBuilder();

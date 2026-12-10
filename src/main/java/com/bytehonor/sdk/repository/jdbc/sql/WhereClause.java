@@ -11,8 +11,8 @@ import com.bytehonor.sdk.framework.lang.constant.ValueOperator;
 import com.bytehonor.sdk.framework.lang.core.CollectionKit;
 import com.bytehonor.sdk.framework.lang.core.StringKit;
 import com.bytehonor.sdk.framework.lang.query.QueryFilter;
-import com.bytehonor.sdk.repository.jdbc.constant.SqlOperator;
 import com.bytehonor.sdk.repository.jdbc.constant.SqlConstants;
+import com.bytehonor.sdk.repository.jdbc.constant.SqlOperator;
 import com.bytehonor.sdk.repository.jdbc.constant.SqlValueTypes;
 import com.bytehonor.sdk.repository.jdbc.exception.JdbcSdkException;
 import com.bytehonor.sdk.repository.jdbc.sql.rewrite.KeyRewriter;
@@ -164,13 +164,13 @@ public final class WhereClause implements SqlPart {
                 "IN filter requires Collection, was:" + (value == null ? "null" : value.getClass().getName()));
     }
 
-    public boolean canFilter() {
+    public boolean filtered() {
         return !columns.isEmpty();
     }
 
     @Override
     public String toSql() {
-        if (canFilter() == false) {
+        if (filtered() == false) {
             return "";
         }
         return "WHERE " + sql.toString().trim();

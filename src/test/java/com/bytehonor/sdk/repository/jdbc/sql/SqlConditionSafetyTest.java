@@ -85,7 +85,7 @@ public class SqlConditionSafetyTest {
 
         assertEquals("", condition.getWhere().toSql());
         assertEquals(0, condition.values().size());
-        assertEquals(false, condition.canFilter());
+        assertEquals(false, condition.filtered());
     }
 
     @Test

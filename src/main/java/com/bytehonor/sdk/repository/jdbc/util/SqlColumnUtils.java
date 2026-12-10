@@ -84,12 +84,12 @@ public class SqlColumnUtils {
             ignores = new HashSet<String>(filterKeys);
         }
 
-        boolean canFilter = CollectionKit.isEmpty(ignores) == false;
+        boolean hasIgnores = CollectionKit.isEmpty(ignores) == false;
         for (ModelField field : fields) {
             if (isSaveIgnore(primary, field.getColumn())) {
                 continue;
             }
-            if (canFilter && ignores.contains(field.getColumn())) {
+            if (hasIgnores && ignores.contains(field.getColumn())) {
                 LOG.debug("prepare ({}) filter", field.getColumn());
                 continue;
             }
