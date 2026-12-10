@@ -9,7 +9,7 @@ import org.slf4j.LoggerFactory;
 
 import com.bytehonor.sdk.framework.lang.query.QueryCondition;
 import com.bytehonor.sdk.repository.jdbc.Student;
-import com.bytehonor.sdk.repository.jdbc.sql.SqlConvertor;
+import com.bytehonor.sdk.repository.jdbc.sql.SqlConverter;
 import com.bytehonor.sdk.repository.jdbc.statement.PrepareStatement;
 import com.bytehonor.sdk.repository.jdbc.statement.PrepareStatementBuilder;
 
@@ -28,7 +28,7 @@ public class PrepareQueryTest {
         condition.like(Student::getNickname, "boy");
         condition.desc(Student::getAge);
 
-        PrepareStatement select = PrepareStatementBuilder.select(Student.class, SqlConvertor.convert(condition));
+        PrepareStatement select = PrepareStatementBuilder.select(Student.class, SqlConverter.convert(condition));
         LOG.info("select sql:{}", select.sql());
         select.check();
 
@@ -36,11 +36,11 @@ public class PrepareQueryTest {
         LOG.info("selectById sql:{}", selectById.sql());
         selectById.check();
 
-        PrepareStatement count = PrepareStatementBuilder.selectCount(Student.class, SqlConvertor.convert(condition));
+        PrepareStatement count = PrepareStatementBuilder.selectCount(Student.class, SqlConverter.convert(condition));
         LOG.info("count sql:{}", count.sql());
         count.check();
 
-        PrepareStatement delete = PrepareStatementBuilder.delete(Student.class, SqlConvertor.convert(condition));
+        PrepareStatement delete = PrepareStatementBuilder.delete(Student.class, SqlConverter.convert(condition));
         LOG.info("delete sql:{}", delete.sql());
         delete.check();
 

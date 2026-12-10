@@ -10,7 +10,7 @@ import com.bytehonor.sdk.framework.lang.query.QueryCondition;
 import com.bytehonor.sdk.repository.jdbc.Student;
 import com.bytehonor.sdk.repository.jdbc.model.ModelGetter;
 import com.bytehonor.sdk.repository.jdbc.model.ModelGetterMapper;
-import com.bytehonor.sdk.repository.jdbc.sql.SqlConvertor;
+import com.bytehonor.sdk.repository.jdbc.sql.SqlConverter;
 import com.bytehonor.sdk.repository.jdbc.statement.PrepareStatement;
 import com.bytehonor.sdk.repository.jdbc.statement.UpdatePrepareStatement;
 
@@ -49,7 +49,7 @@ public class UpdateQueryTest {
         student.setCreateAt(now);
         student.setUpdateAt(now);
 
-        PrepareStatement statement = new UpdatePrepareStatement(Student.class, SqlConvertor.convert(condition));
+        PrepareStatement statement = new UpdatePrepareStatement(Student.class, SqlConverter.convert(condition));
         statement.prepare(student, MAPPER);
 
         String sql = statement.sql();
@@ -75,7 +75,7 @@ public class UpdateQueryTest {
         student.setCreateAt(now);
         student.setUpdateAt(now);
 
-        PrepareStatement statement = new UpdatePrepareStatement(Student.class, SqlConvertor.convert(condition));
+        PrepareStatement statement = new UpdatePrepareStatement(Student.class, SqlConverter.convert(condition));
         statement.prepare(student, MAPPER);
 
         String sql = statement.sql();
@@ -100,7 +100,7 @@ public class UpdateQueryTest {
         student.setCreateAt(now);
         student.setUpdateAt(now);
 
-        PrepareStatement statement = new UpdatePrepareStatement(Student.class, SqlConvertor.convert(condition));
+        PrepareStatement statement = new UpdatePrepareStatement(Student.class, SqlConverter.convert(condition));
         statement.prepare(student, MAPPER);
 
         String sql = statement.sql();
@@ -128,7 +128,7 @@ public class UpdateQueryTest {
         student.setCreateAt(now);
         student.setUpdateAt(now);
 
-        PrepareStatement statement = new UpdatePrepareStatement(Student.class, SqlConvertor.convert(condition));
+        PrepareStatement statement = new UpdatePrepareStatement(Student.class, SqlConverter.convert(condition));
         statement.prepare(student, MAPPER);
 
         String sql = statement.sql();

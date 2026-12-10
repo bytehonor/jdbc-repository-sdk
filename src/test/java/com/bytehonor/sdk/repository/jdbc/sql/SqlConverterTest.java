@@ -12,9 +12,9 @@ import org.slf4j.LoggerFactory;
 import com.bytehonor.sdk.framework.lang.query.QueryCondition;
 import com.bytehonor.sdk.repository.jdbc.Student;
 
-public class SqlConvertorTest {
+public class SqlConverterTest {
 
-    private static final Logger LOG = LoggerFactory.getLogger(SqlConvertorTest.class);
+    private static final Logger LOG = LoggerFactory.getLogger(SqlConverterTest.class);
 
     @Test
     public void testConvert() {
@@ -28,7 +28,7 @@ public class SqlConvertorTest {
         condition.like(Student::getNickname, "boy");
         condition.desc(Student::getAge);
 
-        SqlCondition model = SqlConvertor.convert(condition);
+        SqlCondition model = SqlConverter.convert(condition);
 
         String where = model.getWhere().toSql().trim();
         String target = "WHERE age IN (?,?,?) AND create_at > ? AND nickname LIKE ?";

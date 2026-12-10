@@ -30,12 +30,12 @@ import com.bytehonor.sdk.repository.jdbc.model.ModelField;
 import com.bytehonor.sdk.repository.jdbc.model.ModelGetterMapper;
 import com.bytehonor.sdk.repository.jdbc.model.ModelSetterMapper;
 import com.bytehonor.sdk.repository.jdbc.sql.SqlCondition;
-import com.bytehonor.sdk.repository.jdbc.sql.SqlConvertor;
+import com.bytehonor.sdk.repository.jdbc.sql.SqlConverter;
 import com.bytehonor.sdk.repository.jdbc.sql.rewrite.PrefixRewriter;
 import com.bytehonor.sdk.repository.jdbc.statement.PrepareStatement;
 import com.bytehonor.sdk.repository.jdbc.statement.PrepareStatementBuilder;
 import com.bytehonor.sdk.repository.jdbc.util.SqlInjectUtils;
-import com.bytehonor.sdk.repository.jdbc.util.SqlTypeAdapter;
+import com.bytehonor.sdk.repository.jdbc.util.ParameterBinder;
 
 /**
  * JDBC 访问门面，统一封装查询、聚合、增删改能力。
@@ -87,7 +87,7 @@ public class JdbcProxyDao {
         Tools.requireNonNull(condition, "condition");
         Tools.requireNonNull(mapper, "mapper");
 
-        return doQuery(clazz, SqlConvertor.convert(condition), mapper, projection);
+        return doQuery(clazz, SqlConverter.convert(condition), mapper, projection);
     }
 
     private <T> List<T> doQuery(Class<T> clazz, SqlCondition condition, ModelSetterMapper<T> mapper,
@@ -153,7 +153,7 @@ public class JdbcProxyDao {
         Tools.requireNonNull(condition, "condition");
         Tools.requireNonNull(mapper, "mapper");
 
-        return doQueryLeftJoin(clazz, SqlConvertor.convert(condition, PrefixRewriter.leftJoin()), mapper);
+        return doQueryLeftJoin(clazz, SqlConverter.convert(condition, PrefixRewriter.leftJoin()), mapper);
     }
 
     private <T> List<T> doQueryLeftJoin(Class<T> clazz, SqlCondition condition, ModelSetterMapper<T> mapper) {
@@ -193,7 +193,7 @@ public class JdbcProxyDao {
         Tools.requireNonNull(clazz, "clazz");
         Tools.requireNonNull(condition, "condition");
 
-        PrepareStatement statement = PrepareStatementBuilder.delete(clazz, SqlConvertor.convert(condition));
+        PrepareStatement statement = PrepareStatementBuilder.delete(clazz, SqlConverter.convert(condition));
         String sql = statement.sql();
         Object[] args = statement.args();
 
@@ -233,7 +233,7 @@ public class JdbcProxyDao {
         Tools.requireNonNull(clazz, "clazz");
         Tools.requireNonNull(condition, "condition");
 
-        return doCount(clazz, SqlConvertor.convert(condition));
+        return doCount(clazz, SqlConverter.convert(condition));
     }
 
     private int doCount(Class<?> clazz, SqlCondition condition) {
@@ -281,7 +281,7 @@ public class JdbcProxyDao {
         Tools.requireNonNull(getter, "getter");
         Tools.requireNonNull(condition, "condition");
 
-        PrepareStatement statement = PrepareStatementBuilder.distinct(clazz, getter, SqlConvertor.convert(condition));
+        PrepareStatement statement = PrepareStatementBuilder.distinct(clazz, getter, SqlConverter.convert(condition));
         String sql = statement.sql();
         Object[] args = statement.args();
 
@@ -310,7 +310,7 @@ public class JdbcProxyDao {
         Tools.requireNonNull(mapper, "mapper");
 
         Class<? extends Object> clazz = model.getClass();
-        PrepareStatement statement = PrepareStatementBuilder.update(clazz, SqlConvertor.convert(condition));
+        PrepareStatement statement = PrepareStatementBuilder.update(clazz, SqlConverter.convert(condition));
         statement.prepare(model, mapper);
 
         String sql = statement.sql();
@@ -370,7 +370,7 @@ public class JdbcProxyDao {
             @Override
             public PreparedStatement createPreparedStatement(Connection connection) throws SQLException {
                 // 通过 RETURN_GENERATED_KEYS 让 KeyHolder 可读取自增主键。
-                return SqlTypeAdapter.make(sql, fields, connection);
+                return ParameterBinder.make(sql, fields, connection);
             }
         }, holder);
 
@@ -411,7 +411,7 @@ public class JdbcProxyDao {
         Tools.requireNonNull(clazz, "clazz");
         Tools.requireNonNull(condition, "condition");
 
-        PrepareStatement statement = PrepareStatementBuilder.groupCount(clazz, getter, SqlConvertor.convert(condition));
+        PrepareStatement statement = PrepareStatementBuilder.groupCount(clazz, getter, SqlConverter.convert(condition));
         String sql = statement.sql();
         Object[] args = statement.args();
         print(clazz, sql, args);

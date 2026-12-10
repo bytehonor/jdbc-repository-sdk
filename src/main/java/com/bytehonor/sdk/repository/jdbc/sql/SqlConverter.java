@@ -16,9 +16,9 @@ import com.bytehonor.sdk.repository.jdbc.sql.rewrite.UnderlineRewriter;
  *
  * @author lijianqiang
  */
-public final class SqlConvertor {
+public final class SqlConverter {
 
-    private SqlConvertor() {
+    private SqlConverter() {
     }
 
     /**

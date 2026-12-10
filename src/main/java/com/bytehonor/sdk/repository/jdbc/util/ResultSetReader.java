@@ -1,17 +1,16 @@
-package com.bytehonor.sdk.repository.jdbc.sql;
+package com.bytehonor.sdk.repository.jdbc.util;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
 import com.bytehonor.sdk.framework.lang.core.Tools;
-import com.bytehonor.sdk.repository.jdbc.util.SqlColumnUtils;
 
 /**
  * ResultSet 读取工具，统一做列名驼峰转下划线。
  *
  * @author lijianqiang
  */
-public class SqlResult {
+public class ResultSetReader {
 
     public static String string(ResultSet rs, String column) throws SQLException {
         return rs.getString(underline(column));

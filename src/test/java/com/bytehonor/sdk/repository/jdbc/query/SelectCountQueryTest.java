@@ -11,7 +11,7 @@ import org.slf4j.LoggerFactory;
 
 import com.bytehonor.sdk.framework.lang.query.QueryCondition;
 import com.bytehonor.sdk.repository.jdbc.Student;
-import com.bytehonor.sdk.repository.jdbc.sql.SqlConvertor;
+import com.bytehonor.sdk.repository.jdbc.sql.SqlConverter;
 import com.bytehonor.sdk.repository.jdbc.statement.PrepareStatement;
 import com.bytehonor.sdk.repository.jdbc.statement.SelectCountPrepareStatement;
 import com.bytehonor.sdk.repository.jdbc.util.SqlPrinter;
@@ -31,7 +31,7 @@ public class SelectCountQueryTest {
         condition.gt(Student::getCreateAt, System.currentTimeMillis());
         condition.like(Student::getNickname, "boy");
         condition.desc(Student::getAge);
-        PrepareStatement statement = new SelectCountPrepareStatement(Student.class, SqlConvertor.convert(condition));
+        PrepareStatement statement = new SelectCountPrepareStatement(Student.class, SqlConverter.convert(condition));
         String sql = statement.sql();
         Object[] args = statement.args();
 
@@ -45,7 +45,7 @@ public class SelectCountQueryTest {
     @Test
     public void testNonFilter() {
         QueryCondition condition = QueryCondition.and();
-        PrepareStatement statement = new SelectCountPrepareStatement(Student.class, SqlConvertor.convert(condition));
+        PrepareStatement statement = new SelectCountPrepareStatement(Student.class, SqlConverter.convert(condition));
         String sql = statement.sql();
         Object[] args = statement.args();
 

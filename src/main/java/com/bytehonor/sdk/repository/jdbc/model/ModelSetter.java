@@ -11,7 +11,7 @@ import com.bytehonor.sdk.framework.lang.bean.function.SetInteger;
 import com.bytehonor.sdk.framework.lang.bean.function.SetLong;
 import com.bytehonor.sdk.framework.lang.bean.function.SetString;
 import com.bytehonor.sdk.framework.lang.core.Tools;
-import com.bytehonor.sdk.repository.jdbc.sql.SqlResult;
+import com.bytehonor.sdk.repository.jdbc.util.ResultSetReader;
 
 /**
  * 模型字段回填器，把 ResultSet 列值写回模型对象。
@@ -37,7 +37,7 @@ public class ModelSetter<T> {
 
     public ModelSetter<T> add(SetString<T> setter) throws SQLException {
         String field = Setters.field(setter);
-        String val = SqlResult.string(rs, field);
+        String val = ResultSetReader.string(rs, field);
         setter.accept(model, val);
 
         return this;
@@ -45,7 +45,7 @@ public class ModelSetter<T> {
 
     public ModelSetter<T> add(SetLong<T> setter) throws SQLException {
         String field = Setters.field(setter);
-        Long val = SqlResult.longer(rs, field);
+        Long val = ResultSetReader.longer(rs, field);
         setter.accept(model, val);
 
         return this;
@@ -53,7 +53,7 @@ public class ModelSetter<T> {
 
     public ModelSetter<T> add(SetInteger<T> setter) throws SQLException {
         String field = Setters.field(setter);
-        Integer val = SqlResult.integer(rs, field);
+        Integer val = ResultSetReader.integer(rs, field);
         setter.accept(model, val);
 
         return this;
@@ -61,7 +61,7 @@ public class ModelSetter<T> {
 
     public ModelSetter<T> add(SetBoolean<T> setter) throws SQLException {
         String field = Setters.field(setter);
-        Boolean val = SqlResult.bool(rs, field);
+        Boolean val = ResultSetReader.bool(rs, field);
         setter.accept(model, val);
 
         return this;
@@ -69,7 +69,7 @@ public class ModelSetter<T> {
 
     public ModelSetter<T> add(SetDouble<T> setter) throws SQLException {
         String field = Setters.field(setter);
-        Double val = SqlResult.doubler(rs, field);
+        Double val = ResultSetReader.doubler(rs, field);
         setter.accept(model, val);
 
         return this;

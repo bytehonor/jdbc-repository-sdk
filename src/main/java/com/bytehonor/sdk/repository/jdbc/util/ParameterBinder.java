@@ -26,9 +26,9 @@ import com.bytehonor.sdk.repository.jdbc.model.ModelField;
  *
  * @author lijianqiang
  */
-public class SqlTypeAdapter {
+public class ParameterBinder {
 
-    private static final Logger LOG = LoggerFactory.getLogger(SqlTypeAdapter.class);
+    private static final Logger LOG = LoggerFactory.getLogger(ParameterBinder.class);
 
     /**
      * 根据字段列表创建 PreparedStatement，并开启自增主键回填能力。

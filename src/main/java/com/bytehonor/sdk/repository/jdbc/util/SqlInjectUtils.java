@@ -55,21 +55,6 @@ public class SqlInjectUtils {
         return arr;
     }
 
-//    public static void main(String[] args) {
-//        List<Object> args1 = new ArrayList<Object>();
-//        List<Integer> argTypes = new ArrayList<Integer>();
-//        
-//        Object[] arr1 = args1.toArray();
-//        int[] arr2 = listArray(argTypes);
-//        
-//        if (arr1 == null) {
-//            System.out.println("xxxx");
-//        }
-//        if (arr1.length == arr2.length) {
-//            System.out.println("==" + arr1.length);
-//        }
-//    }
-
     public static String toString(Object[] args) {
         if (args == null || args.length < 1) {
             return "";

@@ -13,7 +13,7 @@ import com.bytehonor.sdk.framework.lang.query.QueryCondition;
 import com.bytehonor.sdk.repository.jdbc.Student;
 import com.bytehonor.sdk.repository.jdbc.model.GroupStats;
 import com.bytehonor.sdk.repository.jdbc.sql.SqlCondition;
-import com.bytehonor.sdk.repository.jdbc.sql.SqlConvertor;
+import com.bytehonor.sdk.repository.jdbc.sql.SqlConverter;
 import com.bytehonor.sdk.repository.jdbc.util.SqlPrinter;
 
 public class GroupCountPrepareStatementTest {
@@ -52,7 +52,7 @@ public class GroupCountPrepareStatementTest {
         condition.like(Student::getNickname, "boy");
         condition.desc(GroupStats::getSize);
         PrepareStatement statement = new GroupCountPrepareStatement(Student.class, Student::getAge,
-                SqlConvertor.convert(condition));
+                SqlConverter.convert(condition));
         String sql = statement.sql();
         Object[] args = statement.args();
 
