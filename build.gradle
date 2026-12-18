@@ -4,7 +4,7 @@ plugins {
 }
 
 group = 'com.bytehonor.sdk'
-version = '0.8.7'
+version = '0.8.8'
 
 java {
     sourceCompatibility = 17
@@ -23,13 +23,13 @@ repositories {
 }
 
 dependencies {
-    api('com.bytehonor.sdk:lang-framework-sdk:0.9.0')
-    api('org.springframework:spring-jdbc:7.1.0')
-    implementation('org.springframework.boot:spring-boot-starter-jdbc:4.2.0')
-    implementation('org.springframework.boot:spring-boot-autoconfigure:4.2.0')
-    annotationProcessor('org.springframework.boot:spring-boot-configuration-processor:4.2.0')
+    api('com.bytehonor.sdk:lang-framework-sdk:0.9.1')
+    api('org.springframework:spring-jdbc:7.1.1')
+    implementation('org.springframework.boot:spring-boot-starter-jdbc:4.2.1')
+    implementation('org.springframework.boot:spring-boot-autoconfigure:4.2.1')
+    annotationProcessor('org.springframework.boot:spring-boot-configuration-processor:4.2.1')
     implementation('org.slf4j:slf4j-api:2.0.20')
-    implementation('ch.qos.logback:logback-classic:1.6.6')
+    implementation('ch.qos.logback:logback-classic:1.6.8')
     testImplementation('org.junit.jupiter:junit-jupiter:6.1.3')
     testRuntimeOnly('org.junit.platform:junit-platform-launcher:6.1.3')
 }
